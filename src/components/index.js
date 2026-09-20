@@ -1,0 +1,4 @@
+export { default as HeroSection } from './HeroSection';
+export { default as TourPackageCard } from './TourPackageCard';
+export { default as VlogHighlights } from './VlogHighlights';
+export { default as FloatingWhatsApp } from './FloatingWhatsApp';
