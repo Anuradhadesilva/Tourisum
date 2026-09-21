@@ -1,0 +1,89 @@
+import React, { useEffect } from 'react';
+import { top10Destinations } from '../utils/data';
+
+const Destinations = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div className="bg-white min-h-screen pt-24 pb-12 font-sans">
+      
+      {/* Header Section */}
+      <div className="relative h-[40vh] min-h-[400px] flex items-center justify-center overflow-hidden mb-20">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://picsum.photos/seed/srilankadestinations/1920/1080" 
+            alt="Sri Lanka Destinations" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/50"></div>
+        </div>
+        <div className="relative z-10 text-center px-6">
+          <h4 className="text-[#f7a01a] font-medium mb-4 uppercase tracking-widest text-sm drop-shadow-md">
+            Explore The Island
+          </h4>
+          <h1 className="text-5xl lg:text-7xl font-serif font-bold text-white mb-6 drop-shadow-xl">
+            Top 10 Destinations
+          </h1>
+          <p className="text-xl text-gray-200 max-w-2xl mx-auto drop-shadow-md">
+            Discover the most breathtaking and culturally rich locations in Sri Lanka, handpicked for your perfect journey.
+          </p>
+        </div>
+      </div>
+
+      {/* Destinations List */}
+      <div className="container mx-auto px-6 lg:px-12 max-w-5xl space-y-24">
+        {top10Destinations.map((dest, index) => (
+          <div key={dest.id} className={`flex flex-col ${index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-12 group`}>
+            
+            {/* Image Box */}
+            <div className="w-full md:w-1/2 relative">
+              <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-w-4 aspect-h-3">
+                <img 
+                  src={dest.image} 
+                  alt={dest.name} 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+              </div>
+              {/* Number Badge */}
+              <div className={`absolute top-6 ${index % 2 !== 0 ? '-right-6' : '-left-6'} w-16 h-16 bg-[#0b8c6a] text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-lg border-4 border-white z-10`}>
+                {dest.id}
+              </div>
+            </div>
+
+            {/* Content Box */}
+            <div className="w-full md:w-1/2">
+              <h4 className="text-[#0b8c6a] font-medium uppercase tracking-wider text-sm mb-2">
+                {dest.subtitle}
+              </h4>
+              <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#111] mb-6">
+                {dest.name}
+              </h2>
+              <p className="text-gray-600 text-lg leading-relaxed">
+                {dest.description}
+              </p>
+            </div>
+            
+          </div>
+        ))}
+      </div>
+
+      {/* Call to Action */}
+      <div className="mt-32 text-center bg-[#f2f8fa] py-24 border-t border-gray-100">
+        <div className="container mx-auto px-6 max-w-3xl">
+          <h2 className="text-4xl font-serif font-bold text-[#111] mb-6">Ready to see these places in person?</h2>
+          <p className="text-gray-600 text-lg mb-10">
+            Let us craft a tailor-made tour that perfectly fits your schedule and allows you to experience the true magic of Sri Lanka.
+          </p>
+          <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="inline-block px-10 py-4 bg-[#8b7355] text-white hover:bg-[#7a654b] rounded-full transition-colors font-medium tracking-wide text-lg shadow-xl">
+            Plan Your Journey With Us
+          </a>
+        </div>
+      </div>
+
+    </div>
+  );
+};
+
+export default Destinations;

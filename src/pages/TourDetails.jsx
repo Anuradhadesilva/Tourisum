@@ -29,7 +29,7 @@ const TourDetails = () => {
       <div className="relative h-[60vh] w-full">
         <img src={tour.image} alt={tour.title} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-black/40 to-black/20"></div>
-        <div className="absolute top-6 left-6 z-20">
+        <div className="absolute top-28 left-6 z-20">
           <Link to="/" className="flex items-center gap-2 text-white bg-black/40 px-4 py-2 rounded-full backdrop-blur-md hover:bg-black/60 transition-all border border-white/10">
             <ArrowLeft size={20} /> Back to Tours
           </Link>

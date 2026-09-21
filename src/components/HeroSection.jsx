@@ -3,31 +3,36 @@ import { ArrowRight, MessageCircle } from 'lucide-react';
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[95vh] flex items-center justify-center overflow-hidden">
+      {/* Background Image */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src="https://images.unsplash.com/photo-1546708973-c35d8da97e00?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
-          alt="Sri Lanka Scenery" 
+        <img
+          src="https://picsum.photos/seed/srilankahero/1920/1080"
+          alt="Sri Lanka Scenery"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
+        <div className="absolute inset-0 bg-black/40"></div>
       </div>
-      
-      <div className="container relative z-10 animate-fade-in-up">
-        <div className="max-w-3xl">
-          <h1 className="mb-4">
-            Discover the <span className="text-gradient">Magic of Sri Lanka</span>
+
+      {/* Content */}
+      <div className="container mx-auto px-6 lg:px-12 relative z-10 pt-20">
+        <div className="max-w-4xl text-center mx-auto">
+          <h4 className="text-white font-medium mb-4 uppercase tracking-widest text-sm drop-shadow-md">
+            Welcome to Paradise
+          </h4>
+          <h1 className="text-5xl lg:text-7xl font-serif font-bold text-white mb-6 leading-tight drop-shadow-xl">
+            Discover the <br/> <span className="text-[#f7a01a]">Magic of Sri Lanka</span>
           </h1>
-          <p className="text-xl mb-8 delay-1 animate-fade-in-up">
+          <p className="text-lg lg:text-xl mb-10 text-gray-100 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
             Experience breathtaking landscapes, pristine beaches, and ancient wildlife with our premium, tailor-made tour packages.
           </p>
-          
-          <div className="flex flex-wrap gap-4 delay-2 animate-fade-in-up">
-            <a href="#tours" className="btn btn-primary">
-              Explore Packages <ArrowRight size={20} />
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <a href="#tours" className="inline-flex items-center justify-center px-10 py-4 bg-white text-gray-900 hover:bg-gray-100 rounded-full transition-colors font-bold tracking-wide text-[16px] shadow-xl">
+              Explore Packages <ArrowRight size={20} className="ml-2" />
             </a>
-            <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp" style={{ backgroundColor: '#25D366', color: 'white', animation: 'pulse 2s infinite' }}>
-              <MessageCircle size={20} /> Book on WhatsApp
+            <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-10 py-4 bg-[#25D366] text-white hover:bg-[#20b858] rounded-full transition-all font-bold tracking-wide text-[16px] shadow-xl hover:-translate-y-1">
+              <MessageCircle size={22} className="mr-2" /> Book on WhatsApp
             </a>
           </div>
         </div>
