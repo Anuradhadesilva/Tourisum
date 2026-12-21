@@ -7,7 +7,7 @@ const HeroSection = () => {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://picsum.photos/seed/srilankahero/1920/1080"
+          src="https://res.cloudinary.com/dyurxo3oj/image/upload/v1789965855/banner.jpg"
           alt="Sri Lanka Scenery"
           className="w-full h-full object-cover"
         />
@@ -21,7 +21,7 @@ const HeroSection = () => {
             Welcome to Paradise
           </h4>
           <h1 className="text-5xl lg:text-7xl font-serif font-bold text-white mb-6 leading-tight drop-shadow-xl">
-            Discover the <br/> <span className="text-[#f7a01a]">Magic of Sri Lanka</span>
+            Discover the <br /> <span className="text-[#f7a01a]">Magic of Sri Lanka</span>
           </h1>
           <p className="text-lg lg:text-xl mb-10 text-gray-100 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
             Experience breathtaking landscapes, pristine beaches, and ancient wildlife with our premium, tailor-made tour packages.

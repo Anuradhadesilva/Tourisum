@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { HeroSection, TourPackageCard, VlogHighlights } from '../components';
 import { tourData } from '../utils/data';
-import { Shield, FileText, Settings, Users, Clock, Award } from 'lucide-react';
+import { Shield, FileText, Settings, Users, Clock, Award, Star } from 'lucide-react';
 
 const Home = () => {
   const location = useLocation();
@@ -14,7 +14,7 @@ const Home = () => {
   useEffect(() => {
     if (categoryParam) {
       setFilter(categoryParam);
-      
+
       // Optional: Smooth scroll to the tours section
       const toursSection = document.getElementById('tours');
       if (toursSection) {
@@ -23,8 +23,8 @@ const Home = () => {
     }
   }, [categoryParam]);
 
-  const filteredTours = filter === 'all' 
-    ? tourData 
+  const filteredTours = filter === 'all'
+    ? tourData
     : tourData.filter(tour => tour.category === filter);
 
   const features = [
@@ -60,6 +60,30 @@ const Home = () => {
     }
   ];
 
+  const reviews = [
+    {
+      name: "Sarah Jenkins",
+      country: "United Kingdom",
+      text: "Lal was an absolutely incredible guide! He knew all the hidden spots in Ella and made sure we felt safe and comfortable the entire trip. Highly recommend!",
+      rating: 5,
+      image: "https://ui-avatars.com/api/?name=Sarah+Jenkins&background=0b8c6a&color=fff&size=100"
+    },
+    {
+      name: "Markus Müller",
+      country: "Germany",
+      text: "We booked the 10-day tour and it exceeded all expectations. From the safaris in Yala to the historic temples in Polonnaruwa, everything was perfectly organized.",
+      rating: 5,
+      image: "https://ui-avatars.com/api/?name=Markus+Muller&background=f7a01a&color=fff&size=100"
+    },
+    {
+      name: "Emma & David",
+      country: "Australia",
+      text: "Our honeymoon in Sri Lanka was magical thanks to SL Tours. Lal's van was super comfortable, and his local knowledge is truly unmatched. 10/10 experience.",
+      rating: 5,
+      image: "https://ui-avatars.com/api/?name=Emma+David&background=8b7355&color=fff&size=100"
+    }
+  ];
+
   return (
     <>
       <HeroSection />
@@ -69,7 +93,7 @@ const Home = () => {
         <div className="container mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center gap-16">
           <div className="md:w-1/2">
             <div className="relative">
-              <img src="https://picsum.photos/seed/guide/800/800" alt="Lal Tours Guide" className="rounded-2xl shadow-2xl z-10 relative object-cover h-[500px] w-full" />
+              <img src="https://res.cloudinary.com/dyurxo3oj/image/upload/v1789964608/images.jpg" alt="SL Tours Guide" className="rounded-2xl shadow-2xl z-10 relative object-cover h-[500px] w-full" />
               <div className="absolute -bottom-6 -right-6 w-full h-full border-2 border-[#0b8c6a] rounded-2xl z-0"></div>
             </div>
           </div>
@@ -97,10 +121,10 @@ const Home = () => {
             <h2 className="text-4xl font-serif font-bold text-gray-900">Most Beautiful Places in Sri Lanka</h2>
             <p className="mt-4 text-gray-600 max-w-2xl mx-auto text-lg">Discover the stunning locations that make our island truly magical.</p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-auto md:h-[500px]">
             <div className="md:col-span-2 relative rounded-2xl overflow-hidden group cursor-pointer h-64 md:h-full">
-              <img src="https://picsum.photos/seed/sigiriya/1000/800" alt="Sigiriya" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/1280px-Sigiriya_%28141688197%29.jpeg" alt="Sigiriya" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-6 left-6">
                 <h3 className="text-white text-2xl font-bold font-serif">Sigiriya Rock Fortress</h3>
@@ -109,7 +133,7 @@ const Home = () => {
             </div>
             <div className="flex flex-col gap-6 h-full">
               <div className="relative rounded-2xl overflow-hidden group cursor-pointer h-64 md:h-1/2">
-                <img src="https://picsum.photos/seed/ella2/600/400" alt="Ella" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Nine_Arches_Bridge%2C_Demodara.jpg/800px-Nine_Arches_Bridge%2C_Demodara.jpg" alt="Ella" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-6 left-6">
                   <h3 className="text-white text-xl font-bold font-serif">Ella & Nine Arches</h3>
@@ -117,7 +141,7 @@ const Home = () => {
                 </div>
               </div>
               <div className="relative rounded-2xl overflow-hidden group cursor-pointer h-64 md:h-1/2">
-                <img src="https://picsum.photos/seed/mirissa2/600/400" alt="Mirissa" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Mirissa_Beach.jpg/800px-Mirissa_Beach.jpg" alt="Mirissa" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-6 left-6">
                   <h3 className="text-white text-xl font-bold font-serif">Mirissa Beach</h3>
@@ -136,7 +160,7 @@ const Home = () => {
             <h4 className="text-gray-500 font-medium mb-4">Founded in 2013</h4>
             <h2 className="text-5xl font-serif font-bold text-[#111]">Why Choose Us?</h2>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, idx) => (
               <div key={idx} className="border border-gray-100 rounded-3xl p-10 flex flex-col items-center text-center hover:shadow-xl transition-all duration-300">
@@ -159,7 +183,7 @@ const Home = () => {
               <h4 className="text-gray-600 font-medium mb-2">Top Destination</h4>
               <h2 className="text-4xl lg:text-5xl font-serif font-bold text-[#111]">Featured Tour Packages</h2>
             </div>
-            
+
             <div className="flex flex-wrap justify-center md:justify-end gap-2">
               {[
                 { id: 'all', label: 'All Tours' },
@@ -168,7 +192,7 @@ const Home = () => {
                 { id: '5-day', label: '5 Days' },
                 { id: '10-day', label: '10+ Days' },
               ].map(tab => (
-                <button 
+                <button
                   key={tab.id}
                   onClick={() => setFilter(tab.id)}
                   className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${filter === tab.id ? 'bg-[#8b7355] text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
@@ -178,17 +202,52 @@ const Home = () => {
               ))}
             </div>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredTours.map(tour => (
               <TourPackageCard key={tour.id} tour={tour} />
             ))}
           </div>
-          
+
           <div className="text-center mt-12 flex justify-center">
             <button className="px-10 py-3.5 bg-[#8b7355] hover:bg-[#7a654b] text-white rounded-full transition-colors font-medium">
               View All
             </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Customer Reviews Section */}
+      <section className="py-24 bg-gray-50 border-y border-gray-100">
+        <div className="container mx-auto px-6 lg:px-12 max-w-7xl">
+          <div className="text-center mb-16">
+            <h4 className="text-[#f7a01a] font-semibold tracking-wider uppercase mb-2 text-sm">Testimonials</h4>
+            <h2 className="text-4xl lg:text-5xl font-serif font-bold text-[#111]">What Our Travelers Say</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {reviews.map((review, idx) => (
+              <div key={idx} className="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300">
+                <div>
+                  <div className="flex text-[#f7a01a] mb-6">
+                    {[...Array(review.rating)].map((_, i) => (
+                      <Star key={i} size={20} fill="currentColor" stroke="none" />
+                    ))}
+                  </div>
+                  <p className="text-gray-600 text-lg leading-relaxed italic mb-8">
+                    "{review.text}"
+                  </p>
+                </div>
+                
+                <div className="flex items-center gap-4">
+                  <img src={review.image} alt={review.name} className="w-14 h-14 rounded-full object-cover shadow-sm border-2 border-white" />
+                  <div>
+                    <h4 className="font-bold text-[#111]">{review.name}</h4>
+                    <p className="text-sm text-gray-500">{review.country}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

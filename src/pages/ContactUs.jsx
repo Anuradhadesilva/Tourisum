@@ -13,7 +13,7 @@ const ContactUs = () => {
       <div className="relative h-[40vh] min-h-[400px] flex items-center justify-center overflow-hidden mb-24">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://picsum.photos/seed/contactlaltours/1920/1080" 
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/1920px-Sigiriya_%28141688197%29.jpeg" 
             alt="Contact Us Background" 
             className="w-full h-full object-cover"
           />

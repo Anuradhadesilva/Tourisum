@@ -46,7 +46,7 @@ const AboutUs = () => {
       <div className="relative h-[40vh] min-h-[400px] flex items-center justify-center overflow-hidden mb-24">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://picsum.photos/seed/aboutlaltours/1920/1080" 
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Tea_plantation_in_Nuwara_Eliya.jpg/1920px-Tea_plantation_in_Nuwara_Eliya.jpg" 
             alt="Sri Lanka Scenery" 
             className="w-full h-full object-cover"
           />
@@ -70,7 +70,7 @@ const AboutUs = () => {
         <div className="flex flex-col lg:flex-row items-center gap-16">
           <div className="w-full lg:w-1/2">
             <div className="relative">
-              <img src="https://picsum.photos/seed/guideprofile/800/1000" alt="Lal - Founder" className="rounded-2xl shadow-2xl z-10 relative object-cover w-full h-[600px]" />
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Tourist_in_Sri_Lanka.jpg/800px-Tourist_in_Sri_Lanka.jpg" alt="Lal - Founder" className="rounded-2xl shadow-2xl z-10 relative object-cover w-full h-[600px]" />
               <div className="absolute -bottom-6 -left-6 w-full h-full border-2 border-[#0b8c6a] rounded-2xl z-0"></div>
             </div>
           </div>
@@ -130,10 +130,10 @@ const AboutUs = () => {
           <h2 className="text-4xl lg:text-5xl font-serif font-bold text-[#111]">Happy Travelers</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <img src="https://picsum.photos/seed/tourist1/600/600" alt="Happy tourist" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
-          <img src="https://picsum.photos/seed/tourist2/600/600" alt="Happy tourist" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
-          <img src="https://picsum.photos/seed/tourist3/600/600" alt="Happy tourist" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
-          <img src="https://picsum.photos/seed/tourist4/600/600" alt="Happy tourist" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Train_from_Kandy_to_Ella.jpg/800px-Train_from_Kandy_to_Ella.jpg" alt="Happy tourist on train" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Tourists_at_Sigiriya.jpg/800px-Tourists_at_Sigiriya.jpg" alt="Happy tourist at Sigiriya" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Tea_plucking_in_Sri_Lanka.jpg/800px-Tea_plucking_in_Sri_Lanka.jpg" alt="Tea plucking experience" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Tourists_in_Galle_Fort.jpg/800px-Tourists_in_Galle_Fort.jpg" alt="Tourists in Galle" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
         </div>
       </section>
 
