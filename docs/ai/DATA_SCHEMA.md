@@ -36,8 +36,15 @@ All tour packages, destination guides, route blueprints, season weather data, st
 | `slug` | `string` | **Phase 1** | URL-safe lowercase slug for `/destination/:slug` (e.g., `"sigiriya"`, `"kandy"`, `"ella"`) |
 | `category` | `string` | **Phase 1** | One of: `"history-culture"`, `"beaches"`, `"hill-country"`, `"wildlife"` |
 | `region` | `string` | **Phase 1** | Region/town key (e.g., `"Sigiriya"`, `"Kandy"`, `"Ella"`, `"Yala"`, `"Mirissa"`, `"Galle"`) |
-| `history` | `string` | **Phase 1** | Engaging historical story & local legend written for foreign visitors |
-| `gallery` | `Array<{ url: string, caption: string }>` | **Phase 1** | Curated gallery photos with captions (e.g., Frescoes, Lion's Paw, Summit) |
+| `history` | `string` | **Phase 1** | Engaging historical summary & local legend written for foreign visitors |
+| `pullQuote` | `string` | **Phase 1** | Editorial pull-quote highlighting the majesty of the destination |
+| `storyChapters` | `Array<{ era: string, title: string, body: string }>` | **Phase 1** | 3-chapter narrative history timeline |
+| `wonders` | `Array<{ title: string, subtitle: string, detail: string, didYouKnow: string }>` | **Phase 1** | Interactive Must-See Wonders cards with educational "Did You Know?" facts |
+| `beforeYouGo` | `{ ticketInfo: string, difficulty: string, dressAndPack: string, driveTimes: string, bestSeason: string }` | **Phase 1** | Practical tourist cheat sheet |
+| `doList` | `string[]` | **Phase 1** | Local insider recommendations |
+| `avoidList` | `string[]` | **Phase 1** | Common tourist mistakes to avoid |
+| `dayPlan` | `Array<{ time: string, title: string, note: string }>` | **Phase 1** | Hour-by-hour "How a Local Plans Your Day Here" mini-timeline |
+| `gallery` | `Array<{ url: string, caption: string }>` | **Phase 1** | Curated gallery photos with captions (bundled local assets in `src/assets/destinations/`) |
 | `quickFacts` | `{ unesco: boolean, bestTimeOfDay: string, durationNeeded: string, elevationOrType: string }` | **Phase 1** | Structured quick-reference facts for the guide header & drawer |
 | `relatedTourIds` | `number[]` | **Phase 1** | Existing `tourData[].id` values that visit this destination |
 | `nearbyStayIds` | `string[]` | **Optional** *(Phase 3)* | Linked `staysAndDining[].id` stays near this destination |

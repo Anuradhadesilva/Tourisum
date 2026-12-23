@@ -1,3 +1,5 @@
+import { DESTINATION_IMAGES } from './destinationImages';
+
 export const tourData = [
   {
     id: 1,
@@ -5,8 +7,7 @@ export const tourData = [
     duration: '1 Day',
     category: '1-day',
     route: 'Colombo - Kelaniya - Galle Face',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Colombo_skyline.jpg/1280px-Colombo_skyline.jpg',
+    image: DESTINATION_IMAGES.colombo,
     features: [
       { icon: 'car', text: 'Luxury Van' },
       { icon: 'map', text: 'City Guide' },
@@ -34,9 +35,9 @@ export const tourData = [
       'Optional tips for your guide',
     ],
     photos: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Gangaramaya_Temple.jpg/800px-Gangaramaya_Temple.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Galle_Face_Green_sunset.jpg/800px-Galle_Face_Green_sunset.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Independence_Square_Colombo.jpg/800px-Independence_Square_Colombo.jpg',
+      DESTINATION_IMAGES.colombo,
+      DESTINATION_IMAGES.galleFort,
+      DESTINATION_IMAGES.kandy,
     ],
   },
   {
@@ -45,8 +46,7 @@ export const tourData = [
     duration: '3 Days',
     category: '3-day',
     route: 'Galle - Mirissa - Bentota',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Galle_Fort.jpg/1280px-Galle_Fort.jpg',
+    image: DESTINATION_IMAGES.galleFort,
     features: [
       { icon: 'car', text: 'AC Car' },
       { icon: 'map', text: 'Snorkeling' },
@@ -88,9 +88,9 @@ export const tourData = [
       'Meals & personal beverages',
     ],
     photos: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Mirissa_Beach.jpg/800px-Mirissa_Beach.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Galle_lighthouse.jpg/800px-Galle_lighthouse.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Bentota_beach.jpg/800px-Bentota_beach.jpg',
+      DESTINATION_IMAGES.mirissa,
+      DESTINATION_IMAGES.galleFort,
+      DESTINATION_IMAGES.trincomalee,
     ],
   },
   {
@@ -99,8 +99,7 @@ export const tourData = [
     duration: '5 Days',
     category: '5-day',
     route: 'Kandy - Nuwara Eliya - Ella',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Nine_Arches_Bridge%2C_Demodara.jpg/1280px-Nine_Arches_Bridge%2C_Demodara.jpg',
+    image: DESTINATION_IMAGES.ella,
     features: [
       { icon: 'car', text: 'Mini Bus' },
       { icon: 'map', text: 'Train Ride' },
@@ -157,9 +156,9 @@ export const tourData = [
       'Personal expenses & tips',
     ],
     photos: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/NuwaraEliya_from_top.jpg/800px-NuwaraEliya_from_top.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/SL_Kandy_asv2020-01_img33_Sacred_Tooth_Temple.jpg/800px-SL_Kandy_asv2020-01_img33_Sacred_Tooth_Temple.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Tea_plantation_in_Nuwara_Eliya.jpg/800px-Tea_plantation_in_Nuwara_Eliya.jpg',
+      DESTINATION_IMAGES.nuwaraEliya,
+      DESTINATION_IMAGES.kandy,
+      DESTINATION_IMAGES.ella,
     ],
   },
   {
@@ -168,8 +167,7 @@ export const tourData = [
     duration: '7 Days',
     category: '7-day',
     route: 'Sigiriya - Kandy - Ella - Yala - Mirissa',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/1280px-Sigiriya_%28141688197%29.jpeg',
+    image: DESTINATION_IMAGES.sigiriya,
     features: [
       { icon: 'car', text: 'Premium Van' },
       { icon: 'map', text: 'Safari' },
@@ -241,9 +239,9 @@ export const tourData = [
       'Site entry tickets & 4x4 safari jeep fees',
     ],
     photos: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Yala_Beach.jpg/800px-Yala_Beach.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Polonnaruwa_01.jpg/800px-Polonnaruwa_01.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Dambulla-buddhastupa.jpg/800px-Dambulla-buddhastupa.jpg',
+      DESTINATION_IMAGES.yala,
+      DESTINATION_IMAGES.polonnaruwa,
+      DESTINATION_IMAGES.dambulla,
     ],
   },
 ];

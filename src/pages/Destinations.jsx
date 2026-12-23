@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Award, MapPin, Clock } from 'lucide-react';
 import { SafeImage } from '../components';
 import { destinations, destinationCategories } from '../utils/data';
+import { DESTINATION_IMAGES } from '../utils/data/destinationImages';
 import { buildWhatsAppUrl } from '../utils/config';
 import usePageMeta from '../hooks/usePageMeta';
 
@@ -34,9 +35,10 @@ const Destinations = () => {
       {/* Header Section */}
       <div className="relative h-[50vh] min-h-[450px] pt-24 flex items-center justify-center overflow-hidden mb-14">
         <div className="absolute inset-0 z-0">
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Nine_Arches_Bridge%2C_Demodara.jpg/1280px-Nine_Arches_Bridge%2C_Demodara.jpg"
+          <SafeImage
+            src={DESTINATION_IMAGES.ella}
             alt="Sri Lanka Destinations"
+            loading="eager"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-[#0d1412]/55" />

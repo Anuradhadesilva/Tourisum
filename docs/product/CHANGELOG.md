@@ -19,7 +19,8 @@ All notable changes to **SL Tours Sri Lanka (`Tourisum`)** are recorded here.
 - **V2 Phase 1 (Rich Place Guides & Interactive Tour Drawers):**
   - Split static data into modular `src/utils/data/destinations.js` (12 balanced destinations with history/legend, quick facts, local tips, galleries, and related tours) and `src/utils/data/tours.js` (with `included`, `notIncluded`, and clickable `placeSlugs`), barrel-exported from `src/utils/data.js`.
   - Upgraded `/destinations` (`Destinations.jsx`) to **Discover Sri Lanka** with URL-synced category filters (`All`, `History & Culture`, `Hill Country`, `Beaches`, `Wildlife`) and direct links to `/destination/:slug`.
-  - Added magazine-style `/destination/:slug` (`DestinationGuide.jsx`) with Quick Facts bar, History & Local Legend, Photo Gallery, Local Guide Insider Tip, related tours, and `TouristDestination` JSON-LD SEO.
+  - Added magazine-style `/destination/:slug` (`DestinationGuide.jsx`) with Quick Facts bar, Pull-Quote & 3-Chapter Legend, Interactive Must-See Wonders tabs with "Did You Know?" facts, Before You Go cheat sheet, Do/Avoid local expert box, Hour-by-Hour Local Day Plan, Full-Screen Lightbox Gallery, related tours, and `TouristDestination` JSON-LD SEO.
+  - Replaced fragile external Wikimedia hotlinks across destinations, tours, `Destinations.jsx`, and `Home.jsx` with 13 locally bundled high-resolution destination images in `src/assets/destinations/` (eliminating HTTP 429 broken images).
   - Added accessible `PlaceDetailDrawer` (`src/components/PlaceDetailDrawer.jsx`) and wired clickable place story chips plus `Included / Not Included` sections into `TourDetails.jsx`.
   - Expanded Vitest suite in `src/App.test.jsx` covering destination filtering, `/destination/:slug` guides/fallbacks, and `PlaceDetailDrawer` open/close flows.
 - Extracted shared `WhyChooseUs` component (`src/components/WhyChooseUs.jsx`) to eliminate duplicated feature grid markup between `Home` and `AboutUs`.

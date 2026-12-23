@@ -90,13 +90,24 @@ describe('App routing and core user flows', () => {
     expect(screen.queryByRole('heading', { name: 'Sigiriya Rock Fortress' })).not.toBeInTheDocument();
   });
 
-  it('renders DestinationGuide for a valid slug and shows fallback for an unknown slug', () => {
+  it('renders interactive DestinationGuide sections and lightbox for a valid slug, plus fallback for unknown slug', async () => {
+    const user = userEvent.setup();
     renderAtRoute('/destination/sigiriya');
 
     expect(screen.getByRole('heading', { name: 'Sigiriya Rock Fortress' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /History & Local Legend/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Before You Go Cheat Sheet/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Tours That Visit Sigiriya Rock Fortress/i })).toBeInTheDocument();
     expect(document.title).toContain('Sigiriya Rock Fortress');
+
+    await user.click(screen.getByRole('button', { name: /The Sigiriya Frescoes/i }));
+    expect(screen.getByRole('heading', { name: 'The Sigiriya Frescoes' })).toBeInTheDocument();
+    expect(screen.getByText(/500 frescoes once wrapped the rock face/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Lion Rock rising 200 meters/i }));
+    expect(screen.getByRole('dialog', { name: 'Photo lightbox' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Close photo lightbox' }));
+    expect(screen.queryByRole('dialog', { name: 'Photo lightbox' })).not.toBeInTheDocument();
 
     cleanup();
     renderAtRoute('/destination/unknown-place');
