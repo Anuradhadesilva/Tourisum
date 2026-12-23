@@ -14,6 +14,14 @@ This runs:
 
 Report the exact commands run and their real pass/fail output.
 
+### Automated CI (GitHub Actions)
+`.github/workflows/ci.yml` automatically runs `npm ci` and `bash ./scripts/verify.sh` on:
+- Every pull request targeting `main`
+- Every push to `main`
+- Manual runs via `workflow_dispatch`
+
+Each run records full step logs in GitHub Actions and publishes a Markdown job summary (`$GITHUB_STEP_SUMMARY`) with verification status and `dist/` build size.
+
 ---
 
 ## 2. Visual & Interactive Verification

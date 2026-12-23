@@ -7,6 +7,7 @@
 - [x] Top 10 Destinations showcase (`/destinations`)
 - [x] About Us (`/about`) and Contact Us (`/contact`) pages
 - [x] AI development workflow, documentation system, and verification gate
+- [x] GitHub Actions CI pipeline (`.github/workflows/ci.yml`) for PR and `main` branch lint + build checks
 
 ---
 
