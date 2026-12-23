@@ -23,3 +23,29 @@
 - [x] **Inquiry / Custom Trip Form:** Build an interactive custom itinerary request form backed by `src/services/`.
 - [x] **SEO & Metadata:** Per-page `<title>`, OpenGraph tags, and structured JSON-LD for tours.
 - [x] **Image Optimization:** Lazy-loading images (`loading="lazy"`) and fallback handling for external media.
+
+---
+
+## V2: All-in-One Sri Lanka Travel Guide & Smart Route Planner
+
+### Phase 0 — Documentation & Schema Foundation
+- [x] Define V2 product milestones in `docs/product/ROADMAP.md`.
+- [x] Define V2 data contracts and editorial/copyright rules in `docs/ai/DATA_SCHEMA.md`.
+- [x] Document planned V2 routes, shared components, and modular `src/utils/data/` structure in `docs/ai/ARCHITECTURE.md`.
+
+### Phase 1 — Core Wow Factor (Rich Place Guides & Clickable Tour Drawers)
+- [ ] Enrich core destinations (`Sigiriya`, `Kandy`, `Ella`, `Yala`, `Mirissa`, `Galle`) with history/legend, photo galleries, quick facts, and related tour IDs.
+- [ ] Upgrade `/destinations` (`Destinations.jsx`) with category filters (`All`, `History & Culture`, `Beaches`, `Hill Country`, `Wildlife`) and links to `/destination/:slug`.
+- [ ] Build magazine-style `/destination/:slug` (`DestinationGuide.jsx`) with History & Legend, Photo Gallery, Quick Facts, Nearby Stays & Food, and Tours That Visit This Place.
+- [ ] Build reusable `PlaceDetailDrawer` and wire clickable place chips + `Included / Not Included` section inside `TourDetails.jsx`.
+- [ ] Add SEO metadata (`usePageMeta`) and Vitest tests for `/destination/:slug` and `PlaceDetailDrawer`.
+
+### Phase 2 — Smart Planning (Optimal Route Planner & Month/Coast Weather Guide)
+- [ ] Build `/plan-trip` (`PlanTrip.jsx`): interactive Days (`5 / 7 / 10`), Travel Month (`Jan–Dec`), and Vibe (`Relaxed / Adventure / Luxury / Family`) selector with leg-by-leg drive times, mistake warning box, and prefilled WhatsApp CTA.
+- [ ] Upgrade `Home.jsx` with Hero Quick Trip Selector (`5 / 7 / 10 Days`, `Help Me Plan`), interactive Smart Route Blueprints ("The Right Way vs. The Wrong Way"), Explore by Experience cards, and interactive Best Time to Visit (Month / Coast Weather Guide).
+- [ ] Add `"10-day"` tour package(s) and category filter support across `Header`, `Home`, and `data`.
+
+### Phase 3 — All-in-One Lifestyle (Stays & Dining + Travel Essentials)
+- [ ] Build `/stays-and-food` (`StaysAndFood.jsx`): region-grouped curated Hotels, Villas, Eco-Lodges, and Restaurants (`Sigiriya`, `Kandy`, `Ella`, `Yala`, `Galle / Mirissa`) with price tiers (`$`, `$$`, `$$$`), local recommendations, and editorial disclaimer.
+- [ ] Build `/travel-guide` (`TravelGuide.jsx`): practical scannable cards for Visa (ETA), SIM Cards, Kandy–Ella Train Tickets, Currency & Tipping, Temple Dress Code, and Airport Pickup.
+- [ ] Add Handpicked Stays & Restaurants Preview to `Home.jsx` and update navigation links in `Header` and `Footer`.

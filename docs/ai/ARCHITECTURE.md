@@ -51,6 +51,29 @@
 ---
 
 ## 5. Data & State Flow
-- **Global UI State:** Minimal — local component `useState` for header scroll/mobile menu and `Home` category filter.
-- **URL State:** Tour category filtering uses `?category=<slug>#tours` synced via `useLocation()`.
+- **Global UI State:** Minimal — local component `useState` for header scroll/mobile menu, interactive drawers/tabs, and `Home` category filter.
+- **URL State:** Tour category filtering uses `?category=<slug>#tours` synced via `useSearchParams()`.
 - **Future Growth:** When adding backend/CMS APIs or inquiry forms, place all network logic inside `src/services/` rather than directly inside pages or components.
+
+---
+
+## 6. Planned V2 Expansion (Phases 1–3)
+
+As V2 features are built, keep `src/utils/data.js` as a clean barrel file re-exporting domain modules under `src/utils/data/` (`tours.js`, `destinations.js`, `routes.js`, `seasons.js`, `staysAndDining.js`, `travelEssentials.js`) so no single file becomes a monolith.
+
+### Planned Routes
+| Route | Page Component | Target Phase |
+| :--- | :--- | :--- |
+| `/destination/:slug` | `DestinationGuide` | Phase 1 |
+| `/plan-trip` | `PlanTrip` | Phase 2 |
+| `/stays-and-food` | `StaysAndFood` | Phase 3 |
+| `/travel-guide` | `TravelGuide` | Phase 3 |
+
+### Planned Reusable Components (`src/components/index.js`)
+| Component | Role | Target Phase |
+| :--- | :--- | :--- |
+| `PlaceDetailDrawer` | Slide-over history, quick facts & photo drawer opened from `TourDetails` itinerary stops | Phase 1 |
+| `RouteBlueprintTabs` | Interactive 5 / 7 / 10-day optimal loop with drive times & "Avoid This Mistake" callout | Phase 2 |
+| `SeasonWeatherGuide` | Interactive 12-month monsoon & coast selector (South/West vs. East Coast) | Phase 2 |
+| `ExperienceGrid` | Visual category cards linking to destinations, planner, and stays/food | Phase 2 |
+| `StaysPreview` | Homepage showcase of handpicked local stays & dining linking to `/stays-and-food` | Phase 3 |
