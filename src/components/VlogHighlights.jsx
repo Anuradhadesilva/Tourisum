@@ -34,7 +34,7 @@ const VlogHighlights = () => {
               </div>
               <div className="p-6">
                 <h3 className="text-xl font-bold font-serif text-[#16201c]">{vlog.title}</h3>
-                <p className="text-[#64706b] text-sm mt-2">Discover the beautiful moments captured by our travelers.</p>
+                <p className="text-[#64706b] text-base mt-2">Discover the beautiful moments captured by our travelers.</p>
               </div>
             </div>
           ))}

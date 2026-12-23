@@ -2,6 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { HeroSection, TourPackageCard, VlogHighlights, SafeImage, WhyChooseUs } from '../components';
 import { tourData } from '../utils/data';
+import { DESTINATION_IMAGES } from '../utils/data/destinationImages';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../utils/config';
 import usePageMeta from '../hooks/usePageMeta';
 import { Star } from 'lucide-react';
@@ -113,8 +114,8 @@ const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-auto md:h-[500px]">
-            <Link to="/destinations" className="md:col-span-2 relative rounded-2xl overflow-hidden group cursor-pointer h-64 md:h-full block">
-              <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/1280px-Sigiriya_%28141688197%29.jpeg" alt="Sigiriya" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <Link to="/destination/sigiriya" className="md:col-span-2 relative rounded-2xl overflow-hidden group cursor-pointer h-64 md:h-full block">
+              <SafeImage src={DESTINATION_IMAGES.sigiriya} alt="Sigiriya" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-6 left-6">
                 <h3 className="text-white text-2xl font-bold font-serif">Sigiriya Rock Fortress</h3>
@@ -122,16 +123,16 @@ const Home = () => {
               </div>
             </Link>
             <div className="flex flex-col gap-6 h-full">
-              <Link to="/destinations" className="relative rounded-2xl overflow-hidden group cursor-pointer h-64 md:h-1/2 block">
-                <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Nine_Arches_Bridge%2C_Demodara.jpg/800px-Nine_Arches_Bridge%2C_Demodara.jpg" alt="Ella" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <Link to="/destination/ella" className="relative rounded-2xl overflow-hidden group cursor-pointer h-64 md:h-1/2 block">
+                <SafeImage src={DESTINATION_IMAGES.ella} alt="Ella" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-6 left-6">
                   <h3 className="text-white text-xl font-bold font-serif">Ella & Nine Arches</h3>
                   <p className="text-gray-200 text-sm">Misty Mountains</p>
                 </div>
               </Link>
-              <Link to="/destinations" className="relative rounded-2xl overflow-hidden group cursor-pointer h-64 md:h-1/2 block">
-                <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Mirissa_Beach.jpg/800px-Mirissa_Beach.jpg" alt="Mirissa" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <Link to="/destination/mirissa" className="relative rounded-2xl overflow-hidden group cursor-pointer h-64 md:h-1/2 block">
+                <SafeImage src={DESTINATION_IMAGES.mirissa} alt="Mirissa" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-6 left-6">
                   <h3 className="text-white text-xl font-bold font-serif">Mirissa Beach</h3>

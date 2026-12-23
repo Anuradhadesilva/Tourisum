@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import TourDetails from './pages/TourDetails';
 import Destinations from './pages/Destinations';
+import DestinationGuide from './pages/DestinationGuide';
 import AboutUs from './pages/AboutUs';
 import ContactUs from './pages/ContactUs';
 import NotFound from './pages/NotFound';
@@ -17,6 +18,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/tour/:id" element={<TourDetails />} />
         <Route path="/destinations" element={<Destinations />} />
+        <Route path="/destination/:slug" element={<DestinationGuide />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/contact" element={<ContactUs />} />
         <Route path="*" element={<NotFound />} />

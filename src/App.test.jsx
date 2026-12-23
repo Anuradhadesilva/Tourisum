@@ -75,4 +75,59 @@ describe('App routing and core user flows', () => {
       expect.stringContaining('https://wa.me/94721058986?text=')
     );
   });
+
+  it('filters destinations by category on /destinations and links to /destination/:slug', async () => {
+    const user = userEvent.setup();
+    renderAtRoute('/destinations');
+
+    expect(screen.getByRole('heading', { name: 'Discover Sri Lanka' })).toBeInTheDocument();
+    expect(screen.getByText('Showing 12 curated destination guides')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Wildlife' }));
+    expect(screen.getByText('Showing 2 curated destination guides')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Yala National Park' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Minneriya National Park' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Sigiriya Rock Fortress' })).not.toBeInTheDocument();
+  });
+
+  it('renders interactive DestinationGuide sections and lightbox for a valid slug, plus fallback for unknown slug', async () => {
+    const user = userEvent.setup();
+    renderAtRoute('/destination/sigiriya');
+
+    expect(screen.getByRole('heading', { name: 'Sigiriya Rock Fortress' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /History & Local Legend/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Before You Go Cheat Sheet/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Tours That Visit Sigiriya Rock Fortress/i })).toBeInTheDocument();
+    expect(document.title).toContain('Sigiriya Rock Fortress');
+
+    await user.click(screen.getByRole('button', { name: /The Sigiriya Frescoes/i }));
+    expect(screen.getByRole('heading', { name: 'The Sigiriya Frescoes' })).toBeInTheDocument();
+    expect(screen.getByText(/500 frescoes once wrapped the rock face/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Lion Rock rising 200 meters/i }));
+    expect(screen.getByRole('dialog', { name: 'Photo lightbox' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Close photo lightbox' }));
+    expect(screen.queryByRole('dialog', { name: 'Photo lightbox' })).not.toBeInTheDocument();
+
+    cleanup();
+    renderAtRoute('/destination/unknown-place');
+    expect(screen.getByRole('heading', { name: 'Destination Not Found' })).toBeInTheDocument();
+  });
+
+  it('opens and closes PlaceDetailDrawer from clickable itinerary stops on TourDetails', async () => {
+    const user = userEvent.setup();
+    renderAtRoute('/tour/4');
+
+    expect(screen.getByRole('heading', { name: /What's Included/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Explore Sigiriya Rock Fortress/i }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Open Full Place Guide/i })).toHaveAttribute(
+      'href',
+      '/destination/sigiriya'
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Close drawer' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
 });

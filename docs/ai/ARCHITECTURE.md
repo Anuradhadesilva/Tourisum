@@ -27,7 +27,8 @@
 | :--- | :--- | :--- |
 | `/` | `Home` | Supports query filter `/?category=1-day\|3-day\|5-day\|7-day#tours` |
 | `/tour/:id` | `TourDetails` | Looks up tour by numeric `id` in `tourData`; renders fallback if not found |
-| `/destinations` | `Destinations` | Displays alternating showcase of `top10Destinations` |
+| `/destinations` | `Destinations` | Discover Sri Lanka showcase with `?category=` filtering (`History & Culture`, `Hill Country`, `Beaches`, `Wildlife`) |
+| `/destination/:slug` | `DestinationGuide` | Magazine-style place guide with History & Legend, Quick Facts, Photo Gallery, and related tours |
 | `/about` | `AboutUs` | Brand story and guide profile |
 | `/contact` | `ContactUs` | Contact details and interactive custom trip inquiry form (supports `?tour=<title>` preselection) |
 | `*` | `NotFound` | Styled 404 fallback page for unmatched routes |
@@ -47,6 +48,7 @@
 | `ScrollToTop` | none | Resets scroll position on route transitions without a URL hash |
 | `SafeImage` | `{ src, alt, className, loading }` | Lazy-loading image with graceful fallback UI on load error |
 | `WhyChooseUs` | `{ eyebrow, title, variant }` | Shared 6-card trust/value proposition grid used on `Home` and `AboutUs` |
+| `PlaceDetailDrawer` | `{ destination, onClose }` | Accessible slide-over place story, quick facts & gallery drawer used on `TourDetails` |
 
 ---
 
