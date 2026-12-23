@@ -22,7 +22,7 @@ Maintain visual consistency across every page and component of **SL Tours Sri La
 
 ## 2. Typography
 - **Base Font (Sans):** `Outfit` loaded via Google Fonts in `src/index.css` (`--font-sans`).
-- **Editorial Headings (Serif):** `Playfair Display` loaded via Google Fonts in `src/index.css` (`--font-serif`, applied via `font-serif font-bold`).
+- **Editorial Headings (Serif):** `Lora` loaded via Google Fonts in `src/index.css` (`--font-serif`, applied via `font-serif font-bold` with `lining-nums` for full-height crisp numerals).
 - **Eyebrow Labels:** Uppercase, wide tracking, `text-sm font-semibold tracking-widest uppercase text-[#c87d14]` on light surfaces (`text-[#f7a01a]` on dark heroes).
 - **Body Text:** `text-[#4b5853]` on light surfaces, `text-stone-300` / `text-stone-400` on dark surfaces, `leading-relaxed`.
 

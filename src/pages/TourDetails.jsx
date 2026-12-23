@@ -10,6 +10,7 @@ import {
   BookOpen,
   CheckCircle2,
   XCircle,
+  ChevronRight,
 } from 'lucide-react';
 import { SafeImage, PlaceDetailDrawer } from '../components';
 import { tourData, getDestinationBySlug } from '../utils/data';
@@ -102,7 +103,7 @@ const TourDetails = () => {
         <div className="lg:col-span-2">
           {/* Overview */}
           <section className="mb-12">
-            <h4 className="text-[#c87d14] font-semibold uppercase tracking-widest text-xs mb-2">
+            <h4 className="text-[#c87d14] font-semibold uppercase tracking-widest text-sm mb-2">
               Journey Summary
             </h4>
             <h2 className="text-3xl font-serif font-bold mb-4 border-b border-[#e7e2d8] pb-4 text-[#16201c]">
@@ -115,13 +116,13 @@ const TourDetails = () => {
 
           {/* Itinerary / Plan */}
           <section className="mb-12">
-            <h4 className="text-[#c87d14] font-semibold uppercase tracking-widest text-xs mb-2">
+            <h4 className="text-[#c87d14] font-semibold uppercase tracking-widest text-sm mb-2">
               Day-by-Day
             </h4>
             <h2 className="text-3xl font-serif font-bold mb-2 border-b border-[#e7e2d8] pb-4 text-[#16201c]">
               The Plan
             </h2>
-            <p className="text-sm text-[#4b5853] mb-6">
+            <p className="text-base text-[#4b5853] mb-6">
               Tap any highlighted place below to read its history, local tips, and photo gallery without leaving this tour.
             </p>
             <div className="space-y-6">
@@ -136,31 +137,33 @@ const TourDetails = () => {
                     className="flex gap-6 bg-white p-6 rounded-2xl border border-[#e7e2d8] shadow-sm hover:shadow-md hover:border-[#0b7a5c]/30 transition-all"
                   >
                     <div className="flex-shrink-0 flex flex-col items-center">
-                      <div className="w-12 h-12 rounded-full bg-[#0b7a5c] flex items-center justify-center font-bold text-xl mb-2 text-white shadow-md">
+                      <div className="w-12 h-12 flex-shrink-0 rounded-full bg-[#0b7a5c] flex items-center justify-center font-bold text-xl mb-2 text-white shadow-md">
                         {dayPlan.day}
                       </div>
                       {index !== tour.itinerary.length - 1 && (
-                        <div className="w-0.5 h-full bg-[#e7e2d8] mt-2" />
+                        <div className="w-0.5 flex-1 bg-[#e7e2d8] mt-1" />
                       )}
                     </div>
                     <div className="pb-2 flex-1">
                       <h3 className="text-xl font-serif font-bold mb-2 text-[#16201c]">
                         Day {dayPlan.day}: {dayPlan.title}
                       </h3>
-                      <p className="text-[#4b5853] leading-relaxed">
+                      <p className="text-base text-[#4b5853] leading-relaxed">
                         {dayPlan.description}
                       </p>
 
                       {linkedPlaces.length > 0 && (
-                        <div className="mt-4 flex flex-wrap gap-2">
+                        <div className="mt-4 flex flex-wrap gap-2.5">
                           {linkedPlaces.map((place) => (
                             <button
                               key={place.slug}
                               type="button"
                               onClick={() => setSelectedPlace(place)}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#faf8f4] border border-[#0b7a5c]/30 text-[#0b7a5c] hover:bg-[#0b7a5c] hover:text-white transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-[#0b7a5c]/10 border border-[#0b7a5c]/40 text-[#0b7a5c] hover:bg-[#0b7a5c] hover:text-white transition-colors cursor-pointer"
                             >
-                              <BookOpen size={13} /> {place.name} Story
+                              <BookOpen size={15} />
+                              <span>Explore {place.name} &mdash; History &amp; Photos</span>
+                              <ChevronRight size={15} />
                             </button>
                           ))}
                         </div>
@@ -174,7 +177,7 @@ const TourDetails = () => {
 
           {/* Included / Not Included */}
           <section className="mb-12">
-            <h4 className="text-[#c87d14] font-semibold uppercase tracking-widest text-xs mb-2">
+            <h4 className="text-[#c87d14] font-semibold uppercase tracking-widest text-sm mb-2">
               Good To Know
             </h4>
             <h2 className="text-3xl font-serif font-bold mb-6 border-b border-[#e7e2d8] pb-4 text-[#16201c]">
@@ -182,15 +185,15 @@ const TourDetails = () => {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-white p-6 rounded-2xl border border-[#e7e2d8]">
-                <h3 className="text-lg font-serif font-bold text-[#0b7a5c] mb-4 flex items-center gap-2">
-                  <CheckCircle2 size={20} /> Included
+                <h3 className="text-xl font-serif font-bold text-[#0b7a5c] mb-4 flex items-center gap-2">
+                  <CheckCircle2 size={22} /> Included
                 </h3>
-                <ul className="space-y-3 text-sm text-[#4b5853]">
+                <ul className="space-y-3.5 text-base text-[#4b5853] leading-relaxed">
                   {tour.included.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <CheckCircle2
-                        size={16}
-                        className="text-[#0b7a5c] flex-shrink-0 mt-0.5"
+                        size={18}
+                        className="text-[#0b7a5c] flex-shrink-0 mt-1"
                       />
                       <span>{item}</span>
                     </li>
@@ -198,15 +201,15 @@ const TourDetails = () => {
                 </ul>
               </div>
               <div className="bg-white p-6 rounded-2xl border border-[#e7e2d8]">
-                <h3 className="text-lg font-serif font-bold text-[#16201c] mb-4 flex items-center gap-2">
-                  <XCircle size={20} className="text-[#c87d14]" /> Not Included
+                <h3 className="text-xl font-serif font-bold text-[#16201c] mb-4 flex items-center gap-2">
+                  <XCircle size={22} className="text-[#c87d14]" /> Not Included
                 </h3>
-                <ul className="space-y-3 text-sm text-[#4b5853]">
+                <ul className="space-y-3.5 text-base text-[#4b5853] leading-relaxed">
                   {tour.notIncluded.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <XCircle
-                        size={16}
-                        className="text-[#c87d14] flex-shrink-0 mt-0.5"
+                        size={18}
+                        className="text-[#c87d14] flex-shrink-0 mt-1"
                       />
                       <span>{item}</span>
                     </li>
@@ -218,7 +221,7 @@ const TourDetails = () => {
 
           {/* Photo Gallery */}
           <section>
-            <h4 className="text-[#c87d14] font-semibold uppercase tracking-widest text-xs mb-2">
+            <h4 className="text-[#c87d14] font-semibold uppercase tracking-widest text-sm mb-2">
               Highlights
             </h4>
             <h2 className="text-3xl font-serif font-bold mb-6 border-b border-[#e7e2d8] pb-4 text-[#16201c]">
@@ -247,7 +250,7 @@ const TourDetails = () => {
             <h3 className="text-2xl font-serif font-bold mb-4 text-center text-[#16201c]">
               Ready for this adventure?
             </h3>
-            <p className="text-[#4b5853] text-center mb-8 text-[15px] leading-relaxed">
+            <p className="text-[#4b5853] text-center mb-8 text-base leading-relaxed">
               Message us directly on WhatsApp to customize this tour, get pricing, and book your dates.
             </p>
 
@@ -267,7 +270,7 @@ const TourDetails = () => {
               Customize This Tour
             </Link>
 
-            <div className="mt-8 flex flex-col gap-5 text-[#4b5853] text-sm border-t border-[#e7e2d8] pt-6">
+            <div className="mt-8 flex flex-col gap-5 text-[#4b5853] text-base border-t border-[#e7e2d8] pt-6">
               <div className="flex items-center gap-4">
                 <div className="bg-[#0b7a5c]/10 p-2.5 rounded-full">
                   <Calendar size={18} className="text-[#0b7a5c]" />

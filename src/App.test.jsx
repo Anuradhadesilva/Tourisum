@@ -120,7 +120,7 @@ describe('App routing and core user flows', () => {
 
     expect(screen.getByRole('heading', { name: /What's Included/i })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Sigiriya Rock Fortress Story/i }));
+    await user.click(screen.getByRole('button', { name: /Explore Sigiriya Rock Fortress/i }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Open Full Place Guide/i })).toHaveAttribute(
       'href',

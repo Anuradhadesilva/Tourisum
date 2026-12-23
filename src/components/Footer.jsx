@@ -75,7 +75,7 @@ const Footer = () => {
               </span>
               <span className="text-stone-400 text-[11px] tracking-[0.25em] uppercase mt-1">Sri Lanka</span>
             </Link>
-            <p className="text-stone-400 text-sm lg:text-center mb-8 max-w-xs leading-relaxed">
+            <p className="text-stone-400 text-base lg:text-center mb-8 max-w-xs leading-relaxed">
               Tailor-made private journeys across Sri Lanka with trusted local guides.
             </p>
             <div className="flex gap-3">

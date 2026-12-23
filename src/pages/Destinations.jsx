@@ -66,7 +66,7 @@ const Destinations = () => {
                 key={category.id}
                 type="button"
                 onClick={() => selectCategory(category.id)}
-                className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer ${
+                className={`px-6 py-2.5 rounded-full text-base font-semibold transition-all cursor-pointer ${
                   isActive
                     ? 'bg-[#0b7a5c] text-white shadow-md'
                     : 'bg-[#faf8f4] text-[#4b5853] border border-[#e7e2d8] hover:border-[#0b7a5c] hover:text-[#0b7a5c]'
@@ -77,7 +77,7 @@ const Destinations = () => {
             );
           })}
         </div>
-        <p className="text-center text-sm text-[#4b5853] mt-4">
+        <p className="text-center text-base text-[#4b5853] mt-4">
           Showing {filteredDestinations.length} curated destination guides
         </p>
       </div>
@@ -125,7 +125,7 @@ const Destinations = () => {
                 )}
               </div>
 
-              <h4 className="text-[#c87d14] font-semibold uppercase tracking-widest text-xs mb-2">
+              <h4 className="text-[#c87d14] font-semibold uppercase tracking-widest text-sm mb-2">
                 {dest.subtitle}
               </h4>
               <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#16201c] mb-4">
@@ -140,14 +140,14 @@ const Destinations = () => {
                 {dest.description}
               </p>
 
-              <div className="flex items-center gap-2 text-sm text-[#4b5853] mb-6">
-                <Clock size={15} className="text-[#0b7a5c]" />
+              <div className="flex items-center gap-2 text-base text-[#4b5853] mb-6">
+                <Clock size={17} className="text-[#0b7a5c]" />
                 <span>Recommended visit: {dest.quickFacts.durationNeeded}</span>
               </div>
 
               <Link
                 to={`/destination/${dest.slug}`}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0b7a5c] hover:bg-[#086149] text-white font-semibold text-sm transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0b7a5c] hover:bg-[#086149] text-white font-semibold text-base transition-colors shadow-sm"
               >
                 Read Full Guide <ArrowRight size={16} />
               </Link>

@@ -96,7 +96,7 @@ const PlaceDetailDrawer = ({ destination, onClose }) => {
             >
               {destination.name}
             </h2>
-            <p className="text-stone-200 text-sm mt-0.5">{destination.subtitle}</p>
+            <p className="text-stone-200 text-base mt-0.5">{destination.subtitle}</p>
           </div>
         </div>
 
@@ -108,7 +108,7 @@ const PlaceDetailDrawer = ({ destination, onClose }) => {
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#c87d14] mb-1">
                 <Sun size={14} /> Best Time
               </div>
-              <p className="text-sm font-medium text-[#16201c]">
+              <p className="text-base font-medium text-[#16201c]">
                 {destination.quickFacts.bestTimeOfDay}
               </p>
             </div>
@@ -116,7 +116,7 @@ const PlaceDetailDrawer = ({ destination, onClose }) => {
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#c87d14] mb-1">
                 <Clock size={14} /> Time Needed
               </div>
-              <p className="text-sm font-medium text-[#16201c]">
+              <p className="text-base font-medium text-[#16201c]">
                 {destination.quickFacts.durationNeeded}
               </p>
             </div>
@@ -124,27 +124,27 @@ const PlaceDetailDrawer = ({ destination, onClose }) => {
 
           {/* History & Legend */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#c87d14] mb-2">
+            <h3 className="text-sm font-semibold uppercase tracking-widest text-[#c87d14] mb-2">
               History &amp; Local Legend
             </h3>
-            <p className="text-[#4b5853] leading-relaxed text-[15px]">
+            <p className="text-[#4b5853] leading-relaxed text-base">
               {destination.history}
             </p>
           </div>
 
           {/* Local Tip */}
           <div className="bg-white border-l-4 border-[#0b7a5c] rounded-r-2xl p-4 shadow-sm">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b7a5c] mb-1">
-              <Compass size={14} /> Local Guide Tip
+            <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#0b7a5c] mb-1">
+              <Compass size={15} /> Local Guide Tip
             </div>
-            <p className="text-sm text-[#4b5853] leading-relaxed">
+            <p className="text-base text-[#4b5853] leading-relaxed">
               {destination.localTip}
             </p>
           </div>
 
           {/* Gallery Preview */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#c87d14] mb-3">
+            <h3 className="text-sm font-semibold uppercase tracking-widest text-[#c87d14] mb-3">
               Photo Highlights
             </h3>
             <div className="grid grid-cols-2 gap-3">
@@ -160,7 +160,7 @@ const PlaceDetailDrawer = ({ destination, onClose }) => {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <figcaption className="p-2.5 text-xs text-[#4b5853] leading-snug">
+                  <figcaption className="p-3 text-sm text-[#4b5853] leading-snug">
                     {photo.caption}
                   </figcaption>
                 </figure>
