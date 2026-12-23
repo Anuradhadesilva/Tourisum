@@ -15,7 +15,7 @@ const Header = () => {
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 border-b ${scrolled ? 'bg-[#0a0a0c]/95 backdrop-blur-xl border-white/10 py-4 shadow-2xl' : 'bg-transparent border-transparent py-6'}`}>
+    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 border-b ${scrolled ? 'bg-[#0a0a0c]/95 backdrop-blur-xl border-white/10 py-4 shadow-2xl' : 'bg-gradient-to-b from-black/70 via-black/30 to-transparent border-transparent py-6'}`}>
       <div className="container mx-auto px-8 max-w-7xl flex items-center justify-between">
         
         {/* Logo */}

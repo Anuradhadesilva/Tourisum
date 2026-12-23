@@ -40,10 +40,10 @@ const AboutUs = () => {
   ];
 
   return (
-    <div className="bg-white min-h-screen pt-24 pb-12 font-sans">
+    <div className="bg-white min-h-screen pb-12 font-sans">
       
       {/* Header Section */}
-      <div className="relative h-[40vh] min-h-[400px] flex items-center justify-center overflow-hidden mb-24">
+      <div className="relative h-[50vh] min-h-[450px] pt-24 flex items-center justify-center overflow-hidden mb-24">
         <div className="absolute inset-0 z-0">
           <img 
             src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Tea_plantation_in_Nuwara_Eliya.jpg/1920px-Tea_plantation_in_Nuwara_Eliya.jpg" 

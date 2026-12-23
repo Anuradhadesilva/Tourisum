@@ -7,10 +7,10 @@ const Destinations = () => {
   }, []);
 
   return (
-    <div className="bg-white min-h-screen pt-24 pb-12 font-sans">
+    <div className="bg-white min-h-screen pb-12 font-sans">
       
       {/* Header Section */}
-      <div className="relative h-[40vh] min-h-[400px] flex items-center justify-center overflow-hidden mb-20">
+      <div className="relative h-[50vh] min-h-[450px] pt-24 flex items-center justify-center overflow-hidden mb-20">
         <div className="absolute inset-0 z-0">
           <img 
             src="https://picsum.photos/seed/srilankadestinations/1920/1080" 
