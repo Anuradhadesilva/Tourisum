@@ -1,8 +1,15 @@
 import React from 'react';
+import { SafeImage } from '../components';
 import { top10Destinations } from '../utils/data';
 import { buildWhatsAppUrl } from '../utils/config';
+import usePageMeta from '../hooks/usePageMeta';
 
 const Destinations = () => {
+  usePageMeta({
+    title: 'Top 10 Destinations in Sri Lanka',
+    description: 'Discover the top 10 must-visit destinations in Sri Lanka, from Sigiriya Rock Fortress and Ella to Yala National Park and Mirissa Beach.',
+  });
+
   return (
     <div className="bg-white min-h-screen pb-12 font-sans">
       
@@ -37,7 +44,7 @@ const Destinations = () => {
             {/* Image Box */}
             <div className="w-full md:w-1/2 relative">
               <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-[4/3]">
-                <img 
+                <SafeImage 
                   src={dest.image} 
                   alt={dest.name} 
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"

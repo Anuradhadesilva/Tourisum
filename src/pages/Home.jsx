@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { HeroSection, TourPackageCard, VlogHighlights } from '../components';
+import { HeroSection, TourPackageCard, VlogHighlights, SafeImage } from '../components';
 import { tourData } from '../utils/data';
-import { buildWhatsAppUrl } from '../utils/config';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../utils/config';
+import usePageMeta from '../hooks/usePageMeta';
 import { Shield, FileText, Settings, Users, Clock, Award, Star } from 'lucide-react';
 
 const Home = () => {
@@ -10,6 +11,23 @@ const Home = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const categoryParam = searchParams.get('category');
   const filter = categoryParam || 'all';
+
+  const agencyJsonLd = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'TravelAgency',
+      name: SITE_CONFIG.brandName,
+      telephone: SITE_CONFIG.phoneDisplay,
+      email: SITE_CONFIG.email,
+      address: SITE_CONFIG.address,
+    }),
+    []
+  );
+
+  usePageMeta({
+    title: 'Tailor-Made Sri Lanka Tours & Travel',
+    jsonLd: agencyJsonLd,
+  });
 
   useEffect(() => {
     if (categoryParam || location.hash === '#tours') {
@@ -98,7 +116,7 @@ const Home = () => {
         <div className="container mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center gap-16">
           <div className="md:w-1/2">
             <div className="relative">
-              <img src="https://res.cloudinary.com/dyurxo3oj/image/upload/v1789964608/images.jpg" alt="SL Tours Guide" className="rounded-2xl shadow-2xl z-10 relative object-cover h-[500px] w-full" />
+              <SafeImage src="https://res.cloudinary.com/dyurxo3oj/image/upload/v1789964608/images.jpg" alt="SL Tours Guide" className="rounded-2xl shadow-2xl z-10 relative object-cover h-[500px] w-full" />
               <div className="absolute -bottom-6 -right-6 w-full h-full border-2 border-[#0b8c6a] rounded-2xl z-0"></div>
             </div>
           </div>
@@ -129,7 +147,7 @@ const Home = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-auto md:h-[500px]">
             <Link to="/destinations" className="md:col-span-2 relative rounded-2xl overflow-hidden group cursor-pointer h-64 md:h-full block">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/1280px-Sigiriya_%28141688197%29.jpeg" alt="Sigiriya" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/1280px-Sigiriya_%28141688197%29.jpeg" alt="Sigiriya" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-6 left-6">
                 <h3 className="text-white text-2xl font-bold font-serif">Sigiriya Rock Fortress</h3>
@@ -138,7 +156,7 @@ const Home = () => {
             </Link>
             <div className="flex flex-col gap-6 h-full">
               <Link to="/destinations" className="relative rounded-2xl overflow-hidden group cursor-pointer h-64 md:h-1/2 block">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Nine_Arches_Bridge%2C_Demodara.jpg/800px-Nine_Arches_Bridge%2C_Demodara.jpg" alt="Ella" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Nine_Arches_Bridge%2C_Demodara.jpg/800px-Nine_Arches_Bridge%2C_Demodara.jpg" alt="Ella" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-6 left-6">
                   <h3 className="text-white text-xl font-bold font-serif">Ella & Nine Arches</h3>
@@ -146,7 +164,7 @@ const Home = () => {
                 </div>
               </Link>
               <Link to="/destinations" className="relative rounded-2xl overflow-hidden group cursor-pointer h-64 md:h-1/2 block">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Mirissa_Beach.jpg/800px-Mirissa_Beach.jpg" alt="Mirissa" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Mirissa_Beach.jpg/800px-Mirissa_Beach.jpg" alt="Mirissa" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-6 left-6">
                   <h3 className="text-white text-xl font-bold font-serif">Mirissa Beach</h3>

@@ -1,7 +1,14 @@
 import React from 'react';
 import { Shield, FileText, Settings, Users, Clock, Award } from 'lucide-react';
+import { SafeImage } from '../components';
+import usePageMeta from '../hooks/usePageMeta';
 
 const AboutUs = () => {
+  usePageMeta({
+    title: 'About Us',
+    description: 'Meet Lal De Silva and the SLTDA-licensed SL Tours Sri Lanka team crafting personalized private journeys for over 15 years.',
+  });
+
   const features = [
     {
       icon: <Shield size={40} strokeWidth={1.5} />,
@@ -125,10 +132,10 @@ const AboutUs = () => {
           <h2 className="text-4xl lg:text-5xl font-serif font-bold text-[#111]">Happy Travelers</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Train_from_Kandy_to_Ella.jpg/800px-Train_from_Kandy_to_Ella.jpg" alt="Happy tourist on train" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Tourists_at_Sigiriya.jpg/800px-Tourists_at_Sigiriya.jpg" alt="Happy tourist at Sigiriya" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Tea_plucking_in_Sri_Lanka.jpg/800px-Tea_plucking_in_Sri_Lanka.jpg" alt="Tea plucking experience" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Tourists_in_Galle_Fort.jpg/800px-Tourists_in_Galle_Fort.jpg" alt="Tourists in Galle" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
+          <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Train_from_Kandy_to_Ella.jpg/800px-Train_from_Kandy_to_Ella.jpg" alt="Happy tourist on train" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
+          <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Tourists_at_Sigiriya.jpg/800px-Tourists_at_Sigiriya.jpg" alt="Happy tourist at Sigiriya" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
+          <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Tea_plucking_in_Sri_Lanka.jpg/800px-Tea_plucking_in_Sri_Lanka.jpg" alt="Tea plucking experience" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
+          <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Tourists_in_Galle_Fort.jpg/800px-Tourists_in_Galle_Fort.jpg" alt="Tourists in Galle" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
         </div>
       </section>
 

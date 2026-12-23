@@ -1,12 +1,37 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, MapPin, Clock, MessageCircle, Calendar, Car } from 'lucide-react';
+import { SafeImage } from '../components';
 import { tourData } from '../utils/data';
-import { buildWhatsAppUrl } from '../utils/config';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../utils/config';
+import usePageMeta from '../hooks/usePageMeta';
 
 const TourDetails = () => {
   const { id } = useParams();
   const tour = tourData.find(t => t.id === parseInt(id, 10));
+
+  const tripJsonLd = useMemo(() => {
+    if (!tour) {
+      return null;
+    }
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'TouristTrip',
+      name: tour.title,
+      description: tour.overview,
+      image: tour.image,
+      provider: {
+        '@type': 'TravelAgency',
+        name: SITE_CONFIG.brandName,
+      },
+    };
+  }, [tour]);
+
+  usePageMeta({
+    title: tour ? `${tour.title} (${tour.duration})` : 'Tour Not Found',
+    description: tour ? tour.overview : 'The requested Sri Lanka tour package could not be found.',
+    jsonLd: tripJsonLd,
+  });
 
   if (!tour) {
     return (
@@ -89,7 +114,7 @@ const TourDetails = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {tour.photos.map((photo, index) => (
                 <div key={photo} className="rounded-xl overflow-hidden aspect-video border border-white/10 shadow-lg">
-                  <img src={photo} alt={`${tour.title} highlight ${index + 1}`} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+                  <SafeImage src={photo} alt={`${tour.title} highlight ${index + 1}`} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
                 </div>
               ))}
             </div>

@@ -4,6 +4,7 @@ import { Phone, Mail, Clock, Send, MessageCircle, CheckCircle2, AlertCircle } fr
 import { SITE_CONFIG, buildWhatsAppUrl } from '../utils/config';
 import { tourData } from '../utils/data';
 import { validateInquiry, submitInquiry } from '../services/inquiryService';
+import usePageMeta from '../hooks/usePageMeta';
 
 const CUSTOM_TOUR_OPTION = 'Custom / Tailor-Made Itinerary';
 
@@ -21,6 +22,11 @@ const buildInitialForm = (tourParam) => {
 };
 
 const ContactUs = () => {
+  usePageMeta({
+    title: 'Contact & Custom Trip Inquiry',
+    description: 'Plan your custom Sri Lanka itinerary with SL Tours. Message us on WhatsApp or send a trip inquiry for a fast quote.',
+  });
+
   const [searchParams] = useSearchParams();
   const tourParam = searchParams.get('tour');
 

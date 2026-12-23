@@ -14,7 +14,7 @@
 | `src/components/` | Reusable UI building blocks, barrel-exported via `src/components/index.js`. |
 | `src/utils/config.js` | Centralized brand contact info (`SITE_CONFIG`) and `buildWhatsAppUrl` helper. |
 | `src/utils/data.js` | Canonical static data (`tourData`, `top10Destinations`). |
-| `src/hooks/` | Custom React hooks (shared stateful logic). |
+| `src/hooks/` | Custom React hooks (`usePageMeta.js` for per-page `<title>`, `<meta>`, and JSON-LD). |
 | `src/services/` | External API clients, booking/email services (`inquiryService.js`), and config wrappers. |
 | `src/assets/` | Bundled static media (e.g., `hero.png`, local images). |
 | `public/` | Unprocessed static assets (`favicon.svg`, `icons.svg`). |
@@ -45,6 +45,7 @@
 | `FloatingWhatsApp` | none | Fixed bottom-right WhatsApp chat button |
 | `Footer` | none | Global site footer |
 | `ScrollToTop` | none | Resets scroll position on route transitions without a URL hash |
+| `SafeImage` | `{ src, alt, className, loading }` | Lazy-loading image with graceful fallback UI on load error |
 
 ---
 

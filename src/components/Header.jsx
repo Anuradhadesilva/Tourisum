@@ -6,6 +6,7 @@ import { buildWhatsAppUrl } from '../utils/config';
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [toursMenuOpen, setToursMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,16 +33,40 @@ const Header = () => {
           <Link to="/" className="text-gray-300 hover:text-white transition-colors">Home</Link>
           <Link to="/about" className="text-gray-300 hover:text-white transition-colors">About Us</Link>
           <Link to="/destinations" className="text-gray-300 hover:text-white transition-colors">Destinations</Link>
-          <div className="relative group cursor-pointer flex items-center gap-1 text-gray-300 hover:text-white transition-colors py-2">
-            Our Tours <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />
+          <div
+            className="relative py-2"
+            onMouseEnter={() => setToursMenuOpen(true)}
+            onMouseLeave={() => setToursMenuOpen(false)}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                setToursMenuOpen(false);
+              }
+            }}
+          >
+            <button
+              type="button"
+              aria-expanded={toursMenuOpen}
+              aria-haspopup="menu"
+              onClick={() => setToursMenuOpen((open) => !open)}
+              className="cursor-pointer flex items-center gap-1 text-gray-300 hover:text-white transition-colors"
+            >
+              Our Tours <ChevronDown size={14} className={`transition-transform duration-300 ${toursMenuOpen ? 'rotate-180' : ''}`} />
+            </button>
             
             {/* Invisible bridge to prevent hover loss */}
-            <div className="absolute top-full left-0 pt-4 w-48 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
+            <div
+              role="menu"
+              className={`absolute top-full left-0 pt-4 w-48 transition-all duration-300 transform z-50 ${
+                toursMenuOpen
+                  ? 'opacity-100 pointer-events-auto translate-y-0'
+                  : 'opacity-0 pointer-events-none translate-y-2'
+              }`}
+            >
               <div className="bg-white text-gray-800 rounded-xl shadow-xl overflow-hidden">
-                <Link to="/?category=1-day#tours" className="block px-4 py-3 hover:bg-gray-50 transition-colors">1 Day Tours</Link>
-                <Link to="/?category=3-day#tours" className="block px-4 py-3 hover:bg-gray-50 transition-colors">3 Day Escapes</Link>
-                <Link to="/?category=5-day#tours" className="block px-4 py-3 hover:bg-gray-50 transition-colors">5 Day Explorers</Link>
-                <Link to="/?category=7-day#tours" className="block px-4 py-3 hover:bg-gray-50 transition-colors">7 Day Explorers</Link>
+                <Link role="menuitem" to="/?category=1-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-gray-50 transition-colors">1 Day Tours</Link>
+                <Link role="menuitem" to="/?category=3-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-gray-50 transition-colors">3 Day Escapes</Link>
+                <Link role="menuitem" to="/?category=5-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-gray-50 transition-colors">5 Day Explorers</Link>
+                <Link role="menuitem" to="/?category=7-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-gray-50 transition-colors">7 Day Explorers</Link>
               </div>
             </div>
           </div>

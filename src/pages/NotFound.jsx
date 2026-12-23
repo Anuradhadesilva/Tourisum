@@ -1,8 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Compass } from 'lucide-react';
+import usePageMeta from '../hooks/usePageMeta';
 
 const NotFound = () => {
+  usePageMeta({
+    title: 'Page Not Found',
+    description: 'The requested page could not be found on SL Tours Sri Lanka.',
+  });
+
   return (
     <section className="min-h-[80vh] flex items-center justify-center bg-[#0a0a0c] text-white px-6 pt-28 pb-20">
       <div className="max-w-xl text-center">

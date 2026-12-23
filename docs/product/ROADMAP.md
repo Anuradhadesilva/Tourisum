@@ -19,7 +19,7 @@
 ---
 
 ## Planned Features
-- [ ] **Automated Testing:** Add Vitest + React Testing Library for component and routing tests.
+- [x] **Automated Testing:** Add Vitest + React Testing Library for component and routing tests.
 - [x] **Inquiry / Custom Trip Form:** Build an interactive custom itinerary request form backed by `src/services/`.
-- [ ] **SEO & Metadata:** Per-page `<title>`, OpenGraph tags, and structured JSON-LD for tours.
-- [ ] **Image Optimization:** Lazy-loading images (`loading="lazy"`) and fallback handling for external media.
+- [x] **SEO & Metadata:** Per-page `<title>`, OpenGraph tags, and structured JSON-LD for tours.
+- [x] **Image Optimization:** Lazy-loading images (`loading="lazy"`) and fallback handling for external media.
