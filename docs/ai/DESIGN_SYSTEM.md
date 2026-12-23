@@ -1,6 +1,6 @@
 # Design System
 
-Maintain visual consistency across every page and component of **SL Tours Sri Lanka**.
+Maintain visual consistency across every page and component of **SL Tours Sri Lanka** using the **Warm Editorial Light (Ceylon Emerald + Warm Gold)** theme.
 
 ---
 
@@ -8,27 +8,30 @@ Maintain visual consistency across every page and component of **SL Tours Sri La
 
 | Token / Usage | Hex | Tailwind Usage Example |
 | :--- | :--- | :--- |
-| **Dark Canvas / Shell** | `#0a0a0c` | `bg-[#0a0a0c]` (App shell, scrolled Header, TourDetails hero fade) |
-| **Primary Accent (Gold)** | `#f7a01a` | `text-[#f7a01a]` (Eyebrow labels, brand highlight, section headings on dark) |
-| **Emerald Teal** | `#0b8c6a` | `bg-[#0b8c6a] hover:bg-[#097356]` (Primary WhatsApp CTA, itinerary badges, borders) |
-| **Earthy Bronze CTA** | `#8b7355` | `bg-[#8b7355] hover:bg-[#7a654b]` (Header CTA, active filter pill, Destinations CTA) |
-| **Soft Card Surface** | `#f2f8fa` | `bg-[#f2f8fa]` (`TourPackageCard`, CTA banners) |
-| **WhatsApp Green** | `#25D366` | `bg-[#25D366] hover:bg-[#128C7E]` (`FloatingWhatsApp`, TourDetails Book button) |
-| **Light Canvas & Ink** | `#ffffff` / `#111111` | Light content sections (`Home`, `Destinations`) |
+| **Warm Ivory Canvas** | `#faf8f4` | `bg-[#faf8f4]` (App shell, alternating light sections, `TourDetails`, CTA banners) |
+| **Pure White Surface** | `#ffffff` | `bg-white` (Alternating sections, cards on ivory backgrounds) |
+| **Warm Hairline Border** | `#e7e2d8` | `border-[#e7e2d8]` (Card borders, section dividers, form inputs) |
+| **Deep Forest Charcoal** | `#0d1412` | `bg-[#0d1412]` (Scrolled Header, Hero overlays, Footer, `NotFound`) |
+| **Primary Brand (Ceylon Emerald)** | `#0b7a5c` | `bg-[#0b7a5c] hover:bg-[#086149]` (All primary CTAs, active filter pills, itinerary badges, links, focus rings) |
+| **Accent Gold (Light Surfaces)** | `#c87d14` | `text-[#c87d14]` (Eyebrow labels, star ratings, tour badges on light surfaces) |
+| **Accent Gold (Dark Surfaces)** | `#f7a01a` | `text-[#f7a01a]` (Brand highlight, hero & footer accents on dark surfaces) |
+| **WhatsApp Green** | `#25D366` | `bg-[#25D366] hover:bg-[#1ea853]` (Reserved strictly for WhatsApp buttons) |
+| **Editorial Ink** | `#16201c` / `#4b5853` | Primary headings (`#16201c`) and body copy (`#4b5853`) on light surfaces |
 
 ---
 
 ## 2. Typography
-- **Base Font:** `Outfit` loaded via Google Fonts in `src/index.css`.
-- **Headings:** Use `font-serif font-bold` for major editorial section titles (`text-4xl lg:text-5xl`).
-- **Eyebrow Labels:** Uppercase, wide tracking, `text-sm font-semibold tracking-wider uppercase text-[#f7a01a]` (or `#0b8c6a`).
-- **Body Text:** `text-gray-600` on light surfaces, `text-gray-300` / `text-gray-400` on dark surfaces, `leading-relaxed`.
+- **Base Font (Sans):** `Outfit` loaded via Google Fonts in `src/index.css` (`--font-sans`).
+- **Editorial Headings (Serif):** `Playfair Display` loaded via Google Fonts in `src/index.css` (`--font-serif`, applied via `font-serif font-bold`).
+- **Eyebrow Labels:** Uppercase, wide tracking, `text-sm font-semibold tracking-widest uppercase text-[#c87d14]` on light surfaces (`text-[#f7a01a]` on dark heroes).
+- **Body Text:** `text-[#4b5853]` on light surfaces, `text-stone-300` / `text-stone-400` on dark surfaces, `leading-relaxed`.
 
 ---
 
 ## 3. Layout & Motion Patterns
+- **Section Rhythm:** Alternate `bg-white` and `bg-[#faf8f4]` sections (`py-24`) framed by full-bleed dark photo heroes and the `#0d1412` footer so adjacent sections never bleed into each other.
 - **Containers:** `container mx-auto px-6 lg:px-12 max-w-7xl` (or `max-w-5xl` for reading-focused views like `TourDetails` and `Destinations`).
-- **Section Rhythm:** Generous vertical padding (`py-24`) with rounded cards (`rounded-2xl` / `rounded-3xl`).
+- **Brand Mark:** Use the unified `SL Tours — Sri Lanka` wordmark (`SL` in serif, `Tours` in `#f7a01a` italic) across both `Header` and `Footer`.
 - **Pill Buttons:** `rounded-full` with smooth `transition-colors` / `transition-all duration-300`.
 - **Image Hover:** Subtle zoom (`group-hover:scale-105 transition-transform duration-700`) inside `overflow-hidden` containers.
 - **Icons:** Always use `lucide-react` (never mix random inline SVG icon sets when a Lucide icon exists).

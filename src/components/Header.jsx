@@ -17,7 +17,7 @@ const Header = () => {
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 border-b ${scrolled ? 'bg-[#0a0a0c]/95 backdrop-blur-xl border-white/10 py-4 shadow-2xl' : 'bg-gradient-to-b from-black/70 via-black/30 to-transparent border-transparent py-6'}`}>
+    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 border-b ${scrolled ? 'bg-[#0d1412]/95 backdrop-blur-xl border-white/10 py-4 shadow-2xl' : 'bg-gradient-to-b from-[#0d1412]/75 via-[#0d1412]/35 to-transparent border-transparent py-6'}`}>
       <div className="container mx-auto px-8 max-w-7xl flex items-center justify-between">
         
         {/* Logo */}
@@ -62,11 +62,11 @@ const Header = () => {
                   : 'opacity-0 pointer-events-none translate-y-2'
               }`}
             >
-              <div className="bg-white text-gray-800 rounded-xl shadow-xl overflow-hidden">
-                <Link role="menuitem" to="/?category=1-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-gray-50 transition-colors">1 Day Tours</Link>
-                <Link role="menuitem" to="/?category=3-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-gray-50 transition-colors">3 Day Escapes</Link>
-                <Link role="menuitem" to="/?category=5-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-gray-50 transition-colors">5 Day Explorers</Link>
-                <Link role="menuitem" to="/?category=7-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-gray-50 transition-colors">7 Day Explorers</Link>
+              <div className="bg-white text-[#16201c] border border-[#e7e2d8] rounded-xl shadow-xl overflow-hidden">
+                <Link role="menuitem" to="/?category=1-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-[#faf8f4] hover:text-[#0b7a5c] transition-colors">1 Day Tours</Link>
+                <Link role="menuitem" to="/?category=3-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-[#faf8f4] hover:text-[#0b7a5c] transition-colors">3 Day Escapes</Link>
+                <Link role="menuitem" to="/?category=5-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-[#faf8f4] hover:text-[#0b7a5c] transition-colors">5 Day Explorers</Link>
+                <Link role="menuitem" to="/?category=7-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-[#faf8f4] hover:text-[#0b7a5c] transition-colors">7 Day Explorers</Link>
               </div>
             </div>
           </div>
@@ -74,7 +74,7 @@ const Header = () => {
         </nav>
 
         {/* CTA Button */}
-        <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="hidden lg:inline-flex items-center justify-center px-10 py-3.5 bg-[#8b7355] text-white hover:bg-[#7a654b] rounded-full transition-colors font-medium tracking-wide text-[15px]">
+        <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="hidden lg:inline-flex items-center justify-center px-8 py-3 bg-[#0b7a5c] text-white hover:bg-[#086149] rounded-full transition-colors font-semibold tracking-wide text-[15px] shadow-md">
           Plan Your Trip
         </a>
 
@@ -91,13 +91,13 @@ const Header = () => {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-[#0a0a0c] border-b border-white/10 flex flex-col py-6 px-6 gap-6 shadow-2xl">
+        <div className="lg:hidden absolute top-full left-0 w-full bg-[#0d1412] border-b border-white/10 flex flex-col py-6 px-6 gap-6 shadow-2xl">
            <Link to="/" onClick={() => setMobileMenuOpen(false)} className="text-lg text-white">Home</Link>
-           <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="text-lg text-gray-300">About Us</Link>
-           <Link to="/destinations" onClick={() => setMobileMenuOpen(false)} className="text-lg text-gray-300">Destinations</Link>
-           <Link to="/?category=all#tours" onClick={() => setMobileMenuOpen(false)} className="text-lg text-gray-300">Our Tours</Link>
-           <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="text-lg text-gray-300">Contact</Link>
-           <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="inline-block text-center py-3 bg-[#f7a01a] text-black rounded-lg font-bold">Plan Your Trip</a>
+           <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="text-lg text-stone-300 hover:text-white">About Us</Link>
+           <Link to="/destinations" onClick={() => setMobileMenuOpen(false)} className="text-lg text-stone-300 hover:text-white">Destinations</Link>
+           <Link to="/?category=all#tours" onClick={() => setMobileMenuOpen(false)} className="text-lg text-stone-300 hover:text-white">Our Tours</Link>
+           <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="text-lg text-stone-300 hover:text-white">Contact</Link>
+           <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="inline-block text-center py-3 bg-[#0b7a5c] hover:bg-[#086149] text-white rounded-full font-semibold transition-colors">Plan Your Trip</a>
         </div>
       )}
     </header>

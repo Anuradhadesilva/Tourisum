@@ -5,6 +5,9 @@ All notable changes to **SL Tours Sri Lanka (`Tourisum`)** are recorded here.
 ---
 
 ## [Unreleased]
+### Changed
+- Unified the entire website under a cohesive **Warm Editorial Light (Ceylon Emerald `#0b7a5c` + Warm Gold `#c87d14` / `#f7a01a` + Warm Ivory `#faf8f4` + Deep Forest Charcoal `#0d1412`)** theme, replacing conflicting bronze/icy-blue/red/blue accents, converting `TourDetails` from dark-only to the light editorial system, unifying the `Header` and `Footer` brand mark, and loading `Playfair Display` alongside `Outfit` in `src/index.css`.
+
 ### Fixed
 - Centralized brand contact details and WhatsApp link generation in `src/utils/config.js` (`SITE_CONFIG`, `buildWhatsAppUrl`), removing all hardcoded `wa.me/1234567890` placeholders and conflicting phone/email entries.
 - Fixed Tour #4 (`The Ultimate Explorer`) gallery URLs in `src/utils/data.js` (`thumb.wikimedia.org` -> `upload.wikimedia.org`), replaced the `picsum.photos` placeholder hero in `Destinations`, and replaced the placeholder signature SVG in `AboutUs`.

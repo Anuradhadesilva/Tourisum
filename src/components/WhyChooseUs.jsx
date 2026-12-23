@@ -36,18 +36,12 @@ const WHY_CHOOSE_FEATURES = [
 
 const VARIANT_STYLES = {
   home: {
-    section: 'py-24 bg-white',
-    eyebrow: 'text-gray-500 font-medium mb-4',
-    heading: 'text-5xl font-serif font-bold text-[#111]',
-    card: 'border border-gray-100 rounded-3xl p-10 flex flex-col items-center text-center hover:shadow-xl transition-all duration-300',
-    iconWrap: 'mb-6 text-[#111]',
+    section: 'py-24 bg-white border-y border-[#e7e2d8]',
+    card: 'bg-[#faf8f4] border border-[#e7e2d8] rounded-3xl p-10 flex flex-col items-center text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300',
   },
   about: {
-    section: 'bg-gray-50 py-24 border-y border-gray-100 mb-24',
-    eyebrow: 'text-[#f7a01a] font-medium mb-4 uppercase tracking-widest text-sm',
-    heading: 'text-4xl lg:text-5xl font-serif font-bold text-[#111]',
-    card: 'bg-white rounded-3xl p-10 flex flex-col items-center text-center shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-50 transform hover:-translate-y-1',
-    iconWrap: 'mb-6 text-[#0b8c6a] p-4 bg-[#0b8c6a]/10 rounded-full',
+    section: 'bg-[#faf8f4] py-24 border-y border-[#e7e2d8] mb-24',
+    card: 'bg-white border border-[#e7e2d8] rounded-3xl p-10 flex flex-col items-center text-center shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300',
   },
 };
 
@@ -62,8 +56,8 @@ const WhyChooseUs = ({
     <section className={styles.section}>
       <div className="container mx-auto px-6 lg:px-12 max-w-7xl">
         <div className="text-center mb-16">
-          <h4 className={styles.eyebrow}>{eyebrow}</h4>
-          <h2 className={styles.heading}>{title}</h2>
+          <h4 className="text-[#c87d14] font-semibold mb-3 uppercase tracking-widest text-sm">{eyebrow}</h4>
+          <h2 className="text-4xl lg:text-5xl font-serif font-bold text-[#16201c]">{title}</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -71,13 +65,13 @@ const WhyChooseUs = ({
             const Icon = feature.icon;
             return (
               <div key={feature.title} className={styles.card}>
-                <div className={styles.iconWrap}>
-                  <Icon size={40} strokeWidth={1.5} />
+                <div className="mb-6 text-[#0b7a5c] p-4 bg-[#0b7a5c]/10 rounded-full">
+                  <Icon size={36} strokeWidth={1.5} />
                 </div>
-                <h3 className="text-lg font-bold text-[#111] mb-3 uppercase tracking-wide">
+                <h3 className="text-lg font-bold text-[#16201c] mb-3 uppercase tracking-wide">
                   {feature.title}
                 </h3>
-                <p className="text-gray-600 text-[15px] leading-relaxed">{feature.desc}</p>
+                <p className="text-[#4b5853] text-[15px] leading-relaxed">{feature.desc}</p>
               </div>
             );
           })}
