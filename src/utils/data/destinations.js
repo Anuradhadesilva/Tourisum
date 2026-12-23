@@ -82,7 +82,6 @@ export const destinations = [
       },
     ],
     beforeYouGo: {
-      ticketInfo: '~$36 USD for foreign adults (card & cash accepted at the gate)',
       difficulty: 'Moderate • ~1,200 steps with secure steel handrails',
       dressAndPack: 'Breathable clothes, grippy sneakers, 1.5L water, hat & sunscreen',
       driveTimes: 'Airport: 3.5 hrs • Kandy: 2.5 hrs • Dambulla: 25 mins',
@@ -197,7 +196,6 @@ export const destinations = [
       },
     ],
     beforeYouGo: {
-      ticketInfo: 'Bridge & Little Adam’s Peak are free; scenic train ~$2–$15 USD',
       difficulty: 'Easy to Moderate • Short scenic trails & optional Ella Rock hike',
       dressAndPack: 'Comfortable walking shoes, light rain jacket & cool-evening layer',
       driveTimes: 'Nuwara Eliya: 2 hrs • Kandy: 4 hrs • Yala: 2.5 hrs',
@@ -307,7 +305,6 @@ export const destinations = [
       },
     ],
     beforeYouGo: {
-      ticketInfo: 'Park entry + licensed 4x4 safari jeep & tracker (~$70–$95 USD total per person)',
       difficulty: 'Easy • Open-air 4x4 jeep safari over bumpy dirt tracks',
       dressAndPack: 'Neutral earth-tone clothes, binoculars, camera zoom lens & dust scarf',
       driveTimes: 'Ella: 2.5 hrs • Mirissa: 2.5 hrs • Galle: 3 hrs',
@@ -392,10 +389,10 @@ export const destinations = [
     ],
     wonders: [
       {
-        title: 'Blue Whale Watching Cruise',
+        title: 'Blue Whale & Dolphin Watching Cruise',
         subtitle: 'Ocean Giants Off Mirissa Harbor',
         detail:
-          'Depart at 6:30 AM on licensed ethical boats to spot blue whales, Bryde’s whales, and pods of acrobatic spinner dolphins.',
+          'Arrive at Mirissa Harbor before 6:30 AM (check-in by 6:00–6:15 AM) to board licensed ethical boats spotting blue whales, Bryde’s whales, and pods of acrobatic spinner dolphins.',
         didYouKnow:
           'A blue whale’s tail fluke can span over 7 meters wide—and its heart is roughly the size of a small car.',
       },
@@ -417,26 +414,27 @@ export const destinations = [
       },
     ],
     beforeYouGo: {
-      ticketInfo: 'Beaches are free; licensed whale watching boat ~$45–$65 USD',
       difficulty: 'Easy • Relaxed coastal walks & gentle swimming',
       dressAndPack: 'Reef-safe sunscreen, swimwear, light sarong & motion-sickness tablets for boat trips',
       driveTimes: 'Galle Fort: 45 mins • Yala: 2.5 hrs • Airport (via Expressway): 2.5 hrs',
       bestSeason: 'Peak sunshine Dec–Apr (rougher seas May–Sep)',
     },
     doList: [
+      'Arrive at Mirissa Harbor before 6:30 AM (check-in by 6:00–6:15 AM) — staying overnight in Mirissa or Weligama the night before makes the early start effortless.',
       'Choose an ethical whale-watching operator that respects marine distance rules.',
       'Visit Coconut Tree Hill at sunrise for calm light and uncrowded photos.',
       'Combine Mirissa with a sunset stroll in UNESCO Galle Fort just 45 minutes away.',
     ],
     avoidList: [
+      'Don’t arrive after 6:30 AM expecting a whale boat — licensed boats depart together around 6:30 AM and late arrivals miss the sailing.',
       'Avoid booking whale boats during May–September monsoon months when seas are choppy.',
       'Never swim near rocky headlands when red rip-current flags are posted.',
     ],
     dayPlan: [
       {
-        time: '06:30 AM',
-        title: 'Mirissa Whale Watching Expedition',
-        note: 'Head into deep waters with breakfast on board to spot blue whales and spinner dolphins.',
+        time: '06:00 AM',
+        title: 'Mirissa Harbor Check-In (Before 6:30 AM Departure)',
+        note: 'Board your licensed boat before 6:30 AM with breakfast on board to spot blue whales and spinner dolphins.',
       },
       {
         time: '12:30 PM',
@@ -462,7 +460,7 @@ export const destinations = [
     ],
     quickFacts: {
       unesco: false,
-      bestTimeOfDay: '6:30 AM whale boats & 5:30 PM sunsets',
+      bestTimeOfDay: 'Harbor check-in before 6:30 AM (whales) & 5:30 PM sunsets',
       durationNeeded: '1 – 2 days',
       elevationOrType: 'South Coast Bay (Best Dec–Apr)',
     },
@@ -527,7 +525,6 @@ export const destinations = [
       },
     ],
     beforeYouGo: {
-      ticketInfo: 'Temple of the Tooth ~$7 USD • Peradeniya Gardens ~$10 USD',
       difficulty: 'Easy • Flat temple courtyards & garden pathways',
       dressAndPack: 'Strict temple dress code: shoulders & knees must be fully covered; remove shoes',
       driveTimes: 'Airport: 3 hrs • Sigiriya: 2.5 hrs • Nuwara Eliya: 2.5 hrs',
@@ -637,7 +634,6 @@ export const destinations = [
       },
     ],
     beforeYouGo: {
-      ticketInfo: 'Free to enter and walk the entire fort & ramparts',
       difficulty: 'Easy • Flat scenic walking paths',
       dressAndPack: 'Light linen clothes, sun hat, sunglasses & comfortable sandals',
       driveTimes: 'Mirissa: 45 mins • Colombo / Airport (Expressway): 2 hrs',
@@ -747,7 +743,6 @@ export const destinations = [
       },
     ],
     beforeYouGo: {
-      ticketInfo: 'Tea factory tours often free/small tip; Horton Plains ~$30–$35 USD',
       difficulty: 'Easy in town • Moderate 9 km loop at Horton Plains',
       dressAndPack: 'Warm fleece or light jacket, umbrella & walking shoes',
       driveTimes: 'Kandy: 2.5 hrs • Ella: 2 hrs (or 2.5 hrs by scenic train from Nanu Oya)',
@@ -857,7 +852,6 @@ export const destinations = [
       },
     ],
     beforeYouGo: {
-      ticketInfo: '~$25 USD for foreign adults (includes Archaeological Museum)',
       difficulty: 'Easy • Flat paved & shaded cycling lanes',
       dressAndPack: 'Modest temple attire (shoulders/knees covered), socks, hat & water',
       driveTimes: 'Sigiriya: 1.25 hrs • Minneriya: 40 mins • Kandy: 3.5 hrs',
@@ -967,7 +961,6 @@ export const destinations = [
       },
     ],
     beforeYouGo: {
-      ticketInfo: '~$7 USD (buy ticket at the bottom counter before climbing up)',
       difficulty: 'Easy to Moderate • 15-minute steady uphill stone stairway',
       dressAndPack: 'Shoulders & knees covered, socks for hot stone terrace, water',
       driveTimes: 'Sigiriya: 25 mins • Kandy: 2 hrs • Airport: 3.25 hrs',
@@ -1077,7 +1070,6 @@ export const destinations = [
       },
     ],
     beforeYouGo: {
-      ticketInfo: 'Beaches free; surf lessons ~$20–$30 USD; lagoon boat ~$25 USD',
       difficulty: 'Easy • Beginner-friendly surf & relaxed beach lifestyle',
       dressAndPack: 'Reef-safe zinc sunscreen, swimwear, light sandals & mosquito repellent',
       driveTimes: 'Ella: 3 hrs • Yala: 3.5 hrs • Trincomalee: 4.5 hrs',
@@ -1187,7 +1179,6 @@ export const destinations = [
       },
     ],
     beforeYouGo: {
-      ticketInfo: 'Park entry + private 4x4 safari jeep (~$60–$85 USD total per person)',
       difficulty: 'Easy • Relaxed 3.5-hour open-air 4x4 jeep drive',
       dressAndPack: 'Binoculars, wide-angle & zoom camera, light breathable clothing',
       driveTimes: 'Sigiriya: 30 mins • Dambulla: 45 mins • Polonnaruwa: 40 mins',
@@ -1243,7 +1234,7 @@ export const destinations = [
   {
     id: 12,
     slug: 'trincomalee',
-    name: 'Trincomalee',
+    name: 'Trincomalee, Nilaveli & Pigeon Island',
     subtitle: 'Turquoise Lagoons, Coral Reefs & Cliff Temples',
     category: 'beaches',
     region: 'East Coast',
@@ -1297,7 +1288,6 @@ export const destinations = [
       },
     ],
     beforeYouGo: {
-      ticketInfo: 'Beaches & temple free; Pigeon Island boat + park ticket ~$35–$45 USD',
       difficulty: 'Easy • Calm swimming & beginner-friendly reef snorkeling',
       dressAndPack: 'Swimwear, reef-safe sunscreen, snorkel mask & modest temple wrap for Koneswaram',
       driveTimes: 'Sigiriya: 2 hrs • Polonnaruwa: 2.25 hrs • Kandy: 4.5 hrs',
@@ -1349,6 +1339,769 @@ export const destinations = [
     localTip:
       'Take an early morning boat to Pigeon Island National Park for crystal-clear reef visibility with blacktip reef sharks and sea turtles.',
     relatedTourIds: [4],
+  },
+  {
+    id: 13,
+    slug: 'madu-river',
+    name: 'Madu River & Kosgoda',
+    subtitle: 'Mangrove Tunnels, Cinnamon Island & Sea Turtles',
+    category: 'wildlife',
+    region: 'Galle & Mirissa',
+    description:
+      'A sheltered wetland paradise on the Southwest coast operating 365 days a year—glide by boat through emerald mangrove tunnels, watch live Ceylon cinnamon peeling on Cinnamon Island, and visit rescued baby sea turtles in nearby Kosgoda.',
+    pullQuote:
+      'Sixty-four tiny mangrove islands linked by calm waterways—a year-round Southwest sanctuary even when ocean waves are rough.',
+    history:
+      'Protected as a Ramsar wetland of international importance, the Madu Ganga estuary shelters centuries-old island monasteries, traditional cinnamon-peeling families, and neighboring Kosgoda’s pioneering sea turtle conservation beaches.',
+    storyChapters: [
+      {
+        era: 'Ramsar Wetland • 64 Islands',
+        title: 'A Living Mangrove Labyrinth',
+        body: 'Spanning 915 hectares of calm lagoon channels and arched mangrove tunnels, Madu River shelters over 300 plant species, water monitors, kingfishers, and traditional prawn traps woven from bamboo.',
+      },
+      {
+        era: 'Ceylon Heritage • Cinnamon Island',
+        title: 'True Ceylon Cinnamon by Hand',
+        body: 'Step onto a quiet island where local families still peel fragrant inner bark from wild cinnamon shoots using curved brass knives—producing the genuine "True Ceylon Cinnamon" prized worldwide for centuries.',
+      },
+      {
+        era: '365 Days a Year • Kosgoda Conservation',
+        title: 'Safe Sheltered Adventure in Any Season',
+        body: 'Because the estuary is protected from ocean swells, Madu River boat safaris and neighboring Kosgoda Sea Turtle Hatchery run smoothly year-round—making them an ideal stop even during May–Sep.',
+      },
+    ],
+    wonders: [
+      {
+        title: 'Emerald Mangrove Boat Tunnels',
+        subtitle: 'Serene Lagoon Wildlife Cruise',
+        detail:
+          'Drift quietly beneath intertwined mangrove canopies spotting colorful kingfishers, Brahminy kites, monkeys, and basking water monitors.',
+        didYouKnow:
+          'Madu River’s dense mangrove roots act as a natural nursery for fish and shielded local villages from storm surges.',
+      },
+      {
+        title: 'Cinnamon Island Live Demonstration',
+        subtitle: 'From Tree Branch to Fragrant Quills',
+        detail:
+          'Watch fourth-generation islanders strip, roll, and sun-dry pure Ceylon cinnamon quills while sipping freshly brewed cinnamon tea.',
+        didYouKnow:
+          'True Ceylon cinnamon (Cinnamomum verum) is native to Sri Lanka and far sweeter and more delicate than common cassia.',
+      },
+      {
+        title: 'Kosgoda Sea Turtle Hatchery',
+        subtitle: 'Protecting Five Endangered Species',
+        detail:
+          'Just 15 minutes away, learn how local conservationists protect endangered green, hawksbill, and olive ridley turtle eggs and rehabilitate injured sea turtles.',
+        didYouKnow:
+          'Five of the world’s seven marine turtle species come ashore to nest along Sri Lanka’s southern coastline.',
+      },
+    ],
+    beforeYouGo: {
+      difficulty: 'Easy • Relaxed shaded boat ride suitable for all ages & kids',
+      dressAndPack: 'Light clothes, hat, sunglasses & camera',
+      driveTimes: 'Galle Fort: 45 mins • Colombo / Airport (Expressway): 1.5 hrs',
+      bestSeason: 'Excellent 365 days a year (sheltered even in monsoon months)',
+    },
+    doList: [
+      'Take a morning 8:30 AM or late-afternoon 4:00 PM boat when birds are active and light filters through the mangroves.',
+      'Combine Madu River, Kosgoda Turtle Hatchery, and Meetiyagoda Moonstone Mines in one effortless coastal half-day.',
+      'Enjoy this sheltered stop on your way back to the airport even during May–September.',
+    ],
+    avoidList: [
+      'Choose a reputable, licensed boat jetty and conservation-focused hatchery rather than roadside touts.',
+      'Never pick up or handle baby turtles without staff guidance.',
+    ],
+    dayPlan: [
+      {
+        time: '09:00 AM',
+        title: '2-Hour Madu River Mangrove Boat Safari',
+        note: 'Cruise through mangrove arches, visit Cinnamon Island, and stop at tranquil Kothduwa Island Temple.',
+      },
+      {
+        time: '11:30 AM',
+        title: 'Kosgoda Sea Turtle Conservation Visit',
+        note: 'See rescued sea turtles and learn how coastal nesting beaches are protected.',
+      },
+      {
+        time: '01:00 PM',
+        title: 'Continue to Galle Fort or Airport',
+        note: 'Only 45 minutes south to Galle Fort or 1.5 hours north to Colombo Airport via the Expressway.',
+      },
+    ],
+    image: DESTINATION_IMAGES.maduRiver,
+    gallery: [
+      {
+        url: DESTINATION_IMAGES.maduRiver,
+        caption: 'Wooden safari boat gliding through lush mangrove tunnels on the Madu River',
+      },
+      {
+        url: DESTINATION_IMAGES.galleFort,
+        caption: 'Historic Galle Fort located just 45 minutes south along the coast',
+      },
+    ],
+    quickFacts: {
+      unesco: false,
+      bestTimeOfDay: '8:30 AM morning or 4:00 PM golden-hour boat',
+      durationNeeded: '2.5 – 3 hours (combined with Kosgoda)',
+      elevationOrType: 'Ramsar Wetland & Turtle Coast (Year-Round)',
+    },
+    localTip:
+      'Madu River and Kosgoda Turtle Hatchery are sheltered from ocean waves—making them fantastic year-round stops on your Galle-to-Airport transfer.',
+    relatedTourIds: [2, 4, 5],
+  },
+  {
+    id: 14,
+    slug: 'kitulgala',
+    name: 'Kitulgala Rainforest & Rafting',
+    subtitle: 'White-Water Rapids & Emerald Jungle',
+    category: 'hill-country',
+    region: 'Kitulgala',
+    description:
+      'Nestled along the rushing Kelani River between Colombo and the Hill Country, Kitulgala is Sri Lanka’s premier adventure hub—famed for exhilarating Grade 2–3 white-water rafting, jungle waterfalls, and the filming site of The Bridge on the River Kwai.',
+    pullQuote:
+      'Where misty emerald rainforest meets crystal-clear mountain rapids—an effortless adventure stop right on the road to the hills.',
+    history:
+      'Blessed with two rainy monsoons that keep its rainforests lush year-round, Kitulgala gained global fame in 1957 when director David Lean filmed the Oscar-winning classic The Bridge on the River Kwai along the dramatic Kelani River gorge.',
+    storyChapters: [
+      {
+        era: '1957 • Cinema History',
+        title: 'The Bridge on the River Kwai',
+        body: 'Hollywood crews built a massive wooden railway bridge across Kitulgala’s Kelani River and blew it up on camera for the seven-time Academy Award–winning film—you can still spot the concrete piers along the riverbank today.',
+      },
+      {
+        era: 'Prehistory • Belilena Cave',
+        title: '30,000-Year-Old Rainforest Heritage',
+        body: 'High above the valley lies Belilena Cave, where archaeologists uncovered prehistoric human fossils dating back more than 30,000 years—surrounded by rare endemic Sri Lankan rainforest birds.',
+      },
+      {
+        era: 'Today • Adventure Capital',
+        title: 'Thrilling Rapids for Beginners & Families',
+        body: 'Five major rapids and four gentle rapids make Kitulgala’s 5 km river run exciting yet safe for first-timers, couples, and older kids—with full safety gear and certified river guides.',
+      },
+    ],
+    wonders: [
+      {
+        title: 'Kelani River White-Water Rafting',
+        subtitle: '5 km of Grade 2–3 Tropical Rapids',
+        detail:
+          'Paddle through exhilarating boulder-strewn rapids surrounded by towering jungle cliffs, followed by a refreshing float in a calm emerald river pool.',
+        didYouKnow:
+          'No prior rafting experience is needed—certified local river guides give a full safety briefing and steer every raft.',
+      },
+      {
+        title: 'Confidence Jump & Waterfall Canyoning',
+        subtitle: 'Natural Rock Slides in Makandawa Forest',
+        detail:
+          'Slide down smooth jungle rock pools and swim beneath hidden forest waterfalls inside the Makandawa rainforest reserve.',
+        didYouKnow:
+          'Makandawa Rainforest is one of the best lowland birdwatching spots in Sri Lanka for rare endemic hornbills and trogons.',
+      },
+      {
+        title: 'Zero-Detour En-Route Stop',
+        subtitle: 'Right Between Airport & Hill Country',
+        detail:
+          'Sitting directly on the scenic Hatton–Nuwara Eliya corridor, Kitulgala breaks up the mountain drive with a 2-hour burst of rainforest energy.',
+        didYouKnow:
+          'Most rafting camps serve an authentic Sri Lankan clay-pot rice & curry buffet overlooking the river right after your run.',
+      },
+    ],
+    beforeYouGo: {
+      difficulty: 'Moderate • Beginner-friendly Grade 2–3 rapids (ages 10+)',
+      dressAndPack: 'Quick-dry swimwear/shorts, river sandals or old sneakers, towel & dry change of clothes',
+      driveTimes: 'Airport: 2.5 hrs • Kandy: 2 hrs • Nuwara Eliya: 2.5 hrs',
+      bestSeason: 'Year-round (highest water levels May–Nov; calm & fun Dec–Apr)',
+    },
+    doList: [
+      'Schedule Kitulgala as an en-route 2.5-hour adventure stop between the Airport/Colombo and Nuwara Eliya or Kandy.',
+      'Bring a dry change of clothes in a small daypack—changing rooms and hot showers are available at the river base.',
+      'Enjoy a traditional Sri Lankan riverside rice & curry lunch right after rafting.',
+    ],
+    avoidList: [
+      'Leave passports, watches, and non-waterproof phones safely locked inside your private tour vehicle.',
+      'Only raft with licensed operators providing helmets, buoyancy vests, and certified guides.',
+    ],
+    dayPlan: [
+      {
+        time: '09:30 AM',
+        title: 'Arrive at Kitulgala River Base',
+        note: 'Safety briefing, helmet & life-vest fitting, and short transfer to the upper Kelani put-in.',
+      },
+      {
+        time: '10:00 AM',
+        title: 'Kelani River White-Water Rafting Run',
+        note: 'Navigate 5 exciting rapids and enjoy a peaceful jungle float along the River Kwai filming gorge.',
+      },
+      {
+        time: '12:15 PM',
+        title: 'Riverside Rice & Curry Lunch → Continue to Highlands',
+        note: 'Freshen up and continue seamlessly into Nuwara Eliya’s misty tea hills.',
+      },
+    ],
+    image: DESTINATION_IMAGES.ella,
+    gallery: [
+      {
+        url: DESTINATION_IMAGES.ella,
+        caption: 'Lush emerald hill-country rainforest leading into Sri Lanka’s highlands',
+      },
+      {
+        url: DESTINATION_IMAGES.nuwaraEliya,
+        caption: 'Misty tea plantations just 2.5 hours uphill from Kitulgala',
+      },
+    ],
+    quickFacts: {
+      unesco: false,
+      bestTimeOfDay: '9:00 AM – 1:00 PM morning river run',
+      durationNeeded: '2.5 – 3 hours (easy en-route stop)',
+      elevationOrType: 'Rainforest River Adventure (Year-Round)',
+    },
+    localTip:
+      'You don’t need a separate overnight stay to experience Kitulgala—pair a 2-hour morning rafting run right on the scenic drive between Colombo and Nuwara Eliya.',
+    relatedTourIds: [3, 5],
+  },
+  {
+    id: 15,
+    slug: 'meetiyagoda',
+    name: 'Meetiyagoda Moonstone Mines',
+    subtitle: 'Sri Lanka’s Rare Blue Moonstone Village',
+    category: 'history-culture',
+    region: 'Galle & Mirissa',
+    description:
+      'Just 30 minutes north of Galle Fort lies Meetiyagoda—the world’s most famous source of translucent blue Ceylon moonstones, where traditional hand-dug mines and village gem cutters welcome curious travelers year-round.',
+    pullQuote:
+      'Legend says the moon itself blessed the soil of Meetiyagoda—the only place on Earth producing Sri Lanka’s luminous blue moonstones.',
+    history:
+      'Known since ancient times as "Ratna-Dweepa" (Island of Gems), Sri Lanka supplies some of the world’s finest gemstones. Meetiyagoda sits directly over a rare pegmatite vein prized for glowing blue-sheen moonstones mined by hand using centuries-old methods.',
+    storyChapters: [
+      {
+        era: 'Ancient Legend • Ratna-Dweepa',
+        title: 'The Island of Gems',
+        body: 'From King Solomon’s era to Marco Polo’s travels, Sri Lanka has been celebrated as the world’s premier gem island—producing blue sapphires, rubies, cat’s-eyes, and the shimmering blue moonstones unique to Meetiyagoda.',
+      },
+      {
+        era: 'Traditional Craft • Hand-Dug Shafts',
+        title: 'Sustainable Low-Impact Mining',
+        body: 'Unlike industrial quarries, Meetiyagoda miners dig narrow timber-lined shafts by hand, haul up gem-bearing gravel ("illam") in woven baskets, and wash the stones gently in clear water pools.',
+      },
+      {
+        era: 'Artisan Heritage • Cut & Polish',
+        title: 'From Rough Pebble to Glowing Gem',
+        body: 'Visitors can watch skilled village lapidarists shape rough feldspar crystals into smooth cabochons—revealing the magical floating blue shimmer ("adularescence") right before their eyes.',
+      },
+    ],
+    wonders: [
+      {
+        title: 'Traditional Hand-Dug Moonstone Pit',
+        subtitle: 'See Genuine Village Mining Up Close',
+        detail:
+          'Peer safely into timber-framed mine shafts and watch miners wash gem-bearing gravel in woven cane baskets just as they have for generations.',
+        didYouKnow:
+          'Only a tiny fraction of washed gravel contains gem-grade blue moonstones—most stones are translucent white or rainbow sheen.',
+      },
+      {
+        title: 'Live Gem Cutting & Polishing Workshop',
+        subtitle: 'Traditional Hand-Turned Lapidary',
+        detail:
+          'Watch master cutters align the stone’s internal crystal plane so its signature electric-blue glow floats across the curved dome.',
+        didYouKnow:
+          'A moonstone’s blue sheen disappears if cut at the wrong angle—requiring years of local artisan experience.',
+      },
+      {
+        title: 'Easy Pairing With Galle & Madu River',
+        subtitle: '30 Minutes From Galle Fort',
+        detail:
+          'Located right between Galle Fort, Hikkaduwa, and Madu River, Meetiyagoda makes a fascinating 45-minute cultural stop with zero detour.',
+        didYouKnow:
+          'Because the workshops and gem museums are covered, it is a rewarding year-round cultural stop even on rainy afternoons.',
+      },
+    ],
+    beforeYouGo: {
+      difficulty: 'Easy • Short flat village walk (45 minutes)',
+      dressAndPack: 'Casual clothes & comfortable walking sandals',
+      driveTimes: 'Galle Fort: 30 mins • Madu River: 25 mins • Mirissa: 1 hr 15 mins',
+      bestSeason: 'Open 365 days a year (sheltered cultural stop)',
+    },
+    doList: [
+      'Stop here for 45 minutes on the coastal drive between Galle Fort and Madu River / Kosgoda.',
+      'Ask to see the difference between white moonstone, rainbow moonstone, and rare Meetiyagoda blue moonstone under natural light.',
+      'If purchasing jewelry, always ask for a proper receipt and gemological certificate.',
+    ],
+    avoidList: [
+      'Never feel pressured to buy—enjoying the educational mine tour and tipping the local miners is completely welcome.',
+      'Avoid buying "moonstones" from unverified street sellers outside the official workshops.',
+    ],
+    dayPlan: [
+      {
+        time: '10:00 AM',
+        title: 'Meetiyagoda Moonstone Mine & Cutting Demo',
+        note: 'See traditional basket washing and watch rough stones polished into glowing blue gems.',
+      },
+      {
+        time: '11:15 AM',
+        title: 'Madu River Mangrove Boat Safari (25 mins away)',
+        note: 'Head north to glide through lush mangrove tunnels and visit Cinnamon Island.',
+      },
+      {
+        time: '04:30 PM',
+        title: 'Sunset Ramparts at UNESCO Galle Fort',
+        note: 'Return south for golden hour along the Dutch lighthouse walls and colonial cafes.',
+      },
+    ],
+    image: DESTINATION_IMAGES.galleFort,
+    gallery: [
+      {
+        url: DESTINATION_IMAGES.galleFort,
+        caption: 'Southern coastal heritage region linking Meetiyagoda and Galle Fort',
+      },
+      {
+        url: DESTINATION_IMAGES.maduRiver,
+        caption: 'Nearby Madu River Mangrove Safari just 25 minutes north',
+      },
+    ],
+    quickFacts: {
+      unesco: false,
+      bestTimeOfDay: '9:30 AM – 4:00 PM (active village cutting)',
+      durationNeeded: '45 – 60 minutes (easy en-route stop)',
+      elevationOrType: 'Traditional Ceylon Gem Village (Year-Round)',
+    },
+    localTip:
+      'Pair Meetiyagoda Moonstone Mines with Madu River Boat Safari and Kosgoda Turtle Hatchery—all three sit within 30 minutes of each other along the Galle-to-Airport road.',
+    relatedTourIds: [2, 4, 5],
+  },
+  {
+    id: 16,
+    slug: 'hiriketiya',
+    name: 'Hiriketiya & Blue Beach',
+    subtitle: 'Horseshoe Surf Bay & Hidden Sandbar Island',
+    category: 'beaches',
+    region: 'South Coast',
+    description:
+      'Affectionately called "Hiri", this palm-fringed horseshoe bay near Dickwella is Sri Lanka’s trendiest boutique surf haven—paired with the photogenic Blue Beach Island sandbar just 10 minutes away in Nilwella.',
+    pullQuote:
+      'A secret jungle-framed horseshoe cove where morning surfers, turquoise swells, and barefoot espresso bars meet.',
+    history:
+      'Long known only to local fishermen in Dickwella and Nilwella, Hiriketiya’s sheltered cove naturally catches gentle peeling waves for beginners on the inside and clean point breaks on the outer reef—making it a favorite for modern travelers.',
+    storyChapters: [
+      {
+        era: 'Natural Geography • The Horseshoe Bay',
+        title: 'Protected Swells & Palm Canopy',
+        body: 'Curving inward like a crescent amphitheater, Hiriketiya Bay shields swimmers and beginner surfers from heavy open-ocean currents while jungle-clad headlands frame golden sunrises.',
+      },
+      {
+        era: '10 Mins East • Nilwella Sandbar',
+        title: 'Blue Beach Island',
+        body: 'Just around the fishing headland of Nilwella lies Blue Beach—a tiny tropical islet connected to the mainland by a sparkling white sandbar surrounded on both sides by calm turquoise water.',
+      },
+      {
+        era: 'Today • Boutique Coastal Vibe',
+        title: 'Surf, Yoga & Oceanfront Cafes',
+        body: 'Stylish treehouse cafes, artisan bakeries, and laid-back surf schools give Hiriketiya a warm, creative atmosphere that feels worlds away from big resort towns.',
+      },
+    ],
+    wonders: [
+      {
+        title: 'Hiriketiya Horseshoe Surf Bay',
+        subtitle: 'Gentle Waves & Beachfront Cafes',
+        detail:
+          'Rent a longboard right on the sand for forgiving beginner waves in the morning, then relax beneath leaning palms with fresh smoothie bowls and specialty coffee.',
+        didYouKnow:
+          'Hiriketiya works for surfing across more months than many southern bays—though December to April offers the sunniest skies.',
+      },
+      {
+        title: 'Blue Beach Island Sandbar (Nilwella)',
+        subtitle: 'Walk Across Turquoise Water',
+        detail:
+          'Stroll across a narrow golden sandbar straight onto a lush private-feeling islet ideal for swimming, snorkeling, and drone-worthy coastal views.',
+        didYouKnow:
+          'Early morning between 7:30 AM and 10:00 AM gives you glassy clear water and quiet sandbar photos before day visitors arrive.',
+      },
+      {
+        title: 'Hummanaya Blow Hole',
+        subtitle: 'Sri Lanka’s Natural Ocean Geyser',
+        detail:
+          'Just 15 minutes from Hiriketiya, ocean swells surge through a narrow coastal rock cleft and shoot plumes of sea spray up to 25 meters into the sky.',
+        didYouKnow:
+          'Hummanaya is the second-largest natural marine blowhole in the world.',
+      },
+    ],
+    beforeYouGo: {
+      difficulty: 'Easy • Gentle surf, calm swimming & short coastal hops',
+      dressAndPack: 'Swimwear, reef-safe sunscreen, light beachwear & sandals',
+      driveTimes: 'Mirissa: 45 mins • Yala: 2 hrs • Galle Fort: 1 hr 20 mins',
+      bestSeason: 'Peak sunshine Dec–Apr (surfable shoulder months Oct–May)',
+    },
+    doList: [
+      'Take a 7:00 AM sunrise surf lesson in Hiriketiya when the bay is glassy and uncrowded.',
+      'Combine Hiriketiya with a morning swim at Blue Beach Island just 10 minutes away.',
+      'Stay 1–2 nights here between Yala National Park and Mirissa/Galle for a relaxed coastal rhythm.',
+    ],
+    avoidList: [
+      'Avoid driving large vehicles down the narrow final beach lane—your driver will drop you smoothly right by the bay.',
+      'Watch the tide before wading out to Blue Beach sandbar on windy afternoons.',
+    ],
+    dayPlan: [
+      {
+        time: '07:00 AM',
+        title: 'Sunrise Surf & Coffee in Hiriketiya',
+        note: 'Catch mellow morning waves followed by fresh tropical fruit and espresso by the sand.',
+      },
+      {
+        time: '10:30 AM',
+        title: 'Swim & Snorkel at Blue Beach Island',
+        note: 'Walk across the Nilwella sandbar and swim in calm, crystal-clear turquoise water.',
+      },
+      {
+        time: '05:00 PM',
+        title: 'Sunset Drinks & Beachfront Dinner',
+        note: 'Watch golden twilight wash over the horseshoe bay with freshly grilled seafood.',
+      },
+    ],
+    image: DESTINATION_IMAGES.mirissa,
+    gallery: [
+      {
+        url: DESTINATION_IMAGES.mirissa,
+        caption: 'Palm-fringed turquoise southern bays along the Hiriketiya & Mirissa coast',
+      },
+      {
+        url: DESTINATION_IMAGES.arugamBay,
+        caption: 'Golden surf swells and relaxed coastal vibes across Sri Lanka',
+      },
+    ],
+    quickFacts: {
+      unesco: false,
+      bestTimeOfDay: '7:00 AM glassy surf & 9:30 AM Blue Beach sandbar',
+      durationNeeded: '1 – 2 days',
+      elevationOrType: 'Horseshoe Surf Bay & Sandbar (Best Dec–Apr)',
+    },
+    localTip:
+      'Pair a 7:00 AM surf session in Hiriketiya with a 10:00 AM swim across the sandbar at nearby Blue Beach Island in Nilwella.',
+    relatedTourIds: [2, 4, 5],
+  },
+  {
+    id: 17,
+    slug: 'unawatuna-kabalana',
+    name: 'Unawatuna & Kabalana Beach',
+    subtitle: 'Calm Coral Lagoons, Sea Turtles & "The Rock" Surf',
+    category: 'beaches',
+    region: 'Galle & Mirissa',
+    description:
+      'Minutes from historic Galle Fort, Unawatuna and neighboring Dalawella offer reef-protected lagoons where wild sea turtles swim near shore—while Kabalana Beach in Ahangama shines for clean surf breaks and stylish coastal cafes.',
+    pullQuote:
+      'Swim beside wild sea turtles in Unawatuna’s coral lagoon in the morning, and watch surfers carve sunset waves at Kabalana.',
+    history:
+      'Protected by an offshore coral reef, Unawatuna was once a sheltered anchorage for merchant ships calling at Galle. Nearby Dalawella and Kabalana evolved into Sri Lanka’s most beloved stretch for safe swimming, palm-tree swings, and laid-back surf culture.',
+    storyChapters: [
+      {
+        era: 'Reef-Protected Bay • Unawatuna & Dalawella',
+        title: 'Calm Turquoise Swimming & Turtles',
+        body: 'A natural offshore reef calms the Indian Ocean into a sparkling natural pool at Dalawella and Unawatuna—where wild green sea turtles glide right into waist-deep seagrass beds.',
+      },
+      {
+        era: '15 Mins East • Ahangama & Kabalana',
+        title: 'The Famous "Rock" Surf Break',
+        body: 'Wide, uncrowded golden sand and a consistent outer A-frame wave known as "The Rock" made Kabalana Beach the beating heart of southern Sri Lanka’s modern surf and cafe scene.',
+      },
+      {
+        era: 'Hilltop Peace • Rumassala & Jungle Beach',
+        title: 'Legend of the Healing Mountain',
+        body: 'Overlooking Unawatuna Bay sits forested Rumassala Hill—linked in Ramayana legend to a piece of the Himalayas dropped by Hanuman—hiding secluded Jungle Beach and the white Japanese Peace Pagoda.',
+      },
+    ],
+    wonders: [
+      {
+        title: 'Unawatuna & Dalawella Turtle Lagoon',
+        subtitle: 'Reef-Sheltered Swimming & Wild Turtles',
+        detail:
+          'Wading into crystal-clear lagoon water at Dalawella often rewards swimmers with calm, close-up views of wild sea turtles grazing on seagrass.',
+        didYouKnow:
+          'Always float calmly and give sea turtles space—never touch or feed them so they stay wild and healthy.',
+      },
+      {
+        title: 'Kabalana Beach ("The Rock")',
+        subtitle: 'Wide Golden Sand & Iconic Surf',
+        detail:
+          'Stretching for nearly two kilometers in Ahangama, Kabalana offers clean sandy-bottom waves for learners and an exhilarating outer reef break for experienced surfers.',
+        didYouKnow:
+          'Kabalana’s wide, flat beach is one of the best places near Galle for an uncrowded sunset barefoot walk.',
+      },
+      {
+        title: 'Japanese Peace Pagoda & Jungle Beach',
+        subtitle: 'Panoramic Bay Views Above Unawatuna',
+        detail:
+          'Visit the serene white stupa perched atop Rumassala Hill for sweeping views straight across the bay to Galle Fort, then dip into sheltered Jungle Beach below.',
+        didYouKnow:
+          'From the Peace Pagoda terrace at sunset, you can see Galle Fort’s lighthouse glowing across the water.',
+      },
+    ],
+    beforeYouGo: {
+      difficulty: 'Easy • Calm lagoon swimming, gentle walks & beginner-to-pro surf',
+      dressAndPack: 'Swimwear, snorkel mask, reef-safe sunscreen & sunset sandals',
+      driveTimes: 'Galle Fort: 15 mins • Mirissa: 35 mins • Airport (Expressway): 2 hrs 15 mins',
+      bestSeason: 'Peak sunshine Dec–Apr',
+    },
+    doList: [
+      'Swim at Dalawella Lagoon around 8:00 AM for the calmest water and best wild sea turtle sightings.',
+      'Spend a late afternoon at Kabalana Beach for surf watching and Ahangama’s famous coastal cafes.',
+      'Combine Unawatuna, Peace Pagoda, and Galle Fort sunset all in one effortless day.',
+    ],
+    avoidList: [
+      'Never touch, chase, or stand on coral around Dalawella’s sea turtles.',
+      'During May–September monsoon swells, stick to the sheltered lagoon edges and Galle Fort sightseeing.',
+    ],
+    dayPlan: [
+      {
+        time: '08:00 AM',
+        title: 'Morning Lagoon Swim at Unawatuna / Dalawella',
+        note: 'Enjoy calm reef-protected water and spot wild green sea turtles.',
+      },
+      {
+        time: '12:30 PM',
+        title: 'Lunch & Surf Watching at Kabalana Beach',
+        note: 'Relax along wide golden sands in Ahangama with fresh seafood or specialty coffee.',
+      },
+      {
+        time: '04:30 PM',
+        title: 'Peace Pagoda Viewpoint & Galle Fort Sunset',
+        note: 'Take in panoramic bay views before strolling the UNESCO ramparts 15 minutes away.',
+      },
+    ],
+    image: DESTINATION_IMAGES.galleFort,
+    gallery: [
+      {
+        url: DESTINATION_IMAGES.galleFort,
+        caption: 'Historic Galle Fort sitting just 15 minutes across the bay from Unawatuna',
+      },
+      {
+        url: DESTINATION_IMAGES.mirissa,
+        caption: 'Golden palm-lined beaches stretching from Unawatuna through Kabalana to Mirissa',
+      },
+    ],
+    quickFacts: {
+      unesco: false,
+      bestTimeOfDay: '8:00 AM turtle lagoon & 5:00 PM Kabalana sunset',
+      durationNeeded: '1 – 2 days',
+      elevationOrType: 'Coral Lagoon & Surf Coast (Best Dec–Apr)',
+    },
+    localTip:
+      'Visit Dalawella Lagoon early around 8:00 AM for calm water and wild sea turtles, then head 15 minutes east to Kabalana Beach for sunset surf.',
+    relatedTourIds: [2, 4, 5],
+  },
+  {
+    id: 18,
+    slug: 'bentota',
+    name: 'Bentota Beach',
+    subtitle: 'Golden Sands, Water Sports & River Resorts',
+    category: 'beaches',
+    region: 'West Coast',
+    description:
+      'Sri Lanka’s classic golden-sand resort peninsula sits where the tranquil Bentota River meets the Indian Ocean—famed for jet skiing, river safaris, Geoffrey Bawa’s architectural gardens, and effortless access to Colombo Airport.',
+    pullQuote:
+      'Miles of wide, uncrowded golden sand framed by coconut palms—only 90 minutes from Colombo Airport via the Expressway.',
+    history:
+      'Pioneered in the 1960s by legendary Sri Lankan tropical modernist architect Geoffrey Bawa, Bentota became the island’s first thoughtfully designed coastal retreat—blending serene lagoon waterways with wide golden ocean shores.',
+    storyChapters: [
+      {
+        era: '1960s • Tropical Modernism',
+        title: 'Geoffrey Bawa’s Coastal Legacy',
+        body: 'World-renowned architect Geoffrey Bawa shaped Bentota’s relaxed elegance—and created his magical country estate, Lunuganga, overlooking Dedduwa Lake just minutes inland.',
+      },
+      {
+        era: 'River Meets Sea • Dual Playground',
+        title: 'Water Sports & Mangrove Safaris',
+        body: 'Because the wide Bentota River runs parallel to the golden ocean beach, visitors can jet ski, wakeboard, or take a calm mangrove wildlife boat ride on glassy river water even when ocean waves pick up.',
+      },
+      {
+        era: 'Easy Access • Ideal First or Last Stop',
+        title: 'Relaxed Start or Finish to Your Trip',
+        body: 'Just 90 minutes from Colombo Airport and 20 minutes from Madu River & Kosgoda Turtle Hatchery, Bentota is the easiest beach for families and travelers wanting a stress-free final resort stay.',
+      },
+    ],
+    wonders: [
+      {
+        title: 'Bentota Golden Peninsula Beach',
+        subtitle: 'Miles of Wide Uncrowded Sand',
+        detail:
+          'Unlike smaller coves further south, Bentota stretches wide and open—ideal for long sunrise walks, family beach days, and tranquil resort pools.',
+        didYouKnow:
+          'Bentota’s long sandspit separates the calm freshwater lagoon on one side from the Indian Ocean on the other.',
+      },
+      {
+        title: 'Bentota River Water Sports & Boat Safari',
+        subtitle: 'Jet Skiing, Tubing & Mangrove Wildlife',
+        detail:
+          'Sri Lanka’s #1 hub for safe river water sports alongside peaceful boat cruises spotting crocodiles, monitor lizards, and tropical kingfishers.',
+        didYouKnow:
+          'Because water sports happen on the sheltered Bentota River, they stay smooth and enjoyable even outside peak winter months.',
+      },
+      {
+        title: 'Lunuganga Estate & Brief Garden',
+        subtitle: 'Masterpieces of Tropical Landscape Design',
+        detail:
+          'Wander through Geoffrey Bawa’s enchanting lakeside sculptures, pavilions, and lush terraced gardens tucked just inland from the beach.',
+        didYouKnow:
+          'Geoffrey Bawa spent nearly 50 years perfecting Lunuganga as his personal garden sanctuary.',
+      },
+    ],
+    beforeYouGo: {
+      difficulty: 'Easy • Flat resort beaches, river boats & family-friendly activities',
+      dressAndPack: 'Swimwear, water-sports rash guard, sunscreen & light resort wear',
+      driveTimes: 'Airport (Expressway): 1.5 hrs • Madu River: 25 mins • Galle Fort: 1 hr',
+      bestSeason: 'Best ocean swimming Dec–Apr (river safaris & resorts great year-round)',
+    },
+    doList: [
+      'Use Bentota as a relaxing final 1–2 nights before your flight—only 90 minutes to the airport.',
+      'Pair Bentota with nearby Kosgoda Sea Turtle Hatchery (15 mins) and Madu River Boat Safari (25 mins).',
+      'Book a morning guided walk through Geoffrey Bawa’s Lunuganga Estate if you love architecture and gardens.',
+    ],
+    avoidList: [
+      'Avoid swimming in open ocean waves during May–September red-flag days—enjoy the sheltered river and resort pools instead.',
+      'Book licensed river water-sports operators with proper life jackets and safety briefings.',
+    ],
+    dayPlan: [
+      {
+        time: '09:00 AM',
+        title: 'Bentota River Safari or Water Sports',
+        note: 'Glide through lush river mangroves or enjoy jet skiing on calm lagoon waters.',
+      },
+      {
+        time: '01:00 PM',
+        title: 'Lunch & Beachside Relaxation',
+        note: 'Unwind along miles of golden sand or visit nearby Kosgoda Turtle Hatchery.',
+      },
+      {
+        time: '05:30 PM',
+        title: 'Indian Ocean Sunset Walk',
+        note: 'Watch golden sunset skies over the wide Bentota shoreline before dinner.',
+      },
+    ],
+    image: DESTINATION_IMAGES.trincomalee,
+    gallery: [
+      {
+        url: DESTINATION_IMAGES.trincomalee,
+        caption: 'Wide golden sands and calm tropical shores along Sri Lanka’s resort coast',
+      },
+      {
+        url: DESTINATION_IMAGES.maduRiver,
+        caption: 'Nearby mangrove river safaris operating year-round just minutes from Bentota',
+      },
+    ],
+    quickFacts: {
+      unesco: false,
+      bestTimeOfDay: '9:00 AM river water sports & 5:30 PM golden beach walk',
+      durationNeeded: '1 – 2 days',
+      elevationOrType: 'Resort Peninsula & River Lagoon (Best Dec–Apr)',
+    },
+    localTip:
+      'Bentota is only 90 minutes from the airport via the Expressway and 20 minutes from Madu River and Kosgoda—making it a stress-free final stop.',
+    relatedTourIds: [2],
+  },
+  {
+    id: 19,
+    slug: 'udawalawe',
+    name: 'Udawalawe National Park',
+    subtitle: 'Guaranteed Wild Elephants All Year Round',
+    category: 'wildlife',
+    region: 'South Inland',
+    description:
+      'Widely regarded as the best place in Sri Lanka for guaranteed close-up sightings of wild Asian elephants every single month of the year—set across open African-style savanna grasslands around a sparkling reservoir.',
+    pullQuote:
+      'Open golden grasslands where wild Asian elephant herds roam freely in plain sight—365 days a year.',
+    history:
+      'Created in 1972 to provide a permanent sanctuary for wild animals displaced by the Udawalawe Reservoir, the park’s open plains and dead-tree lake horizons now shelter over 500 wild elephants, water buffalo, peacocks, and crocodiles.',
+    storyChapters: [
+      {
+        era: '1972 • A Sanctuary Born',
+        title: 'From Reservoir Project to Elephant Haven',
+        body: 'When the Walawe River was dammed to irrigate southern farmlands, conservationists protected 308 square kilometers of open scrub and grassland—creating one of Asia’s most reliable elephant habitats.',
+      },
+      {
+        era: '1995 • Elephant Transit Home',
+        title: 'Rehabilitating Orphaned Calves',
+        body: 'Right beside the park sits the acclaimed Udawalawe Elephant Transit Home, where orphaned baby elephants are bottle-fed with minimal human contact before being released back into the wild.',
+      },
+      {
+        era: 'Year-Round • Smart Yala Alternative',
+        title: 'Open Even When Yala Closes in September',
+        body: 'Because Udawalawe never closes for drought and has far fewer safari jeeps than Yala, it is the smartest wildlife stop for families—and the essential elephant safari in September.',
+      },
+    ],
+    wonders: [
+      {
+        title: 'Open Savanna Elephant Herds',
+        subtitle: '99% Sighting Reliability Year-Round',
+        detail:
+          'Unlike dense jungle parks where animals hide in thick brush, Udawalawe’s wide open grasslands let you watch entire elephant families, playful calves, and lone bulls with crystal-clear visibility.',
+        didYouKnow:
+          'Udawalawe is home to roughly 500–600 wild elephants—one of the highest concentrations relative to park size in Asia.',
+      },
+      {
+        title: 'Udawalawe Elephant Transit Home',
+        subtitle: 'Ethical Wildlife Rehabilitation',
+        detail:
+          'Watch orphaned elephant calves charge enthusiastically down to the milk-feeding shelter at scheduled public viewing times (9:00 AM, 12:00 PM, 3:00 PM, 6:00 PM) from a respectful observation platform.',
+        didYouKnow:
+          'Over 150 rehabilitated orphan elephants from this center have been successfully returned to Sri Lanka’s wild national parks.',
+      },
+      {
+        title: 'Raptors, Crocodiles & Water Buffalo',
+        subtitle: 'Rich Open-Country Birdlife',
+        detail:
+          'Spot crested serpent eagles, changeable hawk-eagles, golden jackals, mugger crocodiles, and vibrant flocks of bee-eaters perched along dead tree silhouettes.',
+        didYouKnow:
+          'Udawalawe sits right between Ella and the South Coast—making it an effortless 2-hour stop with zero backtracking.',
+      },
+    ],
+    beforeYouGo: {
+      difficulty: 'Easy • Open-air 4x4 jeep safari over flat grasslands (great for kids)',
+      dressAndPack: 'Neutral light clothes, sun hat, binoculars & camera',
+      driveTimes: 'Ella: 2 hrs • Mirissa: 2 hrs • Galle Fort: 2.5 hrs',
+      bestSeason: 'Excellent 365 days a year (especially great in September when Yala closes)',
+    },
+    doList: [
+      'Book a 6:00 AM sunrise safari followed by the 9:00 AM feeding viewing at the Elephant Transit Home.',
+      'Choose Udawalawe over Yala if you are traveling in September, with young children, or want quieter jeep trails.',
+      'Use Udawalawe as a seamless midway stop driving down from Ella to Mirissa or Galle.',
+    ],
+    avoidList: [
+      'Never feed wild elephants waiting along the outer electric fence—it teaches dangerous roadside habits.',
+      'Avoid midday heat when elephants retreat into shaded trees.',
+    ],
+    dayPlan: [
+      {
+        time: '06:00 AM',
+        title: 'Dawn 4x4 Jeep Safari in Udawalawe',
+        note: 'Explore golden open grasslands as elephant herds, peacocks, and eagles wake up.',
+      },
+      {
+        time: '09:00 AM',
+        title: 'Elephant Transit Home Viewing',
+        note: 'Watch rescued baby elephants enjoy their morning milk feeding from the elevated deck.',
+      },
+      {
+        time: '11:00 AM',
+        title: 'Smooth 2-Hour Drive to South Coast Beaches',
+        note: 'Arrive in Mirissa, Hiriketiya, or Galle Fort in time for a relaxed oceanfront lunch.',
+      },
+    ],
+    image: DESTINATION_IMAGES.minneriya,
+    gallery: [
+      {
+        url: DESTINATION_IMAGES.minneriya,
+        caption: 'Wild Asian elephant herds thriving across Sri Lanka’s protected grasslands',
+      },
+      {
+        url: DESTINATION_IMAGES.yala,
+        caption: 'Southern wilderness corridor connecting Udawalawe and Yala National Park',
+      },
+    ],
+    quickFacts: {
+      unesco: false,
+      bestTimeOfDay: '6:00 AM dawn safari + 9:00 AM Elephant Transit Home',
+      durationNeeded: '3.5 – 4 hours',
+      elevationOrType: '308 km² Elephant Sanctuary (Year-Round)',
+    },
+    localTip:
+      'Do a 6:00 AM Udawalawe jeep safari and stop at the Elephant Transit Home at 9:00 AM—it sits right on the road between Ella and Mirissa.',
+    relatedTourIds: [4, 5],
   },
 ];
 

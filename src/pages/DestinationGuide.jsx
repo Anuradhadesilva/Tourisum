@@ -9,7 +9,6 @@ import {
   MapPin,
   Sparkles,
   MessageCircle,
-  Ticket,
   Footprints,
   Backpack,
   Car,
@@ -328,15 +327,7 @@ const DestinationGuide = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div className="bg-white rounded-2xl p-6 border border-[#e7e2d8]">
-              <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
-                <Ticket size={17} /> Entry &amp; Tickets
-              </div>
-              <p className="text-base text-[#4b5853] leading-relaxed">
-                {destination.beforeYouGo.ticketInfo}
-              </p>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="bg-white rounded-2xl p-6 border border-[#e7e2d8]">
               <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
                 <Footprints size={17} /> Difficulty &amp; Pace
@@ -353,12 +344,12 @@ const DestinationGuide = () => {
                 {destination.beforeYouGo.dressAndPack}
               </p>
             </div>
-            <div className="bg-white rounded-2xl p-6 border border-[#e7e2d8] sm:col-span-2 lg:col-span-2">
+            <div className="bg-white rounded-2xl p-6 border border-[#e7e2d8]">
               <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
-                <Car size={17} /> Real Driving Times
+                <Car size={17} /> Getting Here (Drive Times)
               </div>
               <p className="text-base text-[#4b5853] leading-relaxed">
-                {destination.beforeYouGo.driveTimes}
+                From nearby stops &mdash; {destination.beforeYouGo.driveTimes}
               </p>
             </div>
             <div className="bg-white rounded-2xl p-6 border border-[#e7e2d8]">

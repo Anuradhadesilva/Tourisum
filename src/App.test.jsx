@@ -88,12 +88,17 @@ describe('App routing and core user flows', () => {
     renderAtRoute('/destinations');
 
     expect(screen.getByRole('heading', { name: 'Discover Sri Lanka' })).toBeInTheDocument();
-    expect(screen.getByText('Showing 12 curated destination guides')).toBeInTheDocument();
+    expect(screen.getByText('Showing 19 curated destination guides')).toBeInTheDocument();
 
+    await user.type(screen.getByLabelText('Search destinations'), 'Blue Beach');
+    expect(screen.getByText('Showing 1 curated destination guides')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Hiriketiya & Blue Beach' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Clear search' }));
     await user.click(screen.getByRole('button', { name: 'Wildlife' }));
-    expect(screen.getByText('Showing 2 curated destination guides')).toBeInTheDocument();
+    expect(screen.getByText('Showing 4 curated destination guides')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Yala National Park' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Minneriya National Park' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Udawalawe National Park' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Sigiriya Rock Fortress' })).not.toBeInTheDocument();
   });
 

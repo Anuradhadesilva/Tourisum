@@ -11,6 +11,7 @@ import arugamBayImg from '../../assets/destinations/arugam-bay.jpg';
 import minneriyaImg from '../../assets/destinations/minneriya.jpg';
 import trincomaleeImg from '../../assets/destinations/trincomalee.jpg';
 import colomboImg from '../../assets/destinations/colombo.jpg';
+import maduRiverImg from '../../assets/destinations/madu-river.jpg';
 
 export const DESTINATION_IMAGES = {
   sigiriya: sigiriyaImg,
@@ -26,4 +27,5 @@ export const DESTINATION_IMAGES = {
   minneriya: minneriyaImg,
   trincomalee: trincomaleeImg,
   colombo: colomboImg,
+  maduRiver: maduRiverImg,
 };
