@@ -15,7 +15,7 @@
 | `src/utils/config.js` | Centralized brand contact info (`SITE_CONFIG`) and `buildWhatsAppUrl` helper. |
 | `src/utils/data.js` | Canonical static data (`tourData`, `top10Destinations`). |
 | `src/hooks/` | Custom React hooks (shared stateful logic). |
-| `src/services/` | External API clients, booking/email services, and config wrappers. |
+| `src/services/` | External API clients, booking/email services (`inquiryService.js`), and config wrappers. |
 | `src/assets/` | Bundled static media (e.g., `hero.png`, local images). |
 | `public/` | Unprocessed static assets (`favicon.svg`, `icons.svg`). |
 
@@ -29,7 +29,7 @@
 | `/tour/:id` | `TourDetails` | Looks up tour by numeric `id` in `tourData`; renders fallback if not found |
 | `/destinations` | `Destinations` | Displays alternating showcase of `top10Destinations` |
 | `/about` | `AboutUs` | Brand story and guide profile |
-| `/contact` | `ContactUs` | Contact details and inquiry channels |
+| `/contact` | `ContactUs` | Contact details and interactive custom trip inquiry form (supports `?tour=<title>` preselection) |
 | `*` | `NotFound` | Styled 404 fallback page for unmatched routes |
 
 ---

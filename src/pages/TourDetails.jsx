@@ -110,6 +110,13 @@ const TourDetails = () => {
             >
               <MessageCircle size={24} /> Book on WhatsApp
             </a>
+
+            <Link
+              to={`/contact?tour=${encodeURIComponent(tour.title)}`}
+              className="mt-4 flex items-center justify-center w-full py-3.5 text-base font-semibold rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors"
+            >
+              Customize This Tour
+            </Link>
             
             <div className="mt-8 flex flex-col gap-5 text-gray-300 text-sm border-t border-white/10 pt-6">
               <div className="flex items-center gap-4">

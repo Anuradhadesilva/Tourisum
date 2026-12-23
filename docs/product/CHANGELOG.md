@@ -13,6 +13,7 @@ All notable changes to **SL Tours Sri Lanka (`Tourisum`)** are recorded here.
 - Updated `index.html` title/description, renamed `package.json` from `temp-app` to `sl-tours-sri-lanka`, and removed unused Vite scaffold files.
 
 ### Added
+- Added interactive custom trip inquiry flow backed by `src/services/inquiryService.js` (`validateInquiry`, `formatInquiryMessage`, `submitInquiry`) with inline validation, optional `VITE_INQUIRY_ENDPOINT` POST support, prefilled WhatsApp/Email handoff, and `?tour=` preselection linked from `TourDetails`.
 - Added `NotFound` (`*`) fallback route in `src/App.jsx` and shared `ScrollToTop` component in `src/components/ScrollToTop.jsx`.
 - Added GitHub Actions CI workflow (`.github/workflows/ci.yml`) running `npm ci` and `scripts/verify.sh` (`oxlint` + Vite production build) on pushes to `main`, pull requests to `main`, and manual dispatches, with concurrency cancellation and `$GITHUB_STEP_SUMMARY` reporting.
 - Established canonical AI development workflow and documentation system:
