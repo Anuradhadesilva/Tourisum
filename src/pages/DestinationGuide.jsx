@@ -135,7 +135,7 @@ const DestinationGuide = () => {
         </div>
 
         <div className="absolute bottom-14 left-0 w-full px-6 z-10">
-          <div className="container max-w-5xl mx-auto">
+          <div className="container max-w-6xl mx-auto">
             <div className="flex flex-wrap items-center gap-2.5 mb-4">
               <span className="inline-flex items-center gap-1.5 bg-[#0b7a5c] text-white px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider shadow-md">
                 <MapPin size={14} /> {destination.region}
@@ -157,13 +157,13 @@ const DestinationGuide = () => {
       </div>
 
       {/* Quick Facts Bar */}
-      <div className="container max-w-5xl mx-auto px-6 -mt-8 relative z-20">
+      <div className="container max-w-6xl mx-auto px-6 -mt-8 relative z-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-white rounded-2xl p-5 border border-[#e7e2d8] shadow-md">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#c87d14] mb-1.5">
               <Sun size={15} /> Best Time of Day
             </div>
-            <p className="text-sm font-semibold text-[#16201c]">
+            <p className="text-base font-semibold text-[#16201c]">
               {destination.quickFacts.bestTimeOfDay}
             </p>
           </div>
@@ -171,7 +171,7 @@ const DestinationGuide = () => {
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#c87d14] mb-1.5">
               <Clock size={15} /> Duration Needed
             </div>
-            <p className="text-sm font-semibold text-[#16201c]">
+            <p className="text-base font-semibold text-[#16201c]">
               {destination.quickFacts.durationNeeded}
             </p>
           </div>
@@ -179,7 +179,7 @@ const DestinationGuide = () => {
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#c87d14] mb-1.5">
               <Mountain size={15} /> Highlight
             </div>
-            <p className="text-sm font-semibold text-[#16201c]">
+            <p className="text-base font-semibold text-[#16201c]">
               {destination.quickFacts.elevationOrType}
             </p>
           </div>
@@ -187,7 +187,7 @@ const DestinationGuide = () => {
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#c87d14] mb-1.5">
               <Award size={15} /> Status
             </div>
-            <p className="text-sm font-semibold text-[#16201c]">
+            <p className="text-base font-semibold text-[#16201c]">
               {destination.quickFacts.unesco
                 ? 'UNESCO World Heritage'
                 : 'Signature Sri Lanka Stop'}
@@ -197,7 +197,7 @@ const DestinationGuide = () => {
       </div>
 
       {/* Main Editorial Content */}
-      <div className="container max-w-5xl mx-auto px-6 mt-16 space-y-16">
+      <div className="container max-w-6xl mx-auto px-6 mt-16 space-y-16">
         {/* 1. Pull Quote & 3-Chapter Legend */}
         <section className="bg-white rounded-3xl p-8 sm:p-12 border border-[#e7e2d8] shadow-sm">
           <h4 className="text-[#c87d14] font-semibold uppercase tracking-widest text-xs mb-2">
@@ -213,19 +213,19 @@ const DestinationGuide = () => {
             </p>
           </blockquote>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
             {destination.storyChapters.map((chapter, index) => (
               <div
                 key={chapter.title}
-                className="bg-[#faf8f4] rounded-2xl p-6 border border-[#e7e2d8] flex flex-col"
+                className="bg-[#faf8f4] rounded-2xl p-7 border border-[#e7e2d8] flex flex-col"
               >
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0b7a5c] mb-2.5">
                   0{index + 1} &bull; {chapter.era}
                 </span>
-                <h3 className="text-xl font-serif font-bold text-[#16201c] mb-3">
+                <h3 className="text-2xl font-serif font-bold text-[#16201c] mb-3 leading-snug">
                   {chapter.title}
                 </h3>
-                <p className="text-sm text-[#4b5853] leading-relaxed">
+                <p className="text-base text-[#4b5853] leading-relaxed">
                   {chapter.body}
                 </p>
               </div>
@@ -273,11 +273,11 @@ const DestinationGuide = () => {
                       0{index + 1}
                     </span>
                     <div>
-                      <div className="font-serif font-bold text-base">
+                      <div className="font-serif font-bold text-lg">
                         {wonder.title}
                       </div>
                       <div
-                        className={`text-xs mt-0.5 ${
+                        className={`text-sm mt-0.5 ${
                           isSelected ? 'text-stone-200' : 'text-[#4b5853]'
                         }`}
                       >
@@ -305,11 +305,11 @@ const DestinationGuide = () => {
                 {activeWonder.detail}
               </p>
 
-              <div className="bg-[#faf8f4] border border-[#e7e2d8] rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#c87d14] mb-1.5">
+              <div className="bg-[#faf8f4] border border-[#e7e2d8] rounded-2xl p-6">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#c87d14] mb-2">
                   <Sparkles size={15} /> Did You Know?
                 </div>
-                <p className="text-sm text-[#16201c] leading-relaxed font-medium">
+                <p className="text-base text-[#16201c] leading-relaxed font-medium">
                   {activeWonder.didYouKnow}
                 </p>
               </div>
@@ -330,42 +330,42 @@ const DestinationGuide = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             <div className="bg-white rounded-2xl p-6 border border-[#e7e2d8]">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
-                <Ticket size={16} /> Entry &amp; Tickets
+              <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
+                <Ticket size={17} /> Entry &amp; Tickets
               </div>
-              <p className="text-sm text-[#4b5853] leading-relaxed">
+              <p className="text-base text-[#4b5853] leading-relaxed">
                 {destination.beforeYouGo.ticketInfo}
               </p>
             </div>
             <div className="bg-white rounded-2xl p-6 border border-[#e7e2d8]">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
-                <Footprints size={16} /> Difficulty &amp; Pace
+              <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
+                <Footprints size={17} /> Difficulty &amp; Pace
               </div>
-              <p className="text-sm text-[#4b5853] leading-relaxed">
+              <p className="text-base text-[#4b5853] leading-relaxed">
                 {destination.beforeYouGo.difficulty}
               </p>
             </div>
             <div className="bg-white rounded-2xl p-6 border border-[#e7e2d8]">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
-                <Backpack size={16} /> Dress Code &amp; Pack
+              <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
+                <Backpack size={17} /> Dress Code &amp; Pack
               </div>
-              <p className="text-sm text-[#4b5853] leading-relaxed">
+              <p className="text-base text-[#4b5853] leading-relaxed">
                 {destination.beforeYouGo.dressAndPack}
               </p>
             </div>
             <div className="bg-white rounded-2xl p-6 border border-[#e7e2d8] sm:col-span-2 lg:col-span-2">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
-                <Car size={16} /> Real Driving Times
+              <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
+                <Car size={17} /> Real Driving Times
               </div>
-              <p className="text-sm text-[#4b5853] leading-relaxed">
+              <p className="text-base text-[#4b5853] leading-relaxed">
                 {destination.beforeYouGo.driveTimes}
               </p>
             </div>
             <div className="bg-white rounded-2xl p-6 border border-[#e7e2d8]">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
-                <Calendar size={16} /> Best Season
+              <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#0b7a5c] mb-2">
+                <Calendar size={17} /> Best Season
               </div>
-              <p className="text-sm text-[#4b5853] leading-relaxed">
+              <p className="text-base text-[#4b5853] leading-relaxed">
                 {destination.beforeYouGo.bestSeason}
               </p>
             </div>
@@ -433,10 +433,10 @@ const DestinationGuide = () => {
                 <span className="inline-block px-3 py-1 rounded-full bg-[#0b7a5c] text-white text-xs font-bold tracking-wider mb-3">
                   {step.time}
                 </span>
-                <h3 className="text-lg font-serif font-bold text-[#16201c] mb-2">
+                <h3 className="text-xl font-serif font-bold text-[#16201c] mb-2">
                   {step.title}
                 </h3>
-                <p className="text-sm text-[#4b5853] leading-relaxed">
+                <p className="text-base text-[#4b5853] leading-relaxed">
                   {step.note}
                 </p>
               </div>
@@ -475,7 +475,7 @@ const DestinationGuide = () => {
                     <Maximize2 size={14} />
                   </span>
                 </div>
-                <div className="p-4 text-sm text-[#4b5853] leading-snug">
+                <div className="p-4 text-base text-[#4b5853] leading-snug">
                   {photo.caption}
                 </div>
               </button>
