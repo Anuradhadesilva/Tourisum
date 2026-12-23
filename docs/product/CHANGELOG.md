@@ -5,7 +5,15 @@ All notable changes to **SL Tours Sri Lanka (`Tourisum`)** are recorded here.
 ---
 
 ## [Unreleased]
+### Fixed
+- Centralized brand contact details and WhatsApp link generation in `src/utils/config.js` (`SITE_CONFIG`, `buildWhatsAppUrl`), removing all hardcoded `wa.me/1234567890` placeholders and conflicting phone/email entries.
+- Fixed Tour #4 (`The Ultimate Explorer`) gallery URLs in `src/utils/data.js` (`thumb.wikimedia.org` -> `upload.wikimedia.org`), replaced the `picsum.photos` placeholder hero in `Destinations`, and replaced the placeholder signature SVG in `AboutUs`.
+- Fixed `src/index.css` so `font-serif` headings are no longer overridden by `* { font-family: 'Outfit' }`, and replaced undefined CSS utility classes in `TourDetails` and `Destinations`.
+- Resolved both `oxlint` warnings (`set-state-in-effect` in `Home` via `useSearchParams`, and unused `MapPin` import in `ContactUs`) and wired previously dead links in `Footer` and `Home`.
+- Updated `index.html` title/description, renamed `package.json` from `temp-app` to `sl-tours-sri-lanka`, and removed unused Vite scaffold files.
+
 ### Added
+- Added `NotFound` (`*`) fallback route in `src/App.jsx` and shared `ScrollToTop` component in `src/components/ScrollToTop.jsx`.
 - Added GitHub Actions CI workflow (`.github/workflows/ci.yml`) running `npm ci` and `scripts/verify.sh` (`oxlint` + Vite production build) on pushes to `main`, pull requests to `main`, and manual dispatches, with concurrency cancellation and `$GITHUB_STEP_SUMMARY` reporting.
 - Established canonical AI development workflow and documentation system:
   - Root `AGENTS.md` and updated `README.md`.

@@ -9,9 +9,10 @@
 
 | Path | Responsibility |
 | :--- | :--- |
-| `src/App.jsx` | Global shell (`Header`, `Routes`, `FloatingWhatsApp`, `Footer`). |
-| `src/pages/` | Route-level views (`Home`, `TourDetails`, `Destinations`, `AboutUs`, `ContactUs`). |
+| `src/App.jsx` | Global shell (`ScrollToTop`, `Header`, `Routes`, `FloatingWhatsApp`, `Footer`). |
+| `src/pages/` | Route-level views (`Home`, `TourDetails`, `Destinations`, `AboutUs`, `ContactUs`, `NotFound`). |
 | `src/components/` | Reusable UI building blocks, barrel-exported via `src/components/index.js`. |
+| `src/utils/config.js` | Centralized brand contact info (`SITE_CONFIG`) and `buildWhatsAppUrl` helper. |
 | `src/utils/data.js` | Canonical static data (`tourData`, `top10Destinations`). |
 | `src/hooks/` | Custom React hooks (shared stateful logic). |
 | `src/services/` | External API clients, booking/email services, and config wrappers. |
@@ -29,6 +30,7 @@
 | `/destinations` | `Destinations` | Displays alternating showcase of `top10Destinations` |
 | `/about` | `AboutUs` | Brand story and guide profile |
 | `/contact` | `ContactUs` | Contact details and inquiry channels |
+| `*` | `NotFound` | Styled 404 fallback page for unmatched routes |
 
 ---
 
@@ -42,6 +44,7 @@
 | `VlogHighlights` | none | Video/vlog showcase section on `Home` |
 | `FloatingWhatsApp` | none | Fixed bottom-right WhatsApp chat button |
 | `Footer` | none | Global site footer |
+| `ScrollToTop` | none | Resets scroll position on route transitions without a URL hash |
 
 ---
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
+import { buildWhatsAppUrl } from '../utils/config';
 
 const HeroSection = () => {
   return (
@@ -31,7 +32,7 @@ const HeroSection = () => {
             <a href="#tours" className="inline-flex items-center justify-center px-10 py-4 bg-white text-gray-900 hover:bg-gray-100 rounded-full transition-colors font-bold tracking-wide text-[16px] shadow-xl">
               Explore Packages <ArrowRight size={20} className="ml-2" />
             </a>
-            <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-10 py-4 bg-[#25D366] text-white hover:bg-[#20b858] rounded-full transition-all font-bold tracking-wide text-[16px] shadow-xl hover:-translate-y-1">
+            <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-10 py-4 bg-[#25D366] text-white hover:bg-[#20b858] rounded-full transition-all font-bold tracking-wide text-[16px] shadow-xl hover:-translate-y-1">
               <MessageCircle size={22} className="mr-2" /> Book on WhatsApp
             </a>
           </div>

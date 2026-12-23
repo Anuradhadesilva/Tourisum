@@ -12,9 +12,9 @@
 ---
 
 ## Known Issues to Fix Next
-- [ ] Replace placeholder WhatsApp number (`1234567890`) across `Header`, `FloatingWhatsApp`, `Home`, `TourDetails`, and `Destinations` with a single centralized config constant in `src/utils/config.js`.
-- [ ] Fix Tour #4 (`The Ultimate Explorer`) gallery URLs in `src/utils/data.js` (`thumb.wikimedia.org` -> `upload.wikimedia.org`).
-- [ ] Add a clean 404 fallback route (`*`) in `src/App.jsx`.
+- [x] Replace placeholder WhatsApp number (`1234567890`) across `Header`, `FloatingWhatsApp`, `Home`, `TourDetails`, and `Destinations` with a single centralized config constant in `src/utils/config.js`.
+- [x] Fix Tour #4 (`The Ultimate Explorer`) gallery URLs in `src/utils/data.js` (`thumb.wikimedia.org` -> `upload.wikimedia.org`).
+- [x] Add a clean 404 fallback route (`*`) in `src/App.jsx`.
 
 ---
 

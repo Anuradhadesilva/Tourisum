@@ -1,11 +1,8 @@
-import React, { useEffect } from 'react';
-import { MapPin, Phone, Mail, Clock, Send, MessageCircle } from 'lucide-react';
+import React from 'react';
+import { Phone, Mail, Clock, Send, MessageCircle } from 'lucide-react';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../utils/config';
 
 const ContactUs = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <div className="bg-white min-h-screen pb-12 font-sans">
       
@@ -50,8 +47,13 @@ const ContactUs = () => {
               </div>
               <div>
                 <h4 className="text-lg font-bold text-gray-900 mb-1">Phone / WhatsApp</h4>
-                <p className="text-gray-600 mb-2">+94 77 123 4567</p>
-                <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="text-[#0b8c6a] font-semibold text-sm hover:underline flex items-center gap-1">
+                <p className="text-gray-600 mb-1">
+                  <a href={SITE_CONFIG.phoneHref} className="hover:text-[#0b8c6a] transition-colors">
+                    {SITE_CONFIG.phoneDisplay}
+                  </a>
+                </p>
+                <p className="text-gray-600 mb-2">{SITE_CONFIG.whatsappDisplay}</p>
+                <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="text-[#0b8c6a] font-semibold text-sm hover:underline flex items-center gap-1">
                   Chat Now <MessageCircle size={14} />
                 </a>
               </div>
@@ -63,8 +65,16 @@ const ContactUs = () => {
               </div>
               <div>
                 <h4 className="text-lg font-bold text-gray-900 mb-1">Email Address</h4>
-                <p className="text-gray-600 mb-2">info@sltours.com</p>
-                <p className="text-gray-600">bookings@sltours.com</p>
+                <p className="text-gray-600 mb-2">
+                  <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-[#0b8c6a] transition-colors">
+                    {SITE_CONFIG.email}
+                  </a>
+                </p>
+                <p className="text-gray-600">
+                  <a href={`mailto:${SITE_CONFIG.bookingsEmail}`} className="hover:text-[#0b8c6a] transition-colors">
+                    {SITE_CONFIG.bookingsEmail}
+                  </a>
+                </p>
               </div>
             </div>
 

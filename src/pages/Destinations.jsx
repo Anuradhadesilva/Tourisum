@@ -1,11 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { top10Destinations } from '../utils/data';
+import { buildWhatsAppUrl } from '../utils/config';
 
 const Destinations = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <div className="bg-white min-h-screen pb-12 font-sans">
       
@@ -13,7 +10,7 @@ const Destinations = () => {
       <div className="relative h-[50vh] min-h-[450px] pt-24 flex items-center justify-center overflow-hidden mb-20">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://picsum.photos/seed/srilankadestinations/1920/1080" 
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Nine_Arches_Bridge%2C_Demodara.jpg/1280px-Nine_Arches_Bridge%2C_Demodara.jpg" 
             alt="Sri Lanka Destinations" 
             className="w-full h-full object-cover"
           />
@@ -39,7 +36,7 @@ const Destinations = () => {
             
             {/* Image Box */}
             <div className="w-full md:w-1/2 relative">
-              <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-w-4 aspect-h-3">
+              <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-[4/3]">
                 <img 
                   src={dest.image} 
                   alt={dest.name} 
@@ -76,7 +73,7 @@ const Destinations = () => {
           <p className="text-gray-600 text-lg mb-10">
             Let us craft a tailor-made tour that perfectly fits your schedule and allows you to experience the true magic of Sri Lanka.
           </p>
-          <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="inline-block px-10 py-4 bg-[#8b7355] text-white hover:bg-[#7a654b] rounded-full transition-colors font-medium tracking-wide text-lg shadow-xl">
+          <a href={buildWhatsAppUrl("Hi! I'd like to plan a custom Sri Lanka tour visiting your top destinations.")} target="_blank" rel="noopener noreferrer" className="inline-block px-10 py-4 bg-[#8b7355] text-white hover:bg-[#7a654b] rounded-full transition-colors font-medium tracking-wide text-lg shadow-xl">
             Plan Your Journey With Us
           </a>
         </div>

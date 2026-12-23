@@ -1,8 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ThumbsUp, MessageSquare, Camera, MessageCircle as WhatsApp } from 'lucide-react';
+import { Mail, Phone, MapPin, MessageCircle as WhatsApp } from 'lucide-react';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../utils/config';
 
 const Footer = () => {
+  const tourLinks = [
+    { name: 'All Tour Packages', path: '/?category=all#tours' },
+    { name: '1 Day Tours', path: '/?category=1-day#tours' },
+    { name: '3 Day Escapes', path: '/?category=3-day#tours' },
+    { name: '5 & 7 Day Explorers', path: '/?category=7-day#tours' },
+  ];
+
   return (
     <footer className="bg-white text-gray-600 pt-24 pb-8 border-t border-gray-100 relative z-10 font-sans">
       <div className="container mx-auto px-8 lg:px-12 max-w-7xl">
@@ -28,8 +36,8 @@ const Footer = () => {
           <div>
             <h3 className="text-gray-900 text-xl font-bold mb-8 font-serif">Tours</h3>
             <ul className="space-y-4 text-[15px]">
-              {['Sri Lanka Tour Packages', 'Special Interest Tours', 'Tailor-Made Tours', 'Sri Lanka Day Tours'].map(link => (
-                <li key={link}><Link to="/" className="hover:text-[#0b8c6a] transition-colors">{link}</Link></li>
+              {tourLinks.map(link => (
+                <li key={link.name}><Link to={link.path} className="hover:text-[#0b8c6a] transition-colors">{link.name}</Link></li>
               ))}
             </ul>
           </div>
@@ -38,14 +46,28 @@ const Footer = () => {
           <div>
             <h3 className="text-gray-900 text-xl font-bold mb-8 font-serif">Get In Touch</h3>
             <div className="space-y-2 text-[15px] leading-relaxed">
-              <p>Call Us : +94 77 668 6965</p>
-              <p>WhatsApp : +94 72 105 8986</p>
-              <p className="pt-4">info@visitsrilanka.com</p>
-              <p className="pt-4">No. 61/2, Reavtha Road, Balapitiya, Sri Lanka</p>
+              <p>
+                Call Us :{' '}
+                <a href={SITE_CONFIG.phoneHref} className="hover:text-[#0b8c6a] transition-colors">
+                  {SITE_CONFIG.phoneDisplay}
+                </a>
+              </p>
+              <p>
+                WhatsApp :{' '}
+                <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="hover:text-[#0b8c6a] transition-colors">
+                  {SITE_CONFIG.whatsappDisplay}
+                </a>
+              </p>
+              <p className="pt-4">
+                <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-[#0b8c6a] transition-colors">
+                  {SITE_CONFIG.email}
+                </a>
+              </p>
+              <p className="pt-4">{SITE_CONFIG.address}</p>
             </div>
           </div>
 
-          {/* Logo & Socials */}
+          {/* Logo & Direct Channels */}
           <div className="flex flex-col items-start lg:items-center">
             <Link to="/" className="flex flex-col items-center mb-10">
               <div className="flex text-7xl font-bold leading-none mb-2">
@@ -55,18 +77,36 @@ const Footer = () => {
               <span className="text-gray-900 text-sm tracking-widest font-medium uppercase">SL TOURS</span>
             </Link>
             <div className="flex gap-4">
-              <a href="#" className="w-11 h-11 rounded-full bg-gray-400 hover:bg-[#0b8c6a] text-white flex items-center justify-center transition-all duration-300">
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                className="w-11 h-11 rounded-full bg-gray-400 hover:bg-[#0b8c6a] text-white flex items-center justify-center transition-all duration-300"
+              >
                 <WhatsApp size={20} />
               </a>
-              <a href="#" className="w-11 h-11 rounded-full bg-gray-400 hover:bg-[#0b8c6a] text-white flex items-center justify-center transition-all duration-300">
-                <ThumbsUp size={20} />
+              <a
+                href={SITE_CONFIG.phoneHref}
+                aria-label="Call SL Tours"
+                className="w-11 h-11 rounded-full bg-gray-400 hover:bg-[#0b8c6a] text-white flex items-center justify-center transition-all duration-300"
+              >
+                <Phone size={20} />
               </a>
-              <a href="#" className="w-11 h-11 rounded-full bg-gray-400 hover:bg-[#0b8c6a] text-white flex items-center justify-center transition-all duration-300">
-                <MessageSquare size={20} />
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                aria-label="Email SL Tours"
+                className="w-11 h-11 rounded-full bg-gray-400 hover:bg-[#0b8c6a] text-white flex items-center justify-center transition-all duration-300"
+              >
+                <Mail size={20} />
               </a>
-              <a href="#" className="w-11 h-11 rounded-full bg-gray-400 hover:bg-[#0b8c6a] text-white flex items-center justify-center transition-all duration-300">
-                <Camera size={20} />
-              </a>
+              <Link
+                to="/destinations"
+                aria-label="Explore Sri Lanka Destinations"
+                className="w-11 h-11 rounded-full bg-gray-400 hover:bg-[#0b8c6a] text-white flex items-center justify-center transition-all duration-300"
+              >
+                <MapPin size={20} />
+              </Link>
             </div>
           </div>
 
@@ -74,7 +114,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <div className="border-t border-gray-200 pt-8 flex flex-col md:flex-row items-center justify-center text-sm">
-          <p>© {new Date().getFullYear()} Designed & developed by Creative Street (Pvt) Ltd</p>
+          <p>© {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved.</p>
         </div>
       </div>
     </footer>

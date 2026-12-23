@@ -1,12 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-* {
-  font-family: 'Outfit', sans-serif;
-}
-
-body {
-  background-color: #ffffff;
-  color: #111111;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #ffffff;
+    color: #111111;
+    -webkit-font-smoothing: antialiased;
+  }
 }

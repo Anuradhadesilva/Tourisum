@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
+import { buildWhatsAppUrl } from '../utils/config';
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -48,12 +49,17 @@ const Header = () => {
         </nav>
 
         {/* CTA Button */}
-        <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="hidden lg:inline-flex items-center justify-center px-10 py-3.5 bg-[#8b7355] text-white hover:bg-[#7a654b] rounded-full transition-colors font-medium tracking-wide text-[15px]">
+        <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="hidden lg:inline-flex items-center justify-center px-10 py-3.5 bg-[#8b7355] text-white hover:bg-[#7a654b] rounded-full transition-colors font-medium tracking-wide text-[15px]">
           Plan Your Trip
         </a>
 
         {/* Mobile Menu Toggle */}
-        <button className="lg:hidden text-white" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+        <button
+          type="button"
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          className="lg:hidden text-white"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        >
           {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>
@@ -64,9 +70,9 @@ const Header = () => {
            <Link to="/" onClick={() => setMobileMenuOpen(false)} className="text-lg text-white">Home</Link>
            <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="text-lg text-gray-300">About Us</Link>
            <Link to="/destinations" onClick={() => setMobileMenuOpen(false)} className="text-lg text-gray-300">Destinations</Link>
-           <Link to="/" onClick={() => setMobileMenuOpen(false)} className="text-lg text-gray-300">Our Tours</Link>
+           <Link to="/?category=all#tours" onClick={() => setMobileMenuOpen(false)} className="text-lg text-gray-300">Our Tours</Link>
            <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="text-lg text-gray-300">Contact</Link>
-           <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="inline-block text-center py-3 bg-[#f7a01a] text-black rounded-lg font-bold">Plan Your Trip</a>
+           <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="inline-block text-center py-3 bg-[#f7a01a] text-black rounded-lg font-bold">Plan Your Trip</a>
         </div>
       )}
     </header>

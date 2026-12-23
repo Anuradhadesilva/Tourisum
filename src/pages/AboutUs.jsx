@@ -1,11 +1,7 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Shield, FileText, Settings, Users, Clock, Award } from 'lucide-react';
 
 const AboutUs = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   const features = [
     {
       icon: <Shield size={40} strokeWidth={1.5} />,
@@ -92,9 +88,8 @@ const AboutUs = () => {
               </p>
             </div>
             
-            <div className="mt-10">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Signature_of_John_Hancock.svg" alt="Lal Signature" className="h-16 opacity-60 filter grayscale mb-2" />
-              <p className="font-serif font-bold text-[#111] text-xl">Lal De Silva</p>
+            <div className="mt-10 pt-6 border-t border-gray-200">
+              <p className="font-serif italic text-3xl text-[#0b8c6a] mb-2">Lal De Silva</p>
               <p className="text-gray-500 text-sm uppercase tracking-wider">Founder & Lead Guide</p>
             </div>
           </div>

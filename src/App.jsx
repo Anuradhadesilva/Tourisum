@@ -5,11 +5,13 @@ import TourDetails from './pages/TourDetails';
 import Destinations from './pages/Destinations';
 import AboutUs from './pages/AboutUs';
 import ContactUs from './pages/ContactUs';
-import { FloatingWhatsApp, Header, Footer } from './components';
+import NotFound from './pages/NotFound';
+import { FloatingWhatsApp, Header, Footer, ScrollToTop } from './components';
 
 function App() {
   return (
     <div className="w-full min-h-screen bg-[#0a0a0c]">
+      <ScrollToTop />
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -17,6 +19,7 @@ function App() {
         <Route path="/destinations" element={<Destinations />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/contact" element={<ContactUs />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <FloatingWhatsApp />
       <Footer />
