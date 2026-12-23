@@ -10,7 +10,7 @@ import { FloatingWhatsApp, Header, Footer, ScrollToTop } from './components';
 
 function App() {
   return (
-    <div className="w-full min-h-screen bg-[#0a0a0c]">
+    <div className="w-full min-h-screen bg-[#faf8f4] text-[#16201c]">
       <ScrollToTop />
       <Header />
       <Routes>

@@ -89,16 +89,16 @@ const ContactUs = () => {
             alt="Contact Us Background" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/60"></div>
+          <div className="absolute inset-0 bg-[#0d1412]/60"></div>
         </div>
         <div className="relative z-10 text-center px-6">
-          <h4 className="text-[#f7a01a] font-medium mb-4 uppercase tracking-widest text-sm drop-shadow-md">
+          <h4 className="text-[#f7a01a] font-semibold mb-4 uppercase tracking-widest text-sm drop-shadow-md">
             Get In Touch
           </h4>
           <h1 className="text-5xl lg:text-7xl font-serif font-bold text-white mb-6 drop-shadow-xl">
             Contact Us
           </h1>
-          <p className="text-xl text-gray-200 max-w-2xl mx-auto drop-shadow-md">
+          <p className="text-xl text-stone-200 max-w-2xl mx-auto drop-shadow-md">
             Have questions about a tour? Ready to start planning? We are here to help 24/7.
           </p>
         </div>
@@ -110,79 +110,79 @@ const ContactUs = () => {
           {/* Contact Information & Cards */}
           <div className="w-full lg:w-1/3 space-y-8">
             <div>
-              <h2 className="text-3xl font-serif font-bold text-[#111] mb-6">Let's Talk</h2>
-              <p className="text-gray-600 mb-8 leading-relaxed">
+              <h2 className="text-3xl font-serif font-bold text-[#16201c] mb-6">Let's Talk</h2>
+              <p className="text-[#4b5853] mb-8 leading-relaxed">
                 Whether you want to customize an existing itinerary or build a completely new journey from scratch, our team is ready to assist you.
               </p>
             </div>
 
-            <div className="bg-gray-50 rounded-3xl p-8 border border-gray-100 flex items-start gap-4 hover:shadow-lg transition-shadow">
-              <div className="p-3 bg-[#0b8c6a]/10 text-[#0b8c6a] rounded-full shrink-0">
+            <div className="bg-[#faf8f4] rounded-3xl p-8 border border-[#e7e2d8] flex items-start gap-4 hover:shadow-lg transition-shadow">
+              <div className="p-3 bg-[#0b7a5c]/10 text-[#0b7a5c] rounded-full shrink-0">
                 <Phone size={24} />
               </div>
               <div>
-                <h4 className="text-lg font-bold text-gray-900 mb-1">Phone / WhatsApp</h4>
-                <p className="text-gray-600 mb-1">
-                  <a href={SITE_CONFIG.phoneHref} className="hover:text-[#0b8c6a] transition-colors">
+                <h4 className="text-lg font-bold text-[#16201c] mb-1">Phone / WhatsApp</h4>
+                <p className="text-[#4b5853] mb-1">
+                  <a href={SITE_CONFIG.phoneHref} className="hover:text-[#0b7a5c] transition-colors">
                     {SITE_CONFIG.phoneDisplay}
                   </a>
                 </p>
-                <p className="text-gray-600 mb-2">{SITE_CONFIG.whatsappDisplay}</p>
-                <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="text-[#0b8c6a] font-semibold text-sm hover:underline flex items-center gap-1">
+                <p className="text-[#4b5853] mb-2">{SITE_CONFIG.whatsappDisplay}</p>
+                <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="text-[#0b7a5c] font-semibold text-sm hover:underline flex items-center gap-1">
                   Chat Now <MessageCircle size={14} />
                 </a>
               </div>
             </div>
 
-            <div className="bg-gray-50 rounded-3xl p-8 border border-gray-100 flex items-start gap-4 hover:shadow-lg transition-shadow">
-              <div className="p-3 bg-[#f7a01a]/10 text-[#f7a01a] rounded-full shrink-0">
+            <div className="bg-[#faf8f4] rounded-3xl p-8 border border-[#e7e2d8] flex items-start gap-4 hover:shadow-lg transition-shadow">
+              <div className="p-3 bg-[#0b7a5c]/10 text-[#0b7a5c] rounded-full shrink-0">
                 <Mail size={24} />
               </div>
               <div>
-                <h4 className="text-lg font-bold text-gray-900 mb-1">Email Address</h4>
-                <p className="text-gray-600 mb-2">
-                  <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-[#0b8c6a] transition-colors">
+                <h4 className="text-lg font-bold text-[#16201c] mb-1">Email Address</h4>
+                <p className="text-[#4b5853] mb-2">
+                  <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-[#0b7a5c] transition-colors">
                     {SITE_CONFIG.email}
                   </a>
                 </p>
-                <p className="text-gray-600">
-                  <a href={`mailto:${SITE_CONFIG.bookingsEmail}`} className="hover:text-[#0b8c6a] transition-colors">
+                <p className="text-[#4b5853]">
+                  <a href={`mailto:${SITE_CONFIG.bookingsEmail}`} className="hover:text-[#0b7a5c] transition-colors">
                     {SITE_CONFIG.bookingsEmail}
                   </a>
                 </p>
               </div>
             </div>
 
-            <div className="bg-gray-50 rounded-3xl p-8 border border-gray-100 flex items-start gap-4 hover:shadow-lg transition-shadow">
-              <div className="p-3 bg-[#8b7355]/10 text-[#8b7355] rounded-full shrink-0">
+            <div className="bg-[#faf8f4] rounded-3xl p-8 border border-[#e7e2d8] flex items-start gap-4 hover:shadow-lg transition-shadow">
+              <div className="p-3 bg-[#0b7a5c]/10 text-[#0b7a5c] rounded-full shrink-0">
                 <Clock size={24} />
               </div>
               <div>
-                <h4 className="text-lg font-bold text-gray-900 mb-1">Operating Hours</h4>
-                <p className="text-gray-600 mb-1">Monday - Sunday</p>
-                <p className="text-gray-600 font-medium">24/7 Support Available</p>
+                <h4 className="text-lg font-bold text-[#16201c] mb-1">Operating Hours</h4>
+                <p className="text-[#4b5853] mb-1">Monday - Sunday</p>
+                <p className="text-[#4b5853] font-medium">24/7 Support Available</p>
               </div>
             </div>
           </div>
 
           {/* Contact & Custom Trip Inquiry Form */}
           <div className="w-full lg:w-2/3">
-            <div className="bg-white rounded-[40px] shadow-2xl p-10 lg:p-16 border border-gray-100">
+            <div className="bg-white rounded-[32px] shadow-xl p-10 lg:p-16 border border-[#e7e2d8]">
               {submission ? (
                 <div className="text-center py-6">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#0b8c6a]/10 text-[#0b8c6a] mb-6">
+                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#0b7a5c]/10 text-[#0b7a5c] mb-6">
                     <CheckCircle2 size={36} />
                   </div>
-                  <h2 className="text-3xl font-serif font-bold text-[#111] mb-3">
+                  <h2 className="text-3xl font-serif font-bold text-[#16201c] mb-3">
                     {submission.channel === 'endpoint' ? 'Inquiry Sent!' : 'Your Inquiry Is Ready'}
                   </h2>
-                  <p className="text-gray-600 max-w-xl mx-auto mb-8 leading-relaxed">
+                  <p className="text-[#4b5853] max-w-xl mx-auto mb-8 leading-relaxed">
                     {submission.channel === 'endpoint'
                       ? 'Thank you for reaching out! Our team has received your trip details and will reply within 24 hours. You can also message us directly on WhatsApp for a faster response.'
                       : 'Send your prepared trip details directly to Lal via WhatsApp or Email for a fast, personalized quote.'}
                   </p>
 
-                  <pre className="text-left bg-[#f2f8fa] border border-gray-200 rounded-2xl p-6 text-sm text-gray-700 whitespace-pre-wrap font-sans mb-8">
+                  <pre className="text-left bg-[#faf8f4] border border-[#e7e2d8] rounded-2xl p-6 text-sm text-[#16201c] whitespace-pre-wrap font-sans mb-8">
                     {submission.summary}
                   </pre>
 
@@ -191,13 +191,13 @@ const ContactUs = () => {
                       href={submission.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-full font-bold transition-colors shadow-lg"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#25D366] hover:bg-[#1ea853] text-white rounded-full font-bold transition-colors shadow-lg"
                     >
                       <MessageCircle size={20} /> Send via WhatsApp
                     </a>
                     <a
                       href={submission.mailtoUrl}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0b8c6a] hover:bg-[#097356] text-white rounded-full font-bold transition-colors"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0b7a5c] hover:bg-[#086149] text-white rounded-full font-bold transition-colors"
                     >
                       <Mail size={20} /> Send via Email
                     </a>
@@ -206,15 +206,15 @@ const ContactUs = () => {
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="mt-8 text-sm font-semibold text-gray-500 hover:text-[#111] underline cursor-pointer"
+                    className="mt-8 text-sm font-semibold text-[#64706b] hover:text-[#16201c] underline cursor-pointer"
                   >
                     Start another inquiry
                   </button>
                 </div>
               ) : (
                 <>
-                  <h2 className="text-3xl font-serif font-bold text-[#111] mb-2">Plan Your Custom Trip</h2>
-                  <p className="text-gray-500 mb-10">Fill out the form below and we'll get back to you within 24 hours.</p>
+                  <h2 className="text-3xl font-serif font-bold text-[#16201c] mb-2">Plan Your Custom Trip</h2>
+                  <p className="text-[#64706b] mb-10">Fill out the form below and we'll get back to you within 24 hours.</p>
 
                   {submitError && (
                     <div role="alert" className="mb-6 flex items-start gap-3 rounded-2xl bg-red-50 border border-red-200 p-4 text-red-700 text-sm">
@@ -235,7 +235,7 @@ const ContactUs = () => {
                           onChange={handleFieldChange}
                           placeholder="John Doe"
                           aria-invalid={Boolean(errors.fullName)}
-                          className="w-full px-5 py-4 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0b8c6a] transition-all"
+                          className="w-full px-5 py-4 rounded-xl bg-[#faf8f4] border border-[#e7e2d8] focus:outline-none focus:ring-2 focus:ring-[#0b7a5c] transition-all"
                           required
                         />
                         {errors.fullName && <p className="text-sm text-red-600 ml-1">{errors.fullName}</p>}
@@ -250,7 +250,7 @@ const ContactUs = () => {
                           onChange={handleFieldChange}
                           placeholder="john@example.com"
                           aria-invalid={Boolean(errors.email)}
-                          className="w-full px-5 py-4 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0b8c6a] transition-all"
+                          className="w-full px-5 py-4 rounded-xl bg-[#faf8f4] border border-[#e7e2d8] focus:outline-none focus:ring-2 focus:ring-[#0b7a5c] transition-all"
                           required
                         />
                         {errors.email && <p className="text-sm text-red-600 ml-1">{errors.email}</p>}
@@ -267,7 +267,7 @@ const ContactUs = () => {
                           value={formData.phone}
                           onChange={handleFieldChange}
                           placeholder="+1 234 567 8900"
-                          className="w-full px-5 py-4 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0b8c6a] transition-all"
+                          className="w-full px-5 py-4 rounded-xl bg-[#faf8f4] border border-[#e7e2d8] focus:outline-none focus:ring-2 focus:ring-[#0b7a5c] transition-all"
                         />
                       </div>
                       <div className="space-y-2">
@@ -280,7 +280,7 @@ const ContactUs = () => {
                           value={formData.travelDate}
                           onChange={handleFieldChange}
                           aria-invalid={Boolean(errors.travelDate)}
-                          className="w-full px-5 py-4 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0b8c6a] transition-all text-gray-600"
+                          className="w-full px-5 py-4 rounded-xl bg-[#faf8f4] border border-[#e7e2d8] focus:outline-none focus:ring-2 focus:ring-[#0b7a5c] transition-all text-[#4b5853]"
                         />
                         {errors.travelDate && <p className="text-sm text-red-600 ml-1">{errors.travelDate}</p>}
                       </div>
@@ -294,7 +294,7 @@ const ContactUs = () => {
                           name="tourInterest"
                           value={formData.tourInterest}
                           onChange={handleFieldChange}
-                          className="w-full px-5 py-4 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0b8c6a] transition-all text-gray-700"
+                          className="w-full px-5 py-4 rounded-xl bg-[#faf8f4] border border-[#e7e2d8] focus:outline-none focus:ring-2 focus:ring-[#0b7a5c] transition-all text-[#16201c]"
                         >
                           <option value={CUSTOM_TOUR_OPTION}>{CUSTOM_TOUR_OPTION}</option>
                           {tourData.map((tour) => (
@@ -311,7 +311,7 @@ const ContactUs = () => {
                           name="travelers"
                           value={formData.travelers}
                           onChange={handleFieldChange}
-                          className="w-full px-5 py-4 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0b8c6a] transition-all text-gray-700"
+                          className="w-full px-5 py-4 rounded-xl bg-[#faf8f4] border border-[#e7e2d8] focus:outline-none focus:ring-2 focus:ring-[#0b7a5c] transition-all text-[#16201c]"
                         >
                           <option value="1">1 Traveler (Solo)</option>
                           <option value="2">2 Travelers (Couple)</option>
@@ -332,7 +332,7 @@ const ContactUs = () => {
                         onChange={handleFieldChange}
                         placeholder="Tell us about your dream trip to Sri Lanka (destinations, pace, hotel preferences)..."
                         aria-invalid={Boolean(errors.message)}
-                        className="w-full px-5 py-4 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0b8c6a] transition-all resize-none"
+                        className="w-full px-5 py-4 rounded-xl bg-[#faf8f4] border border-[#e7e2d8] focus:outline-none focus:ring-2 focus:ring-[#0b7a5c] transition-all resize-none"
                         required
                       ></textarea>
                       {errors.message && <p className="text-sm text-red-600 ml-1">{errors.message}</p>}
@@ -341,7 +341,7 @@ const ContactUs = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full flex items-center justify-center gap-2 py-4 bg-[#111] hover:bg-[#222] disabled:opacity-60 text-white rounded-xl transition-colors font-bold text-lg mt-4 cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 py-4 bg-[#0b7a5c] hover:bg-[#086149] disabled:opacity-60 text-white rounded-full transition-colors font-bold text-lg mt-4 cursor-pointer shadow-lg"
                     >
                       {isSubmitting ? 'Preparing Inquiry...' : 'Prepare & Send Inquiry'} <Send size={18} />
                     </button>

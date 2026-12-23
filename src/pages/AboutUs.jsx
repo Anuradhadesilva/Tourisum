@@ -19,16 +19,16 @@ const AboutUs = () => {
             alt="Sri Lanka Scenery" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/60"></div>
+          <div className="absolute inset-0 bg-[#0d1412]/60"></div>
         </div>
         <div className="relative z-10 text-center px-6">
-          <h4 className="text-[#f7a01a] font-medium mb-4 uppercase tracking-widest text-sm drop-shadow-md">
+          <h4 className="text-[#f7a01a] font-semibold mb-4 uppercase tracking-widest text-sm drop-shadow-md">
             Our Story
           </h4>
           <h1 className="text-5xl lg:text-7xl font-serif font-bold text-white mb-6 drop-shadow-xl">
             About SL Tours
           </h1>
-          <p className="text-xl text-gray-200 max-w-2xl mx-auto drop-shadow-md">
+          <p className="text-xl text-stone-200 max-w-2xl mx-auto drop-shadow-md">
             Discover the passion and expertise behind your perfect Sri Lankan getaway.
           </p>
         </div>
@@ -40,13 +40,13 @@ const AboutUs = () => {
           <div className="w-full lg:w-1/2">
             <div className="relative">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Tourist_in_Sri_Lanka.jpg/800px-Tourist_in_Sri_Lanka.jpg" alt="Lal - Founder" className="rounded-2xl shadow-2xl z-10 relative object-cover w-full h-[600px]" />
-              <div className="absolute -bottom-6 -left-6 w-full h-full border-2 border-[#0b8c6a] rounded-2xl z-0"></div>
+              <div className="absolute -bottom-6 -left-6 w-full h-full border-2 border-[#0b7a5c] rounded-2xl z-0"></div>
             </div>
           </div>
           <div className="w-full lg:w-1/2">
-            <h4 className="text-[#f7a01a] font-semibold tracking-wider uppercase mb-2 text-sm">Meet The Founder</h4>
-            <h2 className="text-4xl lg:text-5xl font-serif font-bold mb-8 text-[#111] leading-tight">Welcome to SL Tours Sri Lanka</h2>
-            <div className="space-y-6 text-lg text-[#555] leading-relaxed">
+            <h4 className="text-[#c87d14] font-semibold tracking-widest uppercase mb-2 text-sm">Meet The Founder</h4>
+            <h2 className="text-4xl lg:text-5xl font-serif font-bold mb-8 text-[#16201c] leading-tight">Welcome to SL Tours Sri Lanka</h2>
+            <div className="space-y-6 text-lg text-[#4b5853] leading-relaxed">
               <p>
                 <strong>Ayubowan!</strong> I am Lal, your personal guide and the founder of SL Tours. For over 15 years, I have had the absolute privilege of showing travelers from all over the world the breathtaking beauty, rich history, and warm hospitality of my home country.
               </p>
@@ -61,9 +61,9 @@ const AboutUs = () => {
               </p>
             </div>
             
-            <div className="mt-10 pt-6 border-t border-gray-200">
-              <p className="font-serif italic text-3xl text-[#0b8c6a] mb-2">Lal De Silva</p>
-              <p className="text-gray-500 text-sm uppercase tracking-wider">Founder & Lead Guide</p>
+            <div className="mt-10 pt-6 border-t border-[#e7e2d8]">
+              <p className="font-serif italic text-3xl text-[#0b7a5c] mb-2">Lal De Silva</p>
+              <p className="text-[#64706b] text-sm uppercase tracking-wider">Founder & Lead Guide</p>
             </div>
           </div>
         </div>
@@ -74,8 +74,8 @@ const AboutUs = () => {
       {/* Happy Travelers Gallery */}
       <section className="container mx-auto px-6 lg:px-12 max-w-7xl mb-24">
         <div className="text-center mb-16">
-          <h4 className="text-[#f7a01a] font-medium mb-4 uppercase tracking-widest text-sm">Our Memories</h4>
-          <h2 className="text-4xl lg:text-5xl font-serif font-bold text-[#111]">Happy Travelers</h2>
+          <h4 className="text-[#c87d14] font-semibold mb-3 uppercase tracking-widest text-sm">Our Memories</h4>
+          <h2 className="text-4xl lg:text-5xl font-serif font-bold text-[#16201c]">Happy Travelers</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Train_from_Kandy_to_Ella.jpg/800px-Train_from_Kandy_to_Ella.jpg" alt="Happy tourist on train" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
