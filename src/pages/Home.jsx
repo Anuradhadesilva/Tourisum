@@ -71,7 +71,7 @@ const Home = () => {
     {
       name: "Markus Müller",
       country: "Germany",
-      text: "We booked the 10-day tour and it exceeded all expectations. From the safaris in Yala to the historic temples in Polonnaruwa, everything was perfectly organized.",
+      text: "We booked the 7-day tour and it exceeded all expectations. From the safaris in Yala to the historic temples in Polonnaruwa, everything was perfectly organized.",
       rating: 5,
       image: "https://ui-avatars.com/api/?name=Markus+Muller&background=f7a01a&color=fff&size=100"
     },
@@ -177,8 +177,8 @@ const Home = () => {
 
       {/* Tours Section */}
       <section id="tours" className="py-24 bg-white">
-        <div className="container mx-auto px-6 lg:px-12 max-w-7xl">
-          <div className="mb-12 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16">
+          <div className="mb-14 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <h4 className="text-gray-600 font-medium mb-2">Top Destination</h4>
               <h2 className="text-4xl lg:text-5xl font-serif font-bold text-[#111]">Featured Tour Packages</h2>
@@ -190,12 +190,12 @@ const Home = () => {
                 { id: '1-day', label: '1 Day' },
                 { id: '3-day', label: '3 Days' },
                 { id: '5-day', label: '5 Days' },
-                { id: '10-day', label: '10+ Days' },
+                { id: '7-day', label: '7 Days' },
               ].map(tab => (
                 <button
                   key={tab.id}
                   onClick={() => setFilter(tab.id)}
-                  className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${filter === tab.id ? 'bg-[#8b7355] text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+                  className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${filter === tab.id ? 'bg-[#8b7355] text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
                 >
                   {tab.label}
                 </button>
@@ -203,14 +203,17 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {filteredTours.map(tour => (
               <TourPackageCard key={tour.id} tour={tour} />
             ))}
           </div>
 
-          <div className="text-center mt-12 flex justify-center">
-            <button className="px-10 py-3.5 bg-[#8b7355] hover:bg-[#7a654b] text-white rounded-full transition-colors font-medium">
+          <div className="text-center mt-14 flex justify-center">
+            <button
+              onClick={() => setFilter('all')}
+              className="px-10 py-3.5 bg-[#8b7355] hover:bg-[#7a654b] text-white rounded-full transition-colors font-medium cursor-pointer"
+            >
               View All
             </button>
           </div>

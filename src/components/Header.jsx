@@ -40,7 +40,7 @@ const Header = () => {
                 <Link to="/?category=1-day#tours" className="block px-4 py-3 hover:bg-gray-50 transition-colors">1 Day Tours</Link>
                 <Link to="/?category=3-day#tours" className="block px-4 py-3 hover:bg-gray-50 transition-colors">3 Day Escapes</Link>
                 <Link to="/?category=5-day#tours" className="block px-4 py-3 hover:bg-gray-50 transition-colors">5 Day Explorers</Link>
-                <Link to="/?category=10-day#tours" className="block px-4 py-3 hover:bg-gray-50 transition-colors">Tailor-Made</Link>
+                <Link to="/?category=7-day#tours" className="block px-4 py-3 hover:bg-gray-50 transition-colors">7 Day Explorers</Link>
               </div>
             </div>
           </div>

@@ -62,16 +62,20 @@ export const tourData = [
   {
     id: 4,
     title: "The Ultimate Explorer",
-    duration: "10 Days",
-    category: "10-day",
+    duration: "7 Days",
+    category: "7-day",
     route: "Sigiriya - Kandy - Ella - Yala - Mirissa",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/1280px-Sigiriya_%28141688197%29.jpeg",
     features: [{ icon: "car", text: "Premium Van" }, { icon: "map", text: "Safari" }, { icon: "map", text: "All Inclusive" }],
-    overview: "The complete Sri Lankan experience. From the ancient cultural triangle to the misty hills, thrilling wildlife safaris, and tropical beaches.",
+    overview: "The complete 7-day Sri Lankan experience. From the ancient cultural triangle to the misty hills, thrilling wildlife safaris, and tropical beaches.",
     itinerary: [
-      { day: 1, title: "Cultural Triangle", description: "Arrive and head to Dambulla. Visit the ancient cave temples." },
-      { day: 2, title: "Lion Rock", description: "Morning climb of Sigiriya Rock Fortress. Afternoon Minneriya elephant safari." },
-      { day: 3, title: "Spice Gardens & Kandy", description: "Travel to Kandy. Stop at Matale spice gardens. Evening temple visit." }
+      { day: 1, title: "Arrival & Cultural Triangle", description: "Airport pickup and drive to Dambulla. Visit the ancient Dambulla Cave Temple and settle in near Sigiriya." },
+      { day: 2, title: "Sigiriya Lion Rock & Safari", description: "Morning climb of Sigiriya Rock Fortress. Afternoon elephant safari in Minneriya National Park." },
+      { day: 3, title: "Spice Gardens & Kandy", description: "Travel to Kandy with a stop at Matale spice gardens. Evening visit to the Temple of the Sacred Tooth Relic and cultural show." },
+      { day: 4, title: "Tea Country & Nuwara Eliya", description: "Scenic drive through lush tea plantations to Nuwara Eliya. Tour a working tea factory and relax by Gregory Lake." },
+      { day: 5, title: "Scenic Train to Ella", description: "Board the iconic hill country train to Ella. Visit the famous Nine Arches Bridge and Little Adam's Peak." },
+      { day: 6, title: "Yala Wildlife Safari", description: "Head south to Yala National Park for an unforgettable afternoon jeep safari in search of leopards, elephants, and sloth bears." },
+      { day: 7, title: "Mirissa Beach & Galle Fort", description: "Relax on the golden sands of Mirissa, explore historic UNESCO-listed Galle Fort, and transfer back to Colombo or the airport." }
     ],
     photos: [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Yala_Beach.jpg/800px-Yala_Beach.jpg",
