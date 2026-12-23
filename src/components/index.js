@@ -7,3 +7,4 @@ export { default as Footer } from './Footer';
 export { default as ScrollToTop } from './ScrollToTop';
 export { default as SafeImage } from './SafeImage';
 export { default as WhyChooseUs } from './WhyChooseUs';
+export { default as PlaceDetailDrawer } from './PlaceDetailDrawer';

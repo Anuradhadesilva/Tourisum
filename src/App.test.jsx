@@ -75,4 +75,48 @@ describe('App routing and core user flows', () => {
       expect.stringContaining('https://wa.me/94721058986?text=')
     );
   });
+
+  it('filters destinations by category on /destinations and links to /destination/:slug', async () => {
+    const user = userEvent.setup();
+    renderAtRoute('/destinations');
+
+    expect(screen.getByRole('heading', { name: 'Discover Sri Lanka' })).toBeInTheDocument();
+    expect(screen.getByText('Showing 12 curated destination guides')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Wildlife' }));
+    expect(screen.getByText('Showing 2 curated destination guides')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Yala National Park' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Minneriya National Park' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Sigiriya Rock Fortress' })).not.toBeInTheDocument();
+  });
+
+  it('renders DestinationGuide for a valid slug and shows fallback for an unknown slug', () => {
+    renderAtRoute('/destination/sigiriya');
+
+    expect(screen.getByRole('heading', { name: 'Sigiriya Rock Fortress' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /History & Local Legend/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Tours That Visit Sigiriya Rock Fortress/i })).toBeInTheDocument();
+    expect(document.title).toContain('Sigiriya Rock Fortress');
+
+    cleanup();
+    renderAtRoute('/destination/unknown-place');
+    expect(screen.getByRole('heading', { name: 'Destination Not Found' })).toBeInTheDocument();
+  });
+
+  it('opens and closes PlaceDetailDrawer from clickable itinerary stops on TourDetails', async () => {
+    const user = userEvent.setup();
+    renderAtRoute('/tour/4');
+
+    expect(screen.getByRole('heading', { name: /What's Included/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Sigiriya Rock Fortress Story/i }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Open Full Place Guide/i })).toHaveAttribute(
+      'href',
+      '/destination/sigiriya'
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Close drawer' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
 });

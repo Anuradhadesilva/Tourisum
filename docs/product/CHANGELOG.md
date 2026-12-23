@@ -16,6 +16,12 @@ All notable changes to **SL Tours Sri Lanka (`Tourisum`)** are recorded here.
 - Updated `index.html` title/description, renamed `package.json` from `temp-app` to `sl-tours-sri-lanka`, and removed unused Vite scaffold files.
 
 ### Added
+- **V2 Phase 1 (Rich Place Guides & Interactive Tour Drawers):**
+  - Split static data into modular `src/utils/data/destinations.js` (12 balanced destinations with history/legend, quick facts, local tips, galleries, and related tours) and `src/utils/data/tours.js` (with `included`, `notIncluded`, and clickable `placeSlugs`), barrel-exported from `src/utils/data.js`.
+  - Upgraded `/destinations` (`Destinations.jsx`) to **Discover Sri Lanka** with URL-synced category filters (`All`, `History & Culture`, `Hill Country`, `Beaches`, `Wildlife`) and direct links to `/destination/:slug`.
+  - Added magazine-style `/destination/:slug` (`DestinationGuide.jsx`) with Quick Facts bar, History & Local Legend, Photo Gallery, Local Guide Insider Tip, related tours, and `TouristDestination` JSON-LD SEO.
+  - Added accessible `PlaceDetailDrawer` (`src/components/PlaceDetailDrawer.jsx`) and wired clickable place story chips plus `Included / Not Included` sections into `TourDetails.jsx`.
+  - Expanded Vitest suite in `src/App.test.jsx` covering destination filtering, `/destination/:slug` guides/fallbacks, and `PlaceDetailDrawer` open/close flows.
 - Extracted shared `WhyChooseUs` component (`src/components/WhyChooseUs.jsx`) to eliminate duplicated feature grid markup between `Home` and `AboutUs`.
 - Added Vitest + React Testing Library test suite (`src/services/inquiryService.test.js`, `src/App.test.jsx`) wired into `npm test` and `scripts/verify.sh`.
 - Added per-page SEO metadata and JSON-LD structured data via `src/hooks/usePageMeta.js` and OpenGraph tags in `index.html`.
