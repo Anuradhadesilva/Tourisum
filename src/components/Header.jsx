@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
-import { buildWhatsAppUrl } from '../utils/config';
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -67,6 +66,7 @@ const Header = () => {
                 <Link role="menuitem" to="/?category=3-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-[#faf8f4] hover:text-[#0b7a5c] transition-colors">3 Day Escapes</Link>
                 <Link role="menuitem" to="/?category=5-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-[#faf8f4] hover:text-[#0b7a5c] transition-colors">5 Day Explorers</Link>
                 <Link role="menuitem" to="/?category=7-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-[#faf8f4] hover:text-[#0b7a5c] transition-colors">7 Day Explorers</Link>
+                <Link role="menuitem" to="/?category=10-day#tours" onClick={() => setToursMenuOpen(false)} className="block px-4 py-3 hover:bg-[#faf8f4] hover:text-[#0b7a5c] transition-colors">10 Day Grand Tours</Link>
               </div>
             </div>
           </div>
@@ -74,9 +74,9 @@ const Header = () => {
         </nav>
 
         {/* CTA Button */}
-        <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="hidden lg:inline-flex items-center justify-center px-8 py-3 bg-[#0b7a5c] text-white hover:bg-[#086149] rounded-full transition-colors font-semibold tracking-wide text-[15px] shadow-md">
+        <Link to="/plan-trip" className="hidden lg:inline-flex items-center justify-center px-8 py-3 bg-[#0b7a5c] text-white hover:bg-[#086149] rounded-full transition-colors font-semibold tracking-wide text-[15px] shadow-md">
           Plan Your Trip
-        </a>
+        </Link>
 
         {/* Mobile Menu Toggle */}
         <button
@@ -97,7 +97,7 @@ const Header = () => {
            <Link to="/destinations" onClick={() => setMobileMenuOpen(false)} className="text-lg text-stone-300 hover:text-white">Destinations</Link>
            <Link to="/?category=all#tours" onClick={() => setMobileMenuOpen(false)} className="text-lg text-stone-300 hover:text-white">Our Tours</Link>
            <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="text-lg text-stone-300 hover:text-white">Contact</Link>
-           <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="inline-block text-center py-3 bg-[#0b7a5c] hover:bg-[#086149] text-white rounded-full font-semibold transition-colors">Plan Your Trip</a>
+           <Link to="/plan-trip" onClick={() => setMobileMenuOpen(false)} className="inline-block text-center py-3 bg-[#0b7a5c] hover:bg-[#086149] text-white rounded-full font-semibold transition-colors">Plan Your Trip</Link>
         </div>
       )}
     </header>

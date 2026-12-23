@@ -8,3 +8,6 @@ export { default as ScrollToTop } from './ScrollToTop';
 export { default as SafeImage } from './SafeImage';
 export { default as WhyChooseUs } from './WhyChooseUs';
 export { default as PlaceDetailDrawer } from './PlaceDetailDrawer';
+export { default as RouteBlueprintTabs } from './RouteBlueprintTabs';
+export { default as SeasonWeatherGuide } from './SeasonWeatherGuide';
+export { default as ExperienceGrid } from './ExperienceGrid';

@@ -16,6 +16,11 @@ All notable changes to **SL Tours Sri Lanka (`Tourisum`)** are recorded here.
 - Updated `index.html` title/description, renamed `package.json` from `temp-app` to `sl-tours-sri-lanka`, and removed unused Vite scaffold files.
 
 ### Added
+- **V2 Phase 2 (Smart Route Planner & Interactive Month/Coast Weather Guide):**
+  - Added `src/utils/data/routes.js` (`routeBlueprints`, `tripVibes`) and `src/utils/data/seasons.js` (12-month `seasonGuide` covering South/West Dec–Apr vs. East Coast May–Sep), plus the 10-day **Grand Sri Lanka Explorer** tour (`category: "10-day"`) in `src/utils/data/tours.js`.
+  - Created interactive `/plan-trip` (`PlanTrip.jsx`) where visitors select Days (`5 / 7 / 10`), Travel Month (`Jan–Dec`), and Vibe (`Relaxed / Adventure / Luxury / Family`) to view optimal loops, leg-by-leg drive times, monsoon coast swaps, clickable `PlaceDetailDrawer` stops, mistake warnings, and one-click prefilled WhatsApp handoff.
+  - Added reusable `RouteBlueprintTabs`, `SeasonWeatherGuide`, and `ExperienceGrid` components to `Home.jsx`, added the Hero Quick Trip Selector to `HeroSection.jsx`, and wired `Header.jsx`'s **Plan Your Trip** CTA to `/plan-trip` + added `10 Day Grand Tours` to the menu.
+  - Added Vitest tests in `src/App.test.jsx` for `/plan-trip` custom route generation, WhatsApp prefill, 10-day tour filtering, and `SeasonWeatherGuide` monsoon switching.
 - **V2 Phase 1 (Rich Place Guides & Interactive Tour Drawers):**
   - Split static data into modular `src/utils/data/destinations.js` (12 balanced destinations with history/legend, quick facts, local tips, galleries, and related tours) and `src/utils/data/tours.js` (with `included`, `notIncluded`, and clickable `placeSlugs`), barrel-exported from `src/utils/data.js`.
   - Upgraded `/destinations` (`Destinations.jsx`) to **Discover Sri Lanka** with URL-synced category filters (`All`, `History & Culture`, `Hill Country`, `Beaches`, `Wildlife`) and direct links to `/destination/:slug`.

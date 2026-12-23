@@ -244,4 +244,109 @@ export const tourData = [
       DESTINATION_IMAGES.dambulla,
     ],
   },
+  {
+    id: 5,
+    title: 'Grand Sri Lanka Explorer',
+    duration: '10 Days',
+    category: '10-day',
+    route: 'Sigiriya - Polonnaruwa - Kandy - Nuwara Eliya - Ella - Yala - Mirissa - Galle',
+    image: DESTINATION_IMAGES.polonnaruwa,
+    features: [
+      { icon: 'car', text: 'Premium Van' },
+      { icon: 'map', text: '2 Safaris' },
+      { icon: 'map', text: 'Train & Coast' },
+    ],
+    overview:
+      'Our unhurried 10-day island loop covering ancient royal capitals, misty tea estates, both elephant and leopard safaris, the blue hill-country train, and 3 relaxing coastal nights.',
+    badge: 'Best Value',
+    itinerary: [
+      {
+        day: 1,
+        title: 'Arrival & Dambulla Cave Temple',
+        description:
+          'Airport meet-and-greet and scenic drive to the Cultural Triangle. Explore the painted rock caverns of Dambulla before checking into your Sigiriya eco-lodge.',
+        placeSlugs: ['dambulla'],
+      },
+      {
+        day: 2,
+        title: 'Sigiriya Lion Rock & Minneriya Elephants',
+        description:
+          'Early 7:00 AM ascent of Sigiriya Rock Fortress followed by a relaxed village lunch and an afternoon 4x4 elephant safari in Minneriya National Park.',
+        placeSlugs: ['sigiriya', 'minneriya'],
+      },
+      {
+        day: 3,
+        title: 'Ancient Polonnaruwa by Bicycle',
+        description:
+          'Cycle through the shaded 12th-century ruins of Polonnaruwa, marveling at the Vatadage and giant granite Buddhas of Gal Vihara.',
+        placeSlugs: ['polonnaruwa'],
+      },
+      {
+        day: 4,
+        title: 'Spice Gardens & Sacred Kandy',
+        description:
+          'Journey south through Matale spice groves to Kandy. Walk Peradeniya Botanical Gardens and experience the evening Temple of the Tooth drumming ceremony.',
+        placeSlugs: ['kandy'],
+      },
+      {
+        day: 5,
+        title: 'Ceylon Tea Highlands of Nuwara Eliya',
+        description:
+          'Wind up into cool mountain mist past waterfalls to Nuwara Eliya. Tour a working tea factory and enjoy colonial high tea overlooking the hills.',
+        placeSlugs: ['nuwara-eliya'],
+      },
+      {
+        day: 6,
+        title: 'The Blue Train to Ella',
+        description:
+          'Board the world-famous scenic train from Nanu Oya to Ella while your driver transfers your luggage. Sunset views over Ella Gap.',
+        placeSlugs: ['ella'],
+      },
+      {
+        day: 7,
+        title: 'Ella Peaks & Nine Arches Bridge',
+        description:
+          "Sunrise hike up Little Adam's Peak, watch the blue train cross Nine Arches Bridge, and enjoy Ella's laid-back mountain cafes.",
+        placeSlugs: ['ella'],
+      },
+      {
+        day: 8,
+        title: 'Yala Leopard Safari',
+        description:
+          'Descend to the wild southern plains for a guided 4x4 safari in Yala National Park in search of leopards, sloth bears, and elephants.',
+        placeSlugs: ['yala'],
+      },
+      {
+        day: 9,
+        title: 'Coastal Paradise (Mirissa or East Coast)',
+        description:
+          'Unwind on golden sands with seasonal whale watching or snorkeling (South Coast Dec–Apr, or swapped seamlessly to Trincomalee/Arugam Bay May–Sep).',
+        placeSlugs: ['mirissa', 'trincomalee'],
+      },
+      {
+        day: 10,
+        title: 'UNESCO Galle Fort & Airport Transfer',
+        description:
+          'Explore the cobblestone ramparts and lighthouse of Galle Fort before a smooth 2-hour Southern Expressway transfer to the airport.',
+        placeSlugs: ['galle-fort'],
+      },
+    ],
+    included: [
+      'Private premium AC van & dedicated English-speaking guide for 10 days',
+      'Airport pickup, drop-off & all Expressway highway tolls',
+      'Luggage transfer while you ride the Nanu Oya – Ella scenic train',
+      'All fuel, parking, driver accommodation & 24/7 WhatsApp concierge',
+    ],
+    notIncluded: [
+      'International flights & Sri Lanka Visa (ETA)',
+      'Hotels & meals (handpicked recommendations or full package on request)',
+      'Heritage site tickets, train seats & 4x4 safari jeep fees',
+    ],
+    photos: [
+      DESTINATION_IMAGES.sigiriya,
+      DESTINATION_IMAGES.ella,
+      DESTINATION_IMAGES.yala,
+      DESTINATION_IMAGES.galleFort,
+    ],
+  },
 ];
