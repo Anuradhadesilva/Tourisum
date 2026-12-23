@@ -1,16 +1,60 @@
-# React + Vite
+# SL Tours Sri Lanka (`Tourisum`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern tourism showcase and tour-booking web application for **SL Tours Sri Lanka**, built with React 19, Vite 8, Tailwind CSS v4, and React Router 7.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- **Framework:** React 19 + Vite 8
+- **Routing:** `react-router-dom` v7
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) + `Outfit` Google Font
+- **Icons:** `lucide-react`
+- **Linting:** `oxlint`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the Oxlint configuration
+## Quick Start
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+# Install dependencies
+npm install
+
+# Start local dev server
+npm run dev
+
+# Lint code
+npm run lint
+
+# Build for production
+npm run build
+
+# Run full verification gate (lint + build)
+./scripts/verify.sh
+```
+
+---
+
+## Project Structure
+
+```text
+├── AGENTS.md                 # AI agent entry point
+├── scripts/verify.sh         # Unified lint + build verification gate
+├── docs/                     # Canonical engineering & product documentation
+│   ├── ai/                   # Standards, architecture, design system, schemas
+│   └── product/              # Roadmap & changelog
+├── .agents/                  # Always-on AI rules and on-demand skills
+└── src/
+    ├── App.jsx               # Root layout & route definitions
+    ├── components/           # Shared UI components (exported via index.js)
+    ├── pages/                # Route-level pages
+    ├── utils/data.js         # Tour packages & top 10 destinations data
+    ├── hooks/                # Custom React hooks
+    └── services/             # Future API / booking integrations
+```
+
+---
+
+## Documentation
+
+See [docs/README.md](docs/README.md) for the complete documentation index.

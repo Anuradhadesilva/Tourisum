@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tourisum Feature"
+  short_description: "Plan, implement, verify, and document a feature or fix"
+  default_prompt: "Use $tour-feature to implement this change and verify with ./scripts/verify.sh."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tourisum Code Review"
+  short_description: "Read-only audit reporting Blocker, Should fix, and Nit findings"
+  default_prompt: "Use $tour-code-review to review my pending changes against docs/ai/ standards."
