@@ -1,0 +1,51 @@
+# Architecture
+
+## 1. High-Level Overview
+`Tourisum` is a client-side Single Page Application (SPA) powered by **React 19**, **Vite 8**, and **React Router 7**. Content is currently driven by static structured modules in `src/utils/data.js`, with direct booking inquiries routed through WhatsApp.
+
+---
+
+## 2. Directory Boundaries
+
+| Path | Responsibility |
+| :--- | :--- |
+| `src/App.jsx` | Global shell (`Header`, `Routes`, `FloatingWhatsApp`, `Footer`). |
+| `src/pages/` | Route-level views (`Home`, `TourDetails`, `Destinations`, `AboutUs`, `ContactUs`). |
+| `src/components/` | Reusable UI building blocks, barrel-exported via `src/components/index.js`. |
+| `src/utils/data.js` | Canonical static data (`tourData`, `top10Destinations`). |
+| `src/hooks/` | Custom React hooks (shared stateful logic). |
+| `src/services/` | External API clients, booking/email services, and config wrappers. |
+| `src/assets/` | Bundled static media (e.g., `hero.png`, local images). |
+| `public/` | Unprocessed static assets (`favicon.svg`, `icons.svg`). |
+
+---
+
+## 3. Routing Map (`src/App.jsx`)
+
+| Route | Component | Notes |
+| :--- | :--- | :--- |
+| `/` | `Home` | Supports query filter `/?category=1-day\|3-day\|5-day\|7-day#tours` |
+| `/tour/:id` | `TourDetails` | Looks up tour by numeric `id` in `tourData`; renders fallback if not found |
+| `/destinations` | `Destinations` | Displays alternating showcase of `top10Destinations` |
+| `/about` | `AboutUs` | Brand story and guide profile |
+| `/contact` | `ContactUs` | Contact details and inquiry channels |
+
+---
+
+## 4. Shared Components Inventory (`src/components/index.js`)
+
+| Component | Props | Role |
+| :--- | :--- | :--- |
+| `Header` | none | Fixed glassmorphic navbar with scroll state, desktop tour dropdown, WhatsApp CTA, mobile drawer |
+| `HeroSection` | none | Full-bleed hero banner on `Home` |
+| `TourPackageCard` | `{ tour }` | Clickable tour card linking to `/tour/${tour.id}` with duration badge, optional `badge`, overview |
+| `VlogHighlights` | none | Video/vlog showcase section on `Home` |
+| `FloatingWhatsApp` | none | Fixed bottom-right WhatsApp chat button |
+| `Footer` | none | Global site footer |
+
+---
+
+## 5. Data & State Flow
+- **Global UI State:** Minimal — local component `useState` for header scroll/mobile menu and `Home` category filter.
+- **URL State:** Tour category filtering uses `?category=<slug>#tours` synced via `useLocation()`.
+- **Future Growth:** When adding backend/CMS APIs or inquiry forms, place all network logic inside `src/services/` rather than directly inside pages or components.

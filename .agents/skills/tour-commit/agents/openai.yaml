@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tourisum Commit"
+  short_description: "Draft a Conventional Commit message with secret checks"
+  default_prompt: "Use $tour-commit to draft a commit message for my pending changes."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tourisum Content"
+  short_description: "Safely add or update tours and destinations in data.js"
+  default_prompt: "Use $tour-content to update src/utils/data.js following docs/ai/DATA_SCHEMA.md."

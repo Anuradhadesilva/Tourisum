@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tourisum Sync Docs"
+  short_description: "Sync docs/ai and docs/product with recent code changes"
+  default_prompt: "Use $tour-sync-docs to update documentation to match the latest codebase."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tourisum PR"
+  short_description: "Generate a structured Pull Request description from branch diff"
+  default_prompt: "Use $tour-pr to draft a Pull Request title and description for this branch."

@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run verification gate
+        id: verify
+        run: bash ./scripts/verify.sh
+
+      - name: Publish job summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## CI Verification Summary"
+            echo ""
+            echo "| Check | Value |"
+            echo "| :--- | :--- |"
+            echo "| **Ref** | \`${GITHUB_REF_NAME}\` |"
+            echo "| **Commit** | \`${GITHUB_SHA::7}\` |"
+            echo "| **Node.js** | \`$(node -v)\` |"
+            echo "| **Verify Gate (\`scripts/verify.sh\`)** | \`${{ steps.verify.outcome }}\` |"
+            if [ -d "dist" ]; then
+              echo "| **Build Output (\`dist/\`)** | \`$(du -sh dist | cut -f1)\` |"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
