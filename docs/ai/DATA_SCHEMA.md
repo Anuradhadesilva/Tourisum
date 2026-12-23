@@ -60,9 +60,9 @@ All tour packages, destination guides, route blueprints, season weather data, st
 | `days` | `number` | Yes | `5`, `7`, or `10` |
 | `title` | `string` | Yes | Blueprint headline (e.g., `"The Classic Island Loop"`) |
 | `summary` | `string` | Yes | Concise overview of why this loop works |
-| `stops` | `Array<{ place: string, placeSlug?: string, driveTimeFromPrev: string, highlight: string }>` | Yes | Ordered route stops with realistic driving durations (e.g., `"3.5 hrs"`) |
+| `stops` | `Array<{ place: string, placeSlug: string \| null, driveTimeFromPrev: string, highlight: string, onTheWayStops: string[] }>` | Yes | Ordered route stops with realistic driving durations (e.g., `"3.5 hrs"`) and zero-detour en-route gems (e.g., Kitulgala, Moonstone Mines) |
 | `mistakeWarning` | `{ wrongRoute: string, explanation: string }` | Yes | "Avoid This Common Mistake" callout explaining backtracking pitfalls |
-| `vibeNotes` | `Record<"relaxed" \| "adventure" \| "luxury" \| "family", string>` | Yes | Tailored tip per traveler vibe |
+| `vibeNotes` | `Record<"relaxed" \| "adventure" \| "culture" \| "family", string>` | Yes | Tailored tip per traveler vibe |
 | `recommendedTourId` | `number` | Yes | Matching `tourData[].id` |
 
 ---

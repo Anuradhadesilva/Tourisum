@@ -62,7 +62,8 @@ export const seasonGuide = [
     topBeaches: ['Trincomalee (Nilaveli)', 'Arugam Bay', 'Pasikudah'],
     topRegions: ['Sigiriya', 'Polonnaruwa', 'Dambulla', 'Yala'],
     recommendedSlugs: ['trincomalee', 'arugam-bay', 'sigiriya', 'polonnaruwa'],
-    avoidNote: 'Avoid South Coast whale boats and rough swimming seas from May onward.',
+    avoidNote:
+      'South Coast ocean swimming is rough from May onward — do beach days in Trincomalee (Pigeon Island snorkeling & dolphin/whale boats), while sheltered Southwest gems (Madu River Safari, Kosgoda Turtle Hatchery, Moonstone Mines & Galle Fort) stay great year-round.',
   },
   {
     monthIndex: 6,
@@ -75,7 +76,8 @@ export const seasonGuide = [
     topBeaches: ['Trincomalee', 'Arugam Bay', 'Nilaveli'],
     topRegions: ['Sigiriya', 'Dambulla', 'Yala', 'Ella'],
     recommendedSlugs: ['trincomalee', 'arugam-bay', 'yala', 'sigiriya'],
-    avoidNote: 'Expect passing afternoon showers on the Southwest coast (Bentota / Mirissa).',
+    avoidNote:
+      'Choose Trincomalee or Arugam Bay for calm ocean swimming; sheltered Southwest gems like Madu River Safari, Kosgoda Turtle Hatchery & Moonstone Mines still operate daily year-round.',
   },
   {
     monthIndex: 7,
@@ -88,7 +90,8 @@ export const seasonGuide = [
     topBeaches: ['Trincomalee', 'Arugam Bay'],
     topRegions: ['Minneriya', 'Sigiriya', 'Kandy', 'Ella'],
     recommendedSlugs: ['minneriya', 'trincomalee', 'arugam-bay', 'kandy'],
-    avoidNote: 'South Coast seas remain choppy for swimming—choose East Coast beaches instead.',
+    avoidNote:
+      'South Coast seas are choppy for swimming — swim & snorkel at Trincomalee/Pigeon Island, and still enjoy sheltered Madu River Safari, Kosgoda Turtles & Galle Fort on your airport return.',
   },
   {
     monthIndex: 8,

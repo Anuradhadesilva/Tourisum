@@ -8,6 +8,8 @@ export {
 export {
   routeBlueprints,
   tripVibes,
+  bookableExperiences,
   getRouteBlueprintByDays,
+  resolveRouteStops,
 } from './data/routes';
 export { seasonGuide, getSeasonByMonth } from './data/seasons';

@@ -138,31 +138,36 @@ describe('App routing and core user flows', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('builds a custom route on /plan-trip with days, month monsoon match, vibe, and WhatsApp handoff', async () => {
+  it('builds a custom route on /plan-trip with split-month toggle, route options, East Coast auto-swap, and WhatsApp handoff', async () => {
     const user = userEvent.setup();
-    renderAtRoute('/plan-trip?days=10&month=7');
+    renderAtRoute('/plan-trip?days=5&month=4');
 
     expect(screen.getByRole('heading', { name: 'Smart Sri Lanka Route Planner' })).toBeInTheDocument();
-    expect(screen.getByText(/July Best Coast: East Coast/i)).toBeInTheDocument();
-    expect(screen.getByText(/Smart July Coast Swap/i)).toBeInTheDocument();
+    expect(screen.getByText(/April: South & West Coast/i)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Adventure/i }));
-    expect(screen.getByText(/Tailored Adventure Tip/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Arriving mid\/late April\? Also include May/i }));
+    expect(screen.getByText(/Continuing into May/i)).toBeInTheDocument();
+    expect(screen.getByText(/monsoon shifts between April and May/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Route B: Wildlife, Moonstones & Golden Coast/i }));
+    expect(screen.getByText(/Auto-adapted for Late April – Early May/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Trincomalee/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Culture & Local Life/i }));
+    expect(screen.getByText(/Tailored Culture & Local Life Tip/i)).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole('button', {
+        name: /Madu River Mangrove & Cinnamon Island Boat/i,
+      })
+    );
 
     const whatsAppLink = screen.getByRole('link', {
       name: /Send This Custom Route on WhatsApp/i,
     });
-    expect(whatsAppLink).toHaveAttribute(
-      'href',
-      expect.stringContaining('10%20Days')
-    );
-    expect(whatsAppLink).toHaveAttribute(
-      'href',
-      expect.stringContaining('July')
-    );
-    expect(whatsAppLink).toHaveAttribute(
-      'href',
-      expect.stringContaining('Adventure')
-    );
+    expect(whatsAppLink).toHaveAttribute('href', expect.stringContaining('5%20Days'));
+    expect(whatsAppLink).toHaveAttribute('href', expect.stringContaining('May'));
+    expect(whatsAppLink).toHaveAttribute('href', expect.stringContaining('Culture'));
+    expect(whatsAppLink).toHaveAttribute('href', expect.stringContaining('Madu%20River'));
   });
 });
