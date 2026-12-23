@@ -78,9 +78,9 @@ export const tourData = [
       { day: 7, title: "Mirissa Beach & Galle Fort", description: "Relax on the golden sands of Mirissa, explore historic UNESCO-listed Galle Fort, and transfer back to Colombo or the airport." }
     ],
     photos: [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Yala_Beach.jpg/800px-Yala_Beach.jpg",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Polonnaruwa_01.jpg/800px-Polonnaruwa_01.jpg",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Dambulla-buddhastupa.jpg/800px-Dambulla-buddhastupa.jpg"
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Yala_Beach.jpg/800px-Yala_Beach.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Polonnaruwa_01.jpg/800px-Polonnaruwa_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Dambulla-buddhastupa.jpg/800px-Dambulla-buddhastupa.jpg"
     ]
   }
 ];

@@ -12,14 +12,14 @@
 ---
 
 ## Known Issues to Fix Next
-- [ ] Replace placeholder WhatsApp number (`1234567890`) across `Header`, `FloatingWhatsApp`, `Home`, `TourDetails`, and `Destinations` with a single centralized config constant in `src/utils/config.js`.
-- [ ] Fix Tour #4 (`The Ultimate Explorer`) gallery URLs in `src/utils/data.js` (`thumb.wikimedia.org` -> `upload.wikimedia.org`).
-- [ ] Add a clean 404 fallback route (`*`) in `src/App.jsx`.
+- [x] Replace placeholder WhatsApp number (`1234567890`) across `Header`, `FloatingWhatsApp`, `Home`, `TourDetails`, and `Destinations` with a single centralized config constant in `src/utils/config.js`.
+- [x] Fix Tour #4 (`The Ultimate Explorer`) gallery URLs in `src/utils/data.js` (`thumb.wikimedia.org` -> `upload.wikimedia.org`).
+- [x] Add a clean 404 fallback route (`*`) in `src/App.jsx`.
 
 ---
 
 ## Planned Features
-- [ ] **Automated Testing:** Add Vitest + React Testing Library for component and routing tests.
-- [ ] **Inquiry / Custom Trip Form:** Build an interactive custom itinerary request form backed by `src/services/`.
-- [ ] **SEO & Metadata:** Per-page `<title>`, OpenGraph tags, and structured JSON-LD for tours.
-- [ ] **Image Optimization:** Lazy-loading images (`loading="lazy"`) and fallback handling for external media.
+- [x] **Automated Testing:** Add Vitest + React Testing Library for component and routing tests.
+- [x] **Inquiry / Custom Trip Form:** Build an interactive custom itinerary request form backed by `src/services/`.
+- [x] **SEO & Metadata:** Per-page `<title>`, OpenGraph tags, and structured JSON-LD for tours.
+- [x] **Image Optimization:** Lazy-loading images (`loading="lazy"`) and fallback handling for external media.

@@ -9,8 +9,8 @@ Before reporting any code change as complete, run the unified verification scrip
 
 This runs:
 1. `npm run lint` (`oxlint`)
-2. `npm run build` (`vite build`)
-3. (When unit tests are configured) `npm test`
+2. `npm test` (`vitest run` + React Testing Library)
+3. `npm run build` (`vite build`)
 
 Report the exact commands run and their real pass/fail output.
 

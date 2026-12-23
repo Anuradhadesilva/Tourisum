@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SafeImage from './SafeImage';
 
 const TourPackageCard = ({ tour }) => {
   return (
     <Link to={`/tour/${tour.id}`} className="group flex flex-col h-full bg-[#f2f8fa] rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
       {/* Image Container */}
       <div className="relative h-72 overflow-hidden">
-        <img 
+        <SafeImage 
           src={tour.image} 
           alt={tour.title} 
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"

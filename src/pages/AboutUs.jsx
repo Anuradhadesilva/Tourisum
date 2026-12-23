@@ -1,43 +1,12 @@
-import React, { useEffect } from 'react';
-import { Shield, FileText, Settings, Users, Clock, Award } from 'lucide-react';
+import React from 'react';
+import { SafeImage, WhyChooseUs } from '../components';
+import usePageMeta from '../hooks/usePageMeta';
 
 const AboutUs = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const features = [
-    {
-      icon: <Shield size={40} strokeWidth={1.5} />,
-      title: "15+ YEARS OF EXPERIENCE",
-      desc: "Delivering memorable journeys with trusted expertise built over a decade in Sri Lankan tourism."
-    },
-    {
-      icon: <FileText size={40} strokeWidth={1.5} />,
-      title: "LICENSED & RECOGNISED",
-      desc: "Officially licensed by SLTDA (Sri Lanka Tourism Development Authority) for your peace of mind."
-    },
-    {
-      icon: <Settings size={40} strokeWidth={1.5} />,
-      title: "CUSTOMIZED TOURS",
-      desc: "Tailor-made itineraries crafted to suit your interests, travel style, and budget."
-    },
-    {
-      icon: <Users size={40} strokeWidth={1.5} />,
-      title: "ENGLISH-SPEAKING GUIDES",
-      desc: "Friendly chauffeurs who make your journey smooth, safe, and easy to follow."
-    },
-    {
-      icon: <Clock size={40} strokeWidth={1.5} />,
-      title: "24/7 ASSISTANCE",
-      desc: "Round-the-clock support to keep your trip worry-free, wherever you are."
-    },
-    {
-      icon: <Award size={40} strokeWidth={1.5} />,
-      title: "PROFESSIONAL YET PERSONAL",
-      desc: "A perfect blend of professionalism and personalized service to make you feel at home."
-    }
-  ];
+  usePageMeta({
+    title: 'About Us',
+    description: 'Meet Lal De Silva and the SLTDA-licensed SL Tours Sri Lanka team crafting personalized private journeys for over 15 years.',
+  });
 
   return (
     <div className="bg-white min-h-screen pb-12 font-sans">
@@ -92,36 +61,15 @@ const AboutUs = () => {
               </p>
             </div>
             
-            <div className="mt-10">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Signature_of_John_Hancock.svg" alt="Lal Signature" className="h-16 opacity-60 filter grayscale mb-2" />
-              <p className="font-serif font-bold text-[#111] text-xl">Lal De Silva</p>
+            <div className="mt-10 pt-6 border-t border-gray-200">
+              <p className="font-serif italic text-3xl text-[#0b8c6a] mb-2">Lal De Silva</p>
               <p className="text-gray-500 text-sm uppercase tracking-wider">Founder & Lead Guide</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
-      <section className="bg-gray-50 py-24 border-y border-gray-100 mb-24">
-        <div className="container mx-auto px-6 lg:px-12 max-w-7xl">
-          <div className="text-center mb-16">
-            <h4 className="text-[#f7a01a] font-medium mb-4 uppercase tracking-widest text-sm">The SL Tours Difference</h4>
-            <h2 className="text-4xl lg:text-5xl font-serif font-bold text-[#111]">Why Travel With Us?</h2>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, idx) => (
-              <div key={idx} className="bg-white rounded-3xl p-10 flex flex-col items-center text-center shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-50 transform hover:-translate-y-1">
-                <div className="mb-6 text-[#0b8c6a] p-4 bg-[#0b8c6a]/10 rounded-full">
-                  {feature.icon}
-                </div>
-                <h3 className="text-lg font-bold text-[#111] mb-3 uppercase tracking-wide">{feature.title}</h3>
-                <p className="text-gray-600 text-[15px] leading-relaxed">{feature.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WhyChooseUs eyebrow="The SL Tours Difference" title="Why Travel With Us?" variant="about" />
 
       {/* Happy Travelers Gallery */}
       <section className="container mx-auto px-6 lg:px-12 max-w-7xl mb-24">
@@ -130,10 +78,10 @@ const AboutUs = () => {
           <h2 className="text-4xl lg:text-5xl font-serif font-bold text-[#111]">Happy Travelers</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Train_from_Kandy_to_Ella.jpg/800px-Train_from_Kandy_to_Ella.jpg" alt="Happy tourist on train" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Tourists_at_Sigiriya.jpg/800px-Tourists_at_Sigiriya.jpg" alt="Happy tourist at Sigiriya" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Tea_plucking_in_Sri_Lanka.jpg/800px-Tea_plucking_in_Sri_Lanka.jpg" alt="Tea plucking experience" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Tourists_in_Galle_Fort.jpg/800px-Tourists_in_Galle_Fort.jpg" alt="Tourists in Galle" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
+          <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Train_from_Kandy_to_Ella.jpg/800px-Train_from_Kandy_to_Ella.jpg" alt="Happy tourist on train" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
+          <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Tourists_at_Sigiriya.jpg/800px-Tourists_at_Sigiriya.jpg" alt="Happy tourist at Sigiriya" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
+          <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Tea_plucking_in_Sri_Lanka.jpg/800px-Tea_plucking_in_Sri_Lanka.jpg" alt="Tea plucking experience" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
+          <SafeImage src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Tourists_in_Galle_Fort.jpg/800px-Tourists_in_Galle_Fort.jpg" alt="Tourists in Galle" className="w-full h-64 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-300" />
         </div>
       </section>
 
