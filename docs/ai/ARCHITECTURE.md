@@ -46,6 +46,7 @@
 | `Footer` | none | Global site footer |
 | `ScrollToTop` | none | Resets scroll position on route transitions without a URL hash |
 | `SafeImage` | `{ src, alt, className, loading }` | Lazy-loading image with graceful fallback UI on load error |
+| `WhyChooseUs` | `{ eyebrow, title, variant }` | Shared 6-card trust/value proposition grid used on `Home` and `AboutUs` |
 
 ---
 

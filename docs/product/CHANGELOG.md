@@ -13,6 +13,7 @@ All notable changes to **SL Tours Sri Lanka (`Tourisum`)** are recorded here.
 - Updated `index.html` title/description, renamed `package.json` from `temp-app` to `sl-tours-sri-lanka`, and removed unused Vite scaffold files.
 
 ### Added
+- Extracted shared `WhyChooseUs` component (`src/components/WhyChooseUs.jsx`) to eliminate duplicated feature grid markup between `Home` and `AboutUs`.
 - Added Vitest + React Testing Library test suite (`src/services/inquiryService.test.js`, `src/App.test.jsx`) wired into `npm test` and `scripts/verify.sh`.
 - Added per-page SEO metadata and JSON-LD structured data via `src/hooks/usePageMeta.js` and OpenGraph tags in `index.html`.
 - Added lazy-loading `SafeImage` component with error fallback UI, keyboard-accessible desktop tours menu in `Header`, and SPA routing rewrites (`vercel.json`, `public/_redirects`).

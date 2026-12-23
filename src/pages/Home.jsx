@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { HeroSection, TourPackageCard, VlogHighlights, SafeImage } from '../components';
+import { HeroSection, TourPackageCard, VlogHighlights, SafeImage, WhyChooseUs } from '../components';
 import { tourData } from '../utils/data';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../utils/config';
 import usePageMeta from '../hooks/usePageMeta';
-import { Shield, FileText, Settings, Users, Clock, Award, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 
 const Home = () => {
   const location = useLocation();
@@ -49,39 +49,6 @@ const Home = () => {
   const filteredTours = filter === 'all'
     ? tourData
     : tourData.filter(tour => tour.category === filter);
-
-  const features = [
-    {
-      icon: <Shield size={40} strokeWidth={1.5} />,
-      title: "15+ YEARS OF EXPERIENCE",
-      desc: "Delivering memorable journeys with trusted expertise built over a decade in Sri Lankan tourism."
-    },
-    {
-      icon: <FileText size={40} strokeWidth={1.5} />,
-      title: "LICENSED & RECOGNISED",
-      desc: "Officially licensed by SLTDA (Sri Lanka Tourism Development Authority) for your peace of mind."
-    },
-    {
-      icon: <Settings size={40} strokeWidth={1.5} />,
-      title: "CUSTOMIZED TOURS",
-      desc: "Tailor-made itineraries crafted to suit your interests, travel style, and budget."
-    },
-    {
-      icon: <Users size={40} strokeWidth={1.5} />,
-      title: "ENGLISH-SPEAKING GUIDES",
-      desc: "Friendly chauffeurs who make your journey smooth, safe, and easy to follow."
-    },
-    {
-      icon: <Clock size={40} strokeWidth={1.5} />,
-      title: "24/7 ASSISTANCE",
-      desc: "Round-the-clock support to keep your trip worry-free, wherever you are."
-    },
-    {
-      icon: <Award size={40} strokeWidth={1.5} />,
-      title: "PROFESSIONAL YET PERSONAL",
-      desc: "A perfect blend of professionalism and personalized service to make you feel at home."
-    }
-  ];
 
   const reviews = [
     {
@@ -176,27 +143,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-6 lg:px-12 max-w-7xl">
-          <div className="text-center mb-16">
-            <h4 className="text-gray-500 font-medium mb-4">Founded in 2013</h4>
-            <h2 className="text-5xl font-serif font-bold text-[#111]">Why Choose Us?</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, idx) => (
-              <div key={idx} className="border border-gray-100 rounded-3xl p-10 flex flex-col items-center text-center hover:shadow-xl transition-all duration-300">
-                <div className="mb-6 text-[#111]">
-                  {feature.icon}
-                </div>
-                <h3 className="text-lg font-bold text-[#111] mb-3 uppercase tracking-wide">{feature.title}</h3>
-                <p className="text-gray-600 text-[15px] leading-relaxed">{feature.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WhyChooseUs eyebrow="Founded in 2013" title="Why Choose Us?" variant="home" />
 
       {/* Tours Section */}
       <section id="tours" className="py-24 bg-white">

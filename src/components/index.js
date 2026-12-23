@@ -6,3 +6,4 @@ export { default as Header } from './Header';
 export { default as Footer } from './Footer';
 export { default as ScrollToTop } from './ScrollToTop';
 export { default as SafeImage } from './SafeImage';
+export { default as WhyChooseUs } from './WhyChooseUs';

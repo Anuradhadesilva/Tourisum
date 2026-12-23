@@ -1,6 +1,5 @@
 import React from 'react';
-import { Shield, FileText, Settings, Users, Clock, Award } from 'lucide-react';
-import { SafeImage } from '../components';
+import { SafeImage, WhyChooseUs } from '../components';
 import usePageMeta from '../hooks/usePageMeta';
 
 const AboutUs = () => {
@@ -8,39 +7,6 @@ const AboutUs = () => {
     title: 'About Us',
     description: 'Meet Lal De Silva and the SLTDA-licensed SL Tours Sri Lanka team crafting personalized private journeys for over 15 years.',
   });
-
-  const features = [
-    {
-      icon: <Shield size={40} strokeWidth={1.5} />,
-      title: "15+ YEARS OF EXPERIENCE",
-      desc: "Delivering memorable journeys with trusted expertise built over a decade in Sri Lankan tourism."
-    },
-    {
-      icon: <FileText size={40} strokeWidth={1.5} />,
-      title: "LICENSED & RECOGNISED",
-      desc: "Officially licensed by SLTDA (Sri Lanka Tourism Development Authority) for your peace of mind."
-    },
-    {
-      icon: <Settings size={40} strokeWidth={1.5} />,
-      title: "CUSTOMIZED TOURS",
-      desc: "Tailor-made itineraries crafted to suit your interests, travel style, and budget."
-    },
-    {
-      icon: <Users size={40} strokeWidth={1.5} />,
-      title: "ENGLISH-SPEAKING GUIDES",
-      desc: "Friendly chauffeurs who make your journey smooth, safe, and easy to follow."
-    },
-    {
-      icon: <Clock size={40} strokeWidth={1.5} />,
-      title: "24/7 ASSISTANCE",
-      desc: "Round-the-clock support to keep your trip worry-free, wherever you are."
-    },
-    {
-      icon: <Award size={40} strokeWidth={1.5} />,
-      title: "PROFESSIONAL YET PERSONAL",
-      desc: "A perfect blend of professionalism and personalized service to make you feel at home."
-    }
-  ];
 
   return (
     <div className="bg-white min-h-screen pb-12 font-sans">
@@ -103,27 +69,7 @@ const AboutUs = () => {
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
-      <section className="bg-gray-50 py-24 border-y border-gray-100 mb-24">
-        <div className="container mx-auto px-6 lg:px-12 max-w-7xl">
-          <div className="text-center mb-16">
-            <h4 className="text-[#f7a01a] font-medium mb-4 uppercase tracking-widest text-sm">The SL Tours Difference</h4>
-            <h2 className="text-4xl lg:text-5xl font-serif font-bold text-[#111]">Why Travel With Us?</h2>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, idx) => (
-              <div key={idx} className="bg-white rounded-3xl p-10 flex flex-col items-center text-center shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-50 transform hover:-translate-y-1">
-                <div className="mb-6 text-[#0b8c6a] p-4 bg-[#0b8c6a]/10 rounded-full">
-                  {feature.icon}
-                </div>
-                <h3 className="text-lg font-bold text-[#111] mb-3 uppercase tracking-wide">{feature.title}</h3>
-                <p className="text-gray-600 text-[15px] leading-relaxed">{feature.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WhyChooseUs eyebrow="The SL Tours Difference" title="Why Travel With Us?" variant="about" />
 
       {/* Happy Travelers Gallery */}
       <section className="container mx-auto px-6 lg:px-12 max-w-7xl mb-24">
