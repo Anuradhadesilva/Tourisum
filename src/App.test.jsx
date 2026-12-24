@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, afterEach } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
@@ -17,18 +17,25 @@ describe('App routing and core user flows', () => {
     cleanup();
   });
 
-  it('renders Home with all 4 tour packages and filters by category', async () => {
+  it('renders Home with all 5 tour packages, filters by category, and switches weather months', async () => {
     const user = userEvent.setup();
     renderAtRoute('/');
 
-    expect(screen.getByText('Colombo City & Culture')).toBeInTheDocument();
-    expect(screen.getByText('Southern Beach Escape')).toBeInTheDocument();
-    expect(screen.getByText('Hill Country Heritage')).toBeInTheDocument();
-    expect(screen.getByText('The Ultimate Explorer')).toBeInTheDocument();
+    const toursSection = document.getElementById('tours');
+    expect(within(toursSection).getByText('Colombo City & Culture')).toBeInTheDocument();
+    expect(within(toursSection).getByText('Southern Beach Escape')).toBeInTheDocument();
+    expect(within(toursSection).getByText('Hill Country Heritage')).toBeInTheDocument();
+    expect(within(toursSection).getByText('The Ultimate Explorer')).toBeInTheDocument();
+    expect(within(toursSection).getByText('Grand Sri Lanka Explorer')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: '5 Days' }));
-    expect(screen.getByText('Hill Country Heritage')).toBeInTheDocument();
-    expect(screen.queryByText('Colombo City & Culture')).not.toBeInTheDocument();
+    await user.click(within(toursSection).getByRole('button', { name: '10 Days' }));
+    expect(within(toursSection).getByText('Grand Sri Lanka Explorer')).toBeInTheDocument();
+    expect(within(toursSection).queryByText('Colombo City & Culture')).not.toBeInTheDocument();
+
+    const weatherSection = document.getElementById('best-time');
+    await user.click(within(weatherSection).getByRole('button', { name: 'Jul' }));
+    expect(within(weatherSection).getByText(/Best Coast: East Coast/i)).toBeInTheDocument();
+    expect(within(weatherSection).getByRole('heading', { name: 'Sri Lanka in July' })).toBeInTheDocument();
   });
 
   it('renders TourDetails for a valid tour ID and sets document title + JSON-LD', () => {
@@ -81,12 +88,17 @@ describe('App routing and core user flows', () => {
     renderAtRoute('/destinations');
 
     expect(screen.getByRole('heading', { name: 'Discover Sri Lanka' })).toBeInTheDocument();
-    expect(screen.getByText('Showing 12 curated destination guides')).toBeInTheDocument();
+    expect(screen.getByText('Showing 19 curated destination guides')).toBeInTheDocument();
 
+    await user.type(screen.getByLabelText('Search destinations'), 'Blue Beach');
+    expect(screen.getByText('Showing 1 curated destination guides')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Hiriketiya & Blue Beach' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Clear search' }));
     await user.click(screen.getByRole('button', { name: 'Wildlife' }));
-    expect(screen.getByText('Showing 2 curated destination guides')).toBeInTheDocument();
+    expect(screen.getByText('Showing 4 curated destination guides')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Yala National Park' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Minneriya National Park' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Udawalawe National Park' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Sigiriya Rock Fortress' })).not.toBeInTheDocument();
   });
 
@@ -129,5 +141,38 @@ describe('App routing and core user flows', () => {
 
     await user.click(screen.getByRole('button', { name: 'Close drawer' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('builds a custom route on /plan-trip with split-month toggle, route options, East Coast auto-swap, and WhatsApp handoff', async () => {
+    const user = userEvent.setup();
+    renderAtRoute('/plan-trip?days=5&month=4');
+
+    expect(screen.getByRole('heading', { name: 'Smart Sri Lanka Route Planner' })).toBeInTheDocument();
+    expect(screen.getByText(/April: South & West Coast/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Arriving mid\/late April\? Also include May/i }));
+    expect(screen.getByText(/Continuing into May/i)).toBeInTheDocument();
+    expect(screen.getByText(/monsoon shifts between April and May/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Route B: Wildlife, Moonstones & Golden Coast/i }));
+    expect(screen.getByText(/Auto-adapted for Late April – Early May/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Trincomalee/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Culture & Local Life/i }));
+    expect(screen.getByText(/Tailored Culture & Local Life Tip/i)).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole('button', {
+        name: /Madu River Mangrove & Cinnamon Island Boat/i,
+      })
+    );
+
+    const whatsAppLink = screen.getByRole('link', {
+      name: /Send This Custom Route on WhatsApp/i,
+    });
+    expect(whatsAppLink).toHaveAttribute('href', expect.stringContaining('5%20Days'));
+    expect(whatsAppLink).toHaveAttribute('href', expect.stringContaining('May'));
+    expect(whatsAppLink).toHaveAttribute('href', expect.stringContaining('Culture'));
+    expect(whatsAppLink).toHaveAttribute('href', expect.stringContaining('Madu%20River'));
   });
 });

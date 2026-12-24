@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Award, MapPin, Clock } from 'lucide-react';
+import { ArrowRight, Award, MapPin, Clock, Search, X } from 'lucide-react';
 import { SafeImage } from '../components';
 import { destinations, destinationCategories } from '../utils/data';
 import { DESTINATION_IMAGES } from '../utils/data/destinationImages';
@@ -9,6 +9,7 @@ import usePageMeta from '../hooks/usePageMeta';
 
 const Destinations = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState('');
   const activeCategory = searchParams.get('category') || 'all';
 
   usePageMeta({
@@ -25,10 +26,20 @@ const Destinations = () => {
     setSearchParams({ category: categoryId });
   };
 
-  const filteredDestinations =
-    activeCategory === 'all'
-      ? destinations
-      : destinations.filter((dest) => dest.category === activeCategory);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredDestinations = destinations.filter((dest) => {
+    const matchesCategory =
+      activeCategory === 'all' || dest.category === activeCategory;
+    if (!matchesCategory) {
+      return false;
+    }
+    if (!normalizedQuery) {
+      return true;
+    }
+    const searchableText =
+      `${dest.name} ${dest.subtitle} ${dest.region} ${dest.description}`.toLowerCase();
+    return searchableText.includes(normalizedQuery);
+  });
 
   return (
     <div className="bg-white min-h-screen font-sans">
@@ -56,8 +67,33 @@ const Destinations = () => {
         </div>
       </div>
 
-      {/* Category Filter Bar */}
+      {/* Category Filter & Search Bar */}
       <div className="container mx-auto px-6 lg:px-12 max-w-5xl mb-16">
+        <div className="max-w-xl mx-auto mb-6 relative">
+          <Search
+            size={19}
+            className="absolute left-5 top-1/2 -translate-y-1/2 text-[#4b5853]"
+          />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Search places (e.g. Pigeon Island, Hiriketiya, Blue Beach, Madu River)..."
+            aria-label="Search destinations"
+            className="w-full pl-12 pr-12 py-3.5 rounded-full bg-[#faf8f4] border border-[#e7e2d8] text-base text-[#16201c] placeholder:text-[#64706b] focus:outline-none focus:border-[#0b7a5c] focus:ring-2 focus:ring-[#0b7a5c]/20 transition-all"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4b5853] hover:text-[#16201c] p-1 cursor-pointer"
+            >
+              <X size={18} />
+            </button>
+          )}
+        </div>
+
         <div className="flex flex-wrap items-center justify-center gap-3">
           {destinationCategories.map((category) => {
             const isActive = activeCategory === category.id;

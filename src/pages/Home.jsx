@@ -1,6 +1,15 @@
 import React, { useEffect, useMemo } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { HeroSection, TourPackageCard, VlogHighlights, SafeImage, WhyChooseUs } from '../components';
+import {
+  HeroSection,
+  TourPackageCard,
+  VlogHighlights,
+  SafeImage,
+  WhyChooseUs,
+  RouteBlueprintTabs,
+  SeasonWeatherGuide,
+  ExperienceGrid,
+} from '../components';
 import { tourData } from '../utils/data';
 import { DESTINATION_IMAGES } from '../utils/data/destinationImages';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../utils/config';
@@ -78,6 +87,12 @@ const Home = () => {
   return (
     <>
       <HeroSection />
+
+      <RouteBlueprintTabs />
+
+      <SeasonWeatherGuide />
+
+      <ExperienceGrid />
 
       {/* About SL Tours Section */}
       <section id="about" className="py-24 bg-white text-[#16201c]">
@@ -162,6 +177,7 @@ const Home = () => {
                 { id: '3-day', label: '3 Days' },
                 { id: '5-day', label: '5 Days' },
                 { id: '7-day', label: '7 Days' },
+                { id: '10-day', label: '10 Days' },
               ].map(tab => (
                 <button
                   key={tab.id}

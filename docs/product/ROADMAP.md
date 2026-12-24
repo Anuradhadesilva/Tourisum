@@ -41,9 +41,9 @@
 - [x] Add SEO metadata (`usePageMeta`) and Vitest tests for `/destination/:slug` and `PlaceDetailDrawer`.
 
 ### Phase 2 — Smart Planning (Optimal Route Planner & Month/Coast Weather Guide)
-- [ ] Build `/plan-trip` (`PlanTrip.jsx`): interactive Days (`5 / 7 / 10`), Travel Month (`Jan–Dec`), and Vibe (`Relaxed / Adventure / Luxury / Family`) selector with leg-by-leg drive times, mistake warning box, and prefilled WhatsApp CTA.
-- [ ] Upgrade `Home.jsx` with Hero Quick Trip Selector (`5 / 7 / 10 Days`, `Help Me Plan`), interactive Smart Route Blueprints ("The Right Way vs. The Wrong Way"), Explore by Experience cards, and interactive Best Time to Visit (Month / Coast Weather Guide).
-- [ ] Add `"10-day"` tour package(s) and category filter support across `Header`, `Home`, and `data`.
+- [x] Build `/plan-trip` (`PlanTrip.jsx`): interactive Days (`5 / 7 / 10`), Travel Month (`Jan–Dec`), and Vibe (`Relaxed / Adventure / Luxury / Family`) selector with leg-by-leg drive times, mistake warning box, and prefilled WhatsApp CTA.
+- [x] Upgrade `Home.jsx` with Hero Quick Trip Selector (`5 / 7 / 10 Days`, `Help Me Plan`), interactive Smart Route Blueprints ("The Right Way vs. The Wrong Way"), Explore by Experience cards, and interactive Best Time to Visit (Month / Coast Weather Guide).
+- [x] Add `"10-day"` tour package (`Grand Sri Lanka Explorer`) and category filter support across `Header`, `Home`, and `data`.
 
 ### Phase 3 — All-in-One Lifestyle (Stays & Dining + Travel Essentials)
 - [ ] Build `/stays-and-food` (`StaysAndFood.jsx`): region-grouped curated Hotels, Villas, Eco-Lodges, and Restaurants (`Sigiriya`, `Kandy`, `Ella`, `Yala`, `Galle / Mirissa`) with price tiers (`$`, `$$`, `$$$`), local recommendations, and editorial disclaimer.

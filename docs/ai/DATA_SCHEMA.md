@@ -39,8 +39,8 @@ All tour packages, destination guides, route blueprints, season weather data, st
 | `history` | `string` | **Phase 1** | Engaging historical summary & local legend written for foreign visitors |
 | `pullQuote` | `string` | **Phase 1** | Editorial pull-quote highlighting the majesty of the destination |
 | `storyChapters` | `Array<{ era: string, title: string, body: string }>` | **Phase 1** | 3-chapter narrative history timeline |
-| `wonders` | `Array<{ title: string, subtitle: string, detail: string, didYouKnow: string }>` | **Phase 1** | Interactive Must-See Wonders cards with educational "Did You Know?" facts |
-| `beforeYouGo` | `{ ticketInfo: string, difficulty: string, dressAndPack: string, driveTimes: string, bestSeason: string }` | **Phase 1** | Practical tourist cheat sheet |
+| `wonders` | `Array<{ title: string, subtitle: string, detail: string, didYouKnow: string, image?: string }>` | **Phase 1** | Interactive Must-See Wonders cards with educational "Did You Know?" facts and optional dedicated photo |
+| `beforeYouGo` | `{ difficulty: string, dressAndPack: string, driveTimes: string, bestSeason: string }` | **Phase 1** | Practical tourist cheat sheet (no hardcoded ticket prices) |
 | `doList` | `string[]` | **Phase 1** | Local insider recommendations |
 | `avoidList` | `string[]` | **Phase 1** | Common tourist mistakes to avoid |
 | `dayPlan` | `Array<{ time: string, title: string, note: string }>` | **Phase 1** | Hour-by-hour "How a Local Plans Your Day Here" mini-timeline |
@@ -60,9 +60,9 @@ All tour packages, destination guides, route blueprints, season weather data, st
 | `days` | `number` | Yes | `5`, `7`, or `10` |
 | `title` | `string` | Yes | Blueprint headline (e.g., `"The Classic Island Loop"`) |
 | `summary` | `string` | Yes | Concise overview of why this loop works |
-| `stops` | `Array<{ place: string, placeSlug?: string, driveTimeFromPrev: string, highlight: string }>` | Yes | Ordered route stops with realistic driving durations (e.g., `"3.5 hrs"`) |
+| `stops` | `Array<{ place: string, placeSlug: string \| null, driveTimeFromPrev: string, highlight: string, onTheWayStops: string[] }>` | Yes | Ordered route stops with realistic driving durations (e.g., `"3.5 hrs"`) and zero-detour en-route gems (e.g., Kitulgala, Moonstone Mines) |
 | `mistakeWarning` | `{ wrongRoute: string, explanation: string }` | Yes | "Avoid This Common Mistake" callout explaining backtracking pitfalls |
-| `vibeNotes` | `Record<"relaxed" \| "adventure" \| "luxury" \| "family", string>` | Yes | Tailored tip per traveler vibe |
+| `vibeNotes` | `Record<"relaxed" \| "adventure" \| "culture" \| "family", string>` | Yes | Tailored tip per traveler vibe |
 | `recommendedTourId` | `number` | Yes | Matching `tourData[].id` |
 
 ---

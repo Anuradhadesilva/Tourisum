@@ -29,6 +29,7 @@
 | `/tour/:id` | `TourDetails` | Looks up tour by numeric `id` in `tourData`; renders fallback if not found |
 | `/destinations` | `Destinations` | Discover Sri Lanka showcase with `?category=` filtering (`History & Culture`, `Hill Country`, `Beaches`, `Wildlife`) |
 | `/destination/:slug` | `DestinationGuide` | Magazine-style place guide with History & Legend, Quick Facts, Photo Gallery, and related tours |
+| `/plan-trip` | `PlanTrip` | Interactive Smart Route Planner (Days + Travel Month + Vibe) with drive times, monsoon match & prefilled WhatsApp handoff |
 | `/about` | `AboutUs` | Brand story and guide profile |
 | `/contact` | `ContactUs` | Contact details and interactive custom trip inquiry form (supports `?tour=<title>` preselection) |
 | `*` | `NotFound` | Styled 404 fallback page for unmatched routes |
@@ -48,7 +49,10 @@
 | `ScrollToTop` | none | Resets scroll position on route transitions without a URL hash |
 | `SafeImage` | `{ src, alt, className, loading }` | Lazy-loading image with graceful fallback UI on load error |
 | `WhyChooseUs` | `{ eyebrow, title, variant }` | Shared 6-card trust/value proposition grid used on `Home` and `AboutUs` |
-| `PlaceDetailDrawer` | `{ destination, onClose }` | Accessible slide-over place story, quick facts & gallery drawer used on `TourDetails` |
+| `PlaceDetailDrawer` | `{ destination, onClose }` | Accessible slide-over place story, quick facts & gallery drawer used on `TourDetails` and `PlanTrip` |
+| `RouteBlueprintTabs` | none | Interactive 5 / 7 / 10-day optimal loop with drive times & mistake callout on `Home` |
+| `SeasonWeatherGuide` | none | Interactive 12-month monsoon & coast selector (South/West vs. East Coast) on `Home` |
+| `ExperienceGrid` | none | Visual experience category cards linking to filtered destinations, planner & tours on `Home` |
 
 ---
 
