@@ -231,7 +231,7 @@ describe('App routing and core user flows', () => {
     expect(screen.getByRole('heading', { name: /Comfort, Safety & Freedom on Every Mile/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Real Moments on the Road' })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Sigiriya Rock Fortress/i }));
+    await user.click(screen.getByRole('button', { name: /Kandy Lake/i }));
     expect(screen.getByRole('dialog', { name: 'Tour memory lightbox' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Close memory lightbox' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

@@ -1,17 +1,17 @@
 import { DESTINATION_IMAGES } from './destinationImages';
-import ellaBlueTrainImg from '../../assets/wonders/ella-blue-train.jpg';
-import minneriyaJeepSafariImg from '../../assets/wonders/minneriya-jeep-safari.jpg';
+import roadsideThambiliImg from '../../assets/self/IMG-20230827-WA0010.jpg';
+import maduRiverBoatImg from '../../assets/self/IMG-20230827-WA0014.jpg';
+import maduRiverCruiseImg from '../../assets/self/IMG-20230827-WA0015.jpg';
+import galleCoffeeStopImg from '../../assets/self/IMG-20230827-WA0024.jpg';
+import homeHospitalityImg from '../../assets/self/IMG-20250826-WA0009.jpg';
+import kandyLakeFamilyImg from '../../assets/self/IMG-20261114-WA0005.jpg';
 
-/**
- * Swap these imports with Lal's real photos inside `src/assets/lal/` when ready
- * (e.g., `import lalPortrait from '../../assets/lal/lal-portrait.jpg'`).
- */
 export const guideProfile = {
   name: 'Lal De Silva',
   role: 'Founder & Lead Driver-Guide',
   photo: 'https://res.cloudinary.com/dyurxo3oj/image/upload/v1789964608/images.jpg',
   heroImage: DESTINATION_IMAGES.nuwaraEliya,
-  vehicleImage: DESTINATION_IMAGES.ella,
+  vehicleImage: homeHospitalityImg,
   trustStats: [
     { value: '15+ Years', label: 'Guiding Across Sri Lanka' },
     { value: 'SLTDA', label: 'Licensed & Insured Service' },
@@ -39,51 +39,51 @@ export const guideProfile = {
 
 export const tourMemories = [
   {
-    id: 'sigiriya-morning',
-    image: DESTINATION_IMAGES.sigiriya,
-    caption: 'Early-morning Lion Rock climb before the midday crowds arrived.',
-    location: 'Sigiriya Rock Fortress',
-    guestFrom: 'United Kingdom',
-    tourTag: '7-Day Explorer',
+    id: 'kandy-lake-family',
+    image: kandyLakeFamilyImg,
+    caption: 'A joyful multi-generation family afternoon relaxing together by Kandy Lake.',
+    location: 'Kandy Lake',
+    groupLabel: 'Multi-Generation Family Tour',
+    tourTag: 'Hill Country & Culture',
   },
   {
-    id: 'ella-train-bridge',
-    image: ellaBlueTrainImg,
-    caption: 'Waiting by the Nine Arches Bridge after a scenic Nanu Oya to Ella train ride.',
-    location: 'Ella, Hill Country',
-    guestFrom: 'Germany',
-    tourTag: '5-Day Hill Country',
+    id: 'roadside-thambili-stop',
+    image: roadsideThambiliImg,
+    caption: 'Cooling down with fresh roadside King Coconuts (Thambili) on a sunny island drive.',
+    location: 'Sri Lanka Countryside',
+    groupLabel: 'Family Road Trip',
+    tourTag: 'Private Island Tour',
   },
   {
-    id: 'minneriya-safari',
-    image: minneriyaJeepSafariImg,
-    caption: 'Unforgettable afternoon watching wild elephant herds gather by the lake.',
-    location: 'Minneriya National Park',
-    guestFrom: 'Australia',
-    tourTag: '10-Day Grand Loop',
+    id: 'home-hospitality-welcome',
+    image: homeHospitalityImg,
+    caption: 'Warm Sri Lankan hospitality—come as a guest, leave as part of the family.',
+    location: 'Southern Sri Lanka',
+    groupLabel: 'Family & Local Welcome',
+    tourTag: 'Private AC Van Tour',
   },
   {
-    id: 'galle-sunset',
-    image: DESTINATION_IMAGES.galleFort,
-    caption: 'Golden-hour walk along the historic Dutch Fort ramparts overlooking the Indian Ocean.',
+    id: 'galle-coffee-break',
+    image: galleCoffeeStopImg,
+    caption: 'Sharing espresso and gelato breaks together between coastal sightseeing stops.',
     location: 'Galle Fort',
-    guestFrom: 'Netherlands',
-    tourTag: '3-Day Southern Escape',
+    groupLabel: 'Coastal Coffee Break',
+    tourTag: 'South Coast Escape',
   },
   {
-    id: 'kandy-heritage',
-    image: DESTINATION_IMAGES.kandy,
-    caption: 'Evening visit to the Temple of the Sacred Tooth Relic and Kandy Lake.',
-    location: 'Kandy',
-    guestFrom: 'France',
-    tourTag: '7-Day Explorer',
+    id: 'madu-river-wildlife',
+    image: maduRiverBoatImg,
+    caption: 'Up-close river wildlife moments during a private Madu River mangrove boat safari.',
+    location: 'Madu River, Balapitiya',
+    groupLabel: 'River Boat Safari',
+    tourTag: 'Mangrove Experience',
   },
   {
-    id: 'mirissa-coast',
-    image: DESTINATION_IMAGES.mirissa,
-    caption: 'Relaxed final mornings on Sri Lanka’s palm-lined southern coast.',
-    location: 'Mirissa Beach',
-    guestFrom: 'Canada',
-    tourTag: '10-Day Grand Loop',
+    id: 'madu-river-cruise',
+    image: maduRiverCruiseImg,
+    caption: 'Gliding through sunlit tropical mangrove channels with the whole family on board.',
+    location: 'Madu River Lagoons',
+    groupLabel: 'Family Boat Excursion',
+    tourTag: 'South Coast Escape',
   },
 ];

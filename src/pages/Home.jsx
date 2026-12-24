@@ -275,7 +275,7 @@ const Home = () => {
                   <SafeImage
                     src={memory.image}
                     alt={`${memory.location} — ${memory.caption}`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0d1412]/80 via-transparent to-transparent" />
                   <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white">
@@ -284,7 +284,7 @@ const Home = () => {
                       {memory.location}
                     </p>
                     <p className="text-xs sm:text-sm text-stone-100 line-clamp-1 mt-0.5">
-                      Guests from {memory.guestFrom}
+                      {memory.groupLabel}
                     </p>
                   </div>
                 </Link>

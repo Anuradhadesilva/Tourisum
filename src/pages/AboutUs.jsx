@@ -261,11 +261,11 @@ const AboutUs = () => {
                 onClick={() => setActiveMemoryIndex(index)}
                 className="group text-left bg-white rounded-3xl overflow-hidden border border-[#e7e2d8] shadow-sm hover:shadow-xl hover:border-[#0b7a5c] transition-all cursor-pointer flex flex-col"
               >
-                <div className="relative h-64 w-full overflow-hidden">
+                <div className="relative h-72 w-full overflow-hidden">
                   <SafeImage
                     src={memory.image}
                     alt={`${memory.location} — ${memory.caption}`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0d1412]/70 via-transparent to-transparent" />
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-xs font-bold text-[#0b7a5c] shadow-sm">
@@ -281,7 +281,7 @@ const AboutUs = () => {
                     {memory.caption}
                   </p>
                   <p className="text-sm font-semibold text-[#c87d14]">
-                    Guests from {memory.guestFrom}
+                    {memory.groupLabel}
                   </p>
                 </div>
               </button>
@@ -312,11 +312,11 @@ const AboutUs = () => {
               <X size={22} />
             </button>
 
-            <div className="relative h-[55vh] min-h-[320px] w-full bg-black">
+            <div className="relative h-[60vh] min-h-[340px] w-full bg-black flex items-center justify-center">
               <SafeImage
                 src={activeMemory.image}
                 alt={activeMemory.caption}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
               <button
                 type="button"
@@ -339,7 +339,7 @@ const AboutUs = () => {
             <div className="p-6 sm:p-8 text-white flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="text-sm font-semibold text-[#f7a01a] mb-1">
-                  {activeMemory.location} · Guests from {activeMemory.guestFrom}
+                  {activeMemory.location} · {activeMemory.groupLabel}
                 </p>
                 <p className="text-lg sm:text-xl text-stone-100 leading-relaxed">
                   {activeMemory.caption}
