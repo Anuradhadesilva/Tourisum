@@ -14,6 +14,7 @@ export {
 } from './data/routes';
 export { seasonGuide, getSeasonByMonth } from './data/seasons';
 export {
+  driveHubFilters,
   driveTimeMatrix,
   trainGuide,
   safariComparison,

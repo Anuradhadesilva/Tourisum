@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { SafeImage } from '../components';
 import {
+  driveHubFilters,
   driveTimeMatrix,
   trainGuide,
   safariComparison,
@@ -33,7 +34,7 @@ import { DESTINATION_IMAGES } from '../utils/data/destinationImages';
 import ellaBlueTrainImg from '../assets/wonders/ella-blue-train.jpg';
 import minneriyaJeepSafariImg from '../assets/wonders/minneriya-jeep-safari.jpg';
 import yalaWildlifeImg from '../assets/wonders/yala-elephants-sloth-bear.jpg';
-import guideFoodImg from '../assets/guide-food.jpg';
+import riceAndCurryImg from '../assets/food/rice-and-curry.jpg';
 import { buildWhatsAppUrl } from '../utils/config';
 import usePageMeta from '../hooks/usePageMeta';
 
@@ -41,6 +42,12 @@ const SPICE_BADGE_STYLES = {
   Mild: 'bg-[#0b7a5c]/10 text-[#0b7a5c] border-[#0b7a5c]/20',
   Medium: 'bg-[#c87d14]/12 text-[#9a5f0c] border-[#c87d14]/25',
   Fiery: 'bg-[#b91c1c]/10 text-[#991b1b] border-[#b91c1c]/20',
+};
+
+const ROAD_FEEL_STYLES = {
+  'Expressway · Fast': 'bg-[#0b7a5c] text-white',
+  'Scenic Main Road': 'bg-[#0d1412]/85 text-[#f7a01a]',
+  'Hill Country · Winding': 'bg-[#c87d14] text-white',
 };
 
 const SAFARI_IMAGES = {
@@ -74,8 +81,8 @@ const TOPIC_CARDS = [
   },
   {
     id: 'culture-essentials',
-    label: 'Culture & Poya',
-    subtitle: 'Temples, Poya & helplines',
+    label: 'Culture, Coast & Poya',
+    subtitle: 'Temples, Poya & coast seasons',
     image: DESTINATION_IMAGES.kandy,
     icon: Info,
   },
@@ -83,7 +90,7 @@ const TOPIC_CARDS = [
     id: 'food',
     label: 'Food Decoder',
     subtitle: '10 dishes & road stops',
-    image: guideFoodImg,
+    image: riceAndCurryImg,
     icon: Utensils,
   },
 ];
@@ -102,6 +109,7 @@ const TravelGuide = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const activeTopic = resolveInitialTopic(location.hash);
+  const [selectedHub, setSelectedHub] = useState('all');
   const [selectedFoodCategory, setSelectedFoodCategory] = useState('all');
   const [selectedDishId, setSelectedDishId] = useState(null);
   const [selectedEssentialId, setSelectedEssentialId] = useState(null);
@@ -112,7 +120,7 @@ const TravelGuide = () => {
       '@type': 'Article',
       headline: 'Sri Lanka Travel & Food Guide — Insider Logistics, Train Hacks & Local Dishes',
       description:
-        'Practical Sri Lanka travel knowledge for international and local travelers: real drive times, Kandy–Ella train hack, safari park comparison, Poya days, temple etiquette, and a Sri Lankan food decoder.',
+        'Practical Sri Lanka travel knowledge for international and local travelers: real drive times, Kandy–Ella train hack, safari park comparison, Poya days, coastal season changes, temple etiquette, and a Sri Lankan food decoder.',
     }),
     []
   );
@@ -120,9 +128,33 @@ const TravelGuide = () => {
   usePageMeta({
     title: 'Sri Lanka Travel & Food Guide',
     description:
-      'Insider Sri Lanka travel guide for international and local visitors: real drive times, Kandy–Ella train hack, safari picker, temple & Poya Day rules, and local food decoder.',
+      'Insider Sri Lanka travel guide for international and local visitors: real drive times, Kandy–Ella train hack, safari picker, temple, coastal season & Poya Day rules, and local food decoder.',
     jsonLd: guideJsonLd,
   });
+
+  useEffect(() => {
+    const hasModalOpen = Boolean(selectedDishId || selectedEssentialId);
+    if (!hasModalOpen) {
+      return undefined;
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setSelectedDishId(null);
+        setSelectedEssentialId(null);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedDishId, selectedEssentialId]);
+
+  const filteredDriveLegs = useMemo(() => {
+    if (selectedHub === 'all') {
+      return driveTimeMatrix;
+    }
+    return driveTimeMatrix.filter((leg) => leg.hubs.includes(selectedHub));
+  }, [selectedHub]);
 
   const filteredDishes = useMemo(() => {
     if (selectedFoodCategory === 'all') {
@@ -135,8 +167,8 @@ const TravelGuide = () => {
   }, [selectedFoodCategory]);
 
   const selectedDish = useMemo(
-    () => filteredDishes.find((dish) => dish.id === selectedDishId) || null,
-    [filteredDishes, selectedDishId]
+    () => localDishes.find((dish) => dish.id === selectedDishId) || null,
+    [selectedDishId]
   );
 
   const selectedEssential = useMemo(
@@ -148,14 +180,6 @@ const TravelGuide = () => {
     navigate(`#${topicId}`, { replace: true });
     setSelectedDishId(null);
     setSelectedEssentialId(null);
-  };
-
-  const toggleDish = (dishId) => {
-    setSelectedDishId((current) => (current === dishId ? null : dishId));
-  };
-
-  const toggleEssential = (essentialId) => {
-    setSelectedEssentialId((current) => (current === essentialId ? null : essentialId));
   };
 
   const whatsAppHref = buildWhatsAppUrl(
@@ -176,7 +200,7 @@ const TravelGuide = () => {
               Sri Lanka Travel & Food Guide
             </h1>
             <p className="text-lg text-stone-300 leading-relaxed">
-              Choose a photo card below to explore—everything opens cleanly right on the page.
+              Choose a photo card below to explore—tap any article card inside to read full local details right in place.
             </p>
           </div>
 
@@ -244,42 +268,106 @@ const TravelGuide = () => {
       {/* Active Topic Panel */}
       <section className="py-16 bg-[#faf8f4]">
         <div className="container mx-auto px-6 lg:px-12 max-w-7xl">
-          {/* 1. Real Drive Times */}
+          {/* 1. Real Drive Times (Visual Photo Cards + Hub Filter + Route Track) */}
           {activeTopic === 'drive-times' && (
             <div id="drive-times">
-              <div className="max-w-3xl mb-10">
-                <p className="text-[#c87d14] font-semibold uppercase tracking-widest text-sm mb-2">
-                  Road Reality
-                </p>
-                <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#16201c] mb-3">
-                  Real Sri Lanka Drive-Time Matrix
-                </h2>
-                <p className="text-lg text-[#4b5853] leading-relaxed">
-                  Map apps often underestimate winding hill-country roads. Use these honest door-to-door driving times to plan relaxed days.
-                </p>
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div className="max-w-2xl">
+                  <p className="text-[#c87d14] font-semibold uppercase tracking-widest text-sm mb-2">
+                    Road Reality
+                  </p>
+                  <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#16201c] mb-3">
+                    Real Sri Lanka Drive-Time Matrix
+                  </h2>
+                  <p className="text-lg text-[#4b5853] leading-relaxed">
+                    Map apps often underestimate winding hill-country roads. Filter by any hub to see honest door-to-door driving times.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Filter routes by hub">
+                  {driveHubFilters.map((hub) => (
+                    <button
+                      key={hub.id}
+                      type="button"
+                      onClick={() => setSelectedHub(hub.id)}
+                      className={`px-4 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer ${
+                        selectedHub === hub.id
+                          ? 'bg-[#0b7a5c] text-white shadow-sm'
+                          : 'bg-white text-[#4b5853] border border-[#e7e2d8] hover:border-[#0b7a5c] hover:text-[#0b7a5c]'
+                      }`}
+                    >
+                      {hub.label}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {driveTimeMatrix.map((leg) => (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+                {filteredDriveLegs.map((leg) => (
                   <article
                     key={leg.id}
-                    className="bg-white rounded-3xl p-7 border border-[#e7e2d8] shadow-sm"
+                    className="bg-white rounded-3xl overflow-hidden border border-[#e7e2d8] shadow-sm hover:shadow-lg transition-shadow flex flex-col justify-between"
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-                      <div>
-                        <h3 className="text-xl font-serif font-bold text-[#16201c]">
-                          {leg.from} <span className="text-[#c87d14]">→</span> {leg.to}
-                        </h3>
-                        <p className="text-sm font-medium text-[#64706b] mt-1">
-                          {leg.distanceKm} km · {leg.roadType}
+                    <div>
+                      <div className="relative h-44 w-full overflow-hidden">
+                        <SafeImage
+                          src={leg.image}
+                          alt={`${leg.from} to ${leg.to}`}
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0d1412]/80 via-[#0d1412]/25 to-transparent" />
+                        <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                          <span
+                            className={`px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm ${ROAD_FEEL_STYLES[leg.roadFeel]}`}
+                          >
+                            {leg.roadFeel}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-[#0b7a5c] text-base font-bold shadow-md">
+                            <Clock size={16} />
+                            {leg.realTime}
+                          </span>
+                        </div>
+                        <p className="absolute bottom-3.5 left-6 right-6 text-sm font-medium text-stone-200">
+                          {leg.roadType}
                         </p>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#0b7a5c]/10 text-[#0b7a5c] text-base font-bold shrink-0">
-                        <Clock size={16} />
-                        {leg.realTime}
-                      </span>
+
+                      <div className="p-7">
+                        {/* Visual Journey Track */}
+                        <div className="flex items-center justify-between gap-3 mb-5 bg-[#faf8f4] rounded-2xl p-4 border border-[#e7e2d8]">
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-[#64706b]">
+                              From
+                            </p>
+                            <p className="text-base sm:text-lg font-serif font-bold text-[#16201c] truncate">
+                              {leg.from}
+                            </p>
+                          </div>
+
+                          <div className="flex flex-col items-center shrink-0 px-2">
+                            <span className="text-xs font-bold text-[#c87d14] mb-1">
+                              {leg.distanceKm} km
+                            </span>
+                            <div className="flex items-center gap-1">
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#0b7a5c]" />
+                              <span className="w-10 sm:w-16 h-0.5 bg-[#c87d14]/60" />
+                              <ArrowRight size={14} className="text-[#0b7a5c]" />
+                            </div>
+                          </div>
+
+                          <div className="min-w-0 text-right">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-[#64706b]">
+                              To
+                            </p>
+                            <p className="text-base sm:text-lg font-serif font-bold text-[#16201c] truncate">
+                              {leg.to}
+                            </p>
+                          </div>
+                        </div>
+
+                        <p className="text-base text-[#4b5853] leading-relaxed">{leg.note}</p>
+                      </div>
                     </div>
-                    <p className="text-base text-[#4b5853] leading-relaxed">{leg.note}</p>
                   </article>
                 ))}
               </div>
@@ -427,7 +515,7 @@ const TravelGuide = () => {
             </div>
           )}
 
-          {/* 4. Culture, Poya Days & Essentials (Inline Featured Reader Panel — No Right Sidebar) */}
+          {/* 4. Culture, Coast & Poya Days (Visual Article Cards -> Centered Modal Popup) */}
           {activeTopic === 'culture-essentials' && (
             <div id="culture-essentials">
               <div className="max-w-3xl mb-10">
@@ -435,105 +523,51 @@ const TravelGuide = () => {
                   Respectful & Smooth Travel
                 </p>
                 <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#16201c] mb-3">
-                  Culture, Poya Days & Practical Essentials
+                  Culture, Coastal Seasons & Poya Days
                 </h2>
                 <p className="text-lg text-[#4b5853] leading-relaxed">
-                  Click any card below to expand its full checklist right here on the page.
+                  Tap any article card to read the full checklist—helpful for both international visitors and Sri Lankan families.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                {cultureAndEssentials.map((card) => {
-                  const isOpen = selectedEssentialId === card.id;
-                  return (
-                    <button
-                      key={card.id}
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => toggleEssential(card.id)}
-                      className={`group text-left rounded-3xl p-8 border-2 transition-all cursor-pointer flex flex-col justify-between ${
-                        isOpen
-                          ? 'bg-[#0b7a5c] text-white border-[#0b7a5c] shadow-lg'
-                          : 'bg-white text-[#16201c] border-[#e7e2d8] hover:border-[#0b7a5c] hover:shadow-md'
-                      }`}
-                    >
-                      <div>
-                        <span
-                          className={`inline-block px-3.5 py-1 rounded-full text-sm font-semibold mb-4 ${
-                            isOpen
-                              ? 'bg-white/15 text-[#f7a01a]'
-                              : 'bg-[#faf8f4] border border-[#e7e2d8] text-[#c87d14]'
-                          }`}
-                        >
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-10">
+                {cultureAndEssentials.map((card) => (
+                  <button
+                    key={card.id}
+                    type="button"
+                    onClick={() => setSelectedEssentialId(card.id)}
+                    className="group text-left bg-white text-[#16201c] rounded-3xl overflow-hidden border border-[#e7e2d8] hover:border-[#0b7a5c] hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="relative h-56 w-full overflow-hidden">
+                        <SafeImage
+                          src={card.image}
+                          alt={card.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0d1412]/70 via-transparent to-transparent" />
+                        <span className="absolute top-4 left-4 inline-block px-3.5 py-1 rounded-full bg-white/95 text-xs font-bold text-[#c87d14] shadow-sm">
                           {card.audience}
                         </span>
+                      </div>
+                      <div className="p-7 pb-4">
                         <h3 className="text-2xl font-serif font-bold mb-3">
                           {card.title}
                         </h3>
-                        <p
-                          className={`text-base leading-relaxed mb-5 ${
-                            isOpen ? 'text-stone-100' : 'text-[#4b5853]'
-                          }`}
-                        >
+                        <p className="text-base text-[#4b5853] leading-relaxed line-clamp-3">
                           {card.summary}
                         </p>
                       </div>
-                      <span
-                        className={`inline-flex items-center gap-2 text-base font-semibold ${
-                          isOpen ? 'text-[#f7a01a]' : 'text-[#0b7a5c] group-hover:text-[#086149]'
-                        }`}
-                      >
-                        {isOpen ? 'Showing full checklist below' : `Read ${card.points.length} practical tips`}
-                        <ArrowRight size={16} />
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Inline Expanded Panel for Selected Culture/Essential Card */}
-              {selectedEssential && (
-                <section
-                  aria-label={selectedEssential.title}
-                  className="bg-white rounded-3xl p-8 sm:p-10 border-2 border-[#0b7a5c] shadow-lg mb-10"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-                    <div>
-                      <span className="inline-block px-3.5 py-1 rounded-full bg-[#faf8f4] border border-[#e7e2d8] text-sm font-semibold text-[#c87d14] mb-3">
-                        {selectedEssential.audience}
-                      </span>
-                      <h3 className="text-3xl font-serif font-bold text-[#16201c]">
-                        {selectedEssential.title}
-                      </h3>
                     </div>
-                    <button
-                      type="button"
-                      aria-label="Close guide details"
-                      onClick={() => setSelectedEssentialId(null)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#faf8f4] hover:bg-[#e7e2d8] text-[#16201c] text-sm font-semibold cursor-pointer transition-colors"
-                    >
-                      <X size={16} />
-                      Close
-                    </button>
-                  </div>
-
-                  <p className="text-lg text-[#4b5853] leading-relaxed mb-7 max-w-3xl">
-                    {selectedEssential.summary}
-                  </p>
-
-                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {selectedEssential.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-3.5 text-base text-[#16201c] leading-relaxed bg-[#faf8f4] p-5 rounded-2xl border border-[#e7e2d8]"
-                      >
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#0b7a5c] mt-2 shrink-0" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
+                    <div className="px-7 pb-7 pt-2">
+                      <span className="inline-flex items-center gap-2 text-base font-semibold text-[#0b7a5c] group-hover:text-[#086149]">
+                        Read {card.points.length} practical tips
+                        <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
 
               {/* Emergency & Useful Numbers */}
               <div className="bg-[#0d1412] text-white rounded-3xl p-8">
@@ -559,7 +593,7 @@ const TravelGuide = () => {
             </div>
           )}
 
-          {/* 5. Sri Lankan Food & Local Dish Decoder (Inline Featured Dish Panel — No Right Sidebar) */}
+          {/* 5. Sri Lankan Food & Local Dish Decoder (Visual Article Cards -> Centered Modal Popup) */}
           {activeTopic === 'food' && (
             <div id="food">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -571,7 +605,7 @@ const TravelGuide = () => {
                     Sri Lankan Food & Local Dish Decoder
                   </h2>
                   <p className="text-lg text-[#4b5853] leading-relaxed">
-                    Tap any dish card to open its full tasting notes and local tip right above the grid.
+                    Tap any dish card to open its full tasting notes, best region, and local tip right in front of you.
                   </p>
                 </div>
 
@@ -593,148 +627,59 @@ const TravelGuide = () => {
                 </div>
               </div>
 
-              {/* Inline Expanded Featured Dish Panel */}
-              {selectedDish && (
-                <section
-                  aria-label={selectedDish.name}
-                  className="bg-white rounded-3xl p-8 sm:p-10 border-2 border-[#0b7a5c] shadow-lg mb-8"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-sm font-semibold border ${SPICE_BADGE_STYLES[selectedDish.spiceLevel]}`}
-                      >
-                        <Flame size={14} />
-                        {selectedDish.spiceLevel} Spice
-                      </span>
-                      {selectedDish.isVegetarian && (
-                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-sm font-semibold bg-[#0b7a5c]/10 text-[#0b7a5c] border border-[#0b7a5c]/20">
-                          <Leaf size={14} />
-                          Veg Friendly
-                        </span>
-                      )}
-                    </div>
-                    <button
-                      type="button"
-                      aria-label="Close dish details"
-                      onClick={() => setSelectedDishId(null)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#faf8f4] hover:bg-[#e7e2d8] text-[#16201c] text-sm font-semibold cursor-pointer transition-colors"
-                    >
-                      <X size={16} />
-                      Close
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                    <div className="lg:col-span-2">
-                      <h3 className="text-3xl font-serif font-bold text-[#16201c]">
-                        {selectedDish.name}
-                      </h3>
-                      <p className="text-base font-semibold text-[#c87d14] mt-1 mb-4">
-                        Local name: {selectedDish.localName}
-                      </p>
-                      <p className="text-lg text-[#4b5853] leading-relaxed mb-6">
-                        {selectedDish.description}
-                      </p>
-
-                      <div className="bg-[#faf8f4] rounded-2xl p-6 border border-[#e7e2d8]">
-                        <p className="text-sm font-semibold uppercase tracking-wider text-[#c87d14] inline-flex items-center gap-1.5 mb-2">
-                          <Sparkles size={15} />
-                          Local Tip
-                        </p>
-                        <p className="text-base text-[#16201c] leading-relaxed">
-                          {selectedDish.localTip}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="bg-[#faf8f4] rounded-2xl p-6 border border-[#e7e2d8] space-y-5">
-                      <div className="flex items-start gap-3 text-base text-[#4b5853]">
-                        <Clock size={18} className="text-[#0b7a5c] mt-1 shrink-0" />
-                        <div>
-                          <p className="font-semibold text-[#16201c]">Best Time to Eat</p>
-                          <p>{selectedDish.bestTime}</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-3 text-base text-[#4b5853]">
-                        <MapPin size={18} className="text-[#0b7a5c] mt-1 shrink-0" />
-                        <div>
-                          <p className="font-semibold text-[#16201c]">Best Region / Place to Try</p>
-                          <p>{selectedDish.bestRegion}</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-              )}
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-14">
                 {filteredDishes.map((dish) => {
                   const spiceStyle = SPICE_BADGE_STYLES[dish.spiceLevel];
-                  const isOpen = selectedDishId === dish.id;
                   return (
                     <button
                       key={dish.id}
                       type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => toggleDish(dish.id)}
-                      className={`group text-left rounded-3xl p-7 border-2 transition-all cursor-pointer flex flex-col justify-between ${
-                        isOpen
-                          ? 'bg-[#0b7a5c] text-white border-[#0b7a5c] shadow-lg'
-                          : 'bg-white text-[#16201c] border-[#e7e2d8] hover:border-[#0b7a5c] hover:shadow-md'
-                      }`}
+                      onClick={() => setSelectedDishId(dish.id)}
+                      className="group text-left bg-white text-[#16201c] rounded-3xl overflow-hidden border border-[#e7e2d8] hover:border-[#0b7a5c] hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between"
                     >
                       <div>
-                        <div className="flex flex-wrap items-center gap-2 mb-4">
-                          <span
-                            className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-sm font-semibold border ${
-                              isOpen ? 'bg-white/15 text-white border-white/25' : spiceStyle
-                            }`}
-                          >
-                            <Flame size={14} />
-                            {dish.spiceLevel} Spice
-                          </span>
-                          {dish.isVegetarian && (
+                        <div className="relative h-56 w-full overflow-hidden">
+                          <SafeImage
+                            src={dish.image}
+                            alt={dish.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#0d1412]/55 via-transparent to-transparent" />
+                          <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center gap-2">
                             <span
-                              className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-sm font-semibold border ${
-                                isOpen
-                                  ? 'bg-white/15 text-[#f7a01a] border-white/25'
-                                  : 'bg-[#0b7a5c]/10 text-[#0b7a5c] border-[#0b7a5c]/20'
-                              }`}
+                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border bg-white/95 shadow-sm ${spiceStyle}`}
                             >
-                              <Leaf size={14} />
-                              Veg Friendly
+                              <Flame size={13} />
+                              {dish.spiceLevel} Spice
                             </span>
-                          )}
+                            {dish.isVegetarian && (
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-[#0b7a5c] border border-[#0b7a5c]/20 shadow-sm">
+                                <Leaf size={13} />
+                                Veg Friendly
+                              </span>
+                            )}
+                          </div>
                         </div>
 
-                        <h3 className="text-2xl font-serif font-bold">
-                          {dish.name}
-                        </h3>
-                        <p
-                          className={`text-sm font-semibold mt-1 mb-3 ${
-                            isOpen ? 'text-[#f7a01a]' : 'text-[#c87d14]'
-                          }`}
-                        >
-                          {dish.localName}
-                        </p>
-                        <p
-                          className={`text-base leading-relaxed line-clamp-2 mb-6 ${
-                            isOpen ? 'text-stone-100' : 'text-[#4b5853]'
-                          }`}
-                        >
-                          {dish.description}
-                        </p>
+                        <div className="p-7 pb-4">
+                          <h3 className="text-2xl font-serif font-bold">
+                            {dish.name}
+                          </h3>
+                          <p className="text-sm font-semibold text-[#c87d14] mt-1 mb-3">
+                            {dish.localName}
+                          </p>
+                          <p className="text-base text-[#4b5853] leading-relaxed line-clamp-2">
+                            {dish.description}
+                          </p>
+                        </div>
                       </div>
 
-                      <span
-                        className={`inline-flex items-center gap-2 text-base font-semibold ${
-                          isOpen ? 'text-[#f7a01a]' : 'text-[#0b7a5c] group-hover:text-[#086149]'
-                        }`}
-                      >
-                        {isOpen ? 'Showing details above' : 'View details & local tip'}
-                        <ArrowRight size={16} />
-                      </span>
+                      <div className="px-7 pb-7 pt-2">
+                        <span className="inline-flex items-center gap-2 text-base font-semibold text-[#0b7a5c] group-hover:text-[#086149]">
+                          Read tasting notes & local tip
+                          <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                        </span>
+                      </div>
                     </button>
                   );
                 })}
@@ -802,6 +747,151 @@ const TravelGuide = () => {
           </div>
         </div>
       </section>
+
+      {/* Centered Editorial Modal — Food Dish */}
+      {selectedDish && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedDish.name}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0d1412]/70 backdrop-blur-xs"
+          onClick={() => setSelectedDishId(null)}
+        >
+          <div
+            className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="relative h-60 sm:h-72 w-full">
+              <SafeImage
+                src={selectedDish.image}
+                alt={selectedDish.name}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1412]/70 via-transparent to-[#0d1412]/30" />
+              <div className="absolute top-4 left-5 flex flex-wrap items-center gap-2">
+                <span
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-sm font-bold border bg-white/95 shadow-sm ${SPICE_BADGE_STYLES[selectedDish.spiceLevel]}`}
+                >
+                  <Flame size={14} />
+                  {selectedDish.spiceLevel} Spice
+                </span>
+                {selectedDish.isVegetarian && (
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-sm font-bold bg-white/95 text-[#0b7a5c] border border-[#0b7a5c]/20 shadow-sm">
+                    <Leaf size={14} />
+                    Veg Friendly
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                aria-label="Close dish details"
+                onClick={() => setSelectedDishId(null)}
+                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-[#16201c] flex items-center justify-center shadow-md cursor-pointer transition-colors"
+              >
+                <X size={20} />
+              </button>
+              <div className="absolute bottom-5 left-6 right-6">
+                <h3 className="text-3xl sm:text-4xl font-serif font-bold text-white">
+                  {selectedDish.name}
+                </h3>
+                <p className="text-base font-semibold text-[#f7a01a] mt-1">
+                  Local name: {selectedDish.localName}
+                </p>
+              </div>
+            </div>
+
+            <div className="p-7 sm:p-9">
+              <p className="text-lg text-[#4b5853] leading-relaxed mb-6">
+                {selectedDish.description}
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div className="flex items-start gap-3 text-base text-[#4b5853] bg-[#faf8f4] rounded-2xl p-4 border border-[#e7e2d8]">
+                  <Clock size={18} className="text-[#0b7a5c] mt-1 shrink-0" />
+                  <div>
+                    <p className="font-semibold text-[#16201c]">Best Time to Eat</p>
+                    <p>{selectedDish.bestTime}</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 text-base text-[#4b5853] bg-[#faf8f4] rounded-2xl p-4 border border-[#e7e2d8]">
+                  <MapPin size={18} className="text-[#0b7a5c] mt-1 shrink-0" />
+                  <div>
+                    <p className="font-semibold text-[#16201c]">Where to Try</p>
+                    <p>{selectedDish.bestRegion}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-[#faf8f4] rounded-2xl p-5 border border-[#e7e2d8]">
+                <p className="text-sm font-semibold uppercase tracking-wider text-[#c87d14] inline-flex items-center gap-1.5 mb-1.5">
+                  <Sparkles size={15} />
+                  Local Tip
+                </p>
+                <p className="text-base text-[#16201c] leading-relaxed">
+                  {selectedDish.localTip}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Centered Editorial Modal — Culture, Coast & Poya */}
+      {selectedEssential && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedEssential.title}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0d1412]/70 backdrop-blur-xs"
+          onClick={() => setSelectedEssentialId(null)}
+        >
+          <div
+            className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="relative h-56 sm:h-68 w-full">
+              <SafeImage
+                src={selectedEssential.image}
+                alt={selectedEssential.title}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1412]/80 via-[#0d1412]/25 to-[#0d1412]/30" />
+              <span className="absolute top-4 left-5 inline-block px-3.5 py-1 rounded-full bg-white/95 text-sm font-bold text-[#c87d14] shadow-sm">
+                {selectedEssential.audience}
+              </span>
+              <button
+                type="button"
+                aria-label="Close guide details"
+                onClick={() => setSelectedEssentialId(null)}
+                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-[#16201c] flex items-center justify-center shadow-md cursor-pointer transition-colors"
+              >
+                <X size={20} />
+              </button>
+              <h3 className="absolute bottom-5 left-6 right-6 text-2xl sm:text-3xl font-serif font-bold text-white">
+                {selectedEssential.title}
+              </h3>
+            </div>
+
+            <div className="p-7 sm:p-9">
+              <p className="text-lg text-[#4b5853] leading-relaxed mb-6">
+                {selectedEssential.summary}
+              </p>
+
+              <ul className="space-y-4">
+                {selectedEssential.points.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-3.5 text-base text-[#16201c] leading-relaxed bg-[#faf8f4] p-5 rounded-2xl border border-[#e7e2d8]"
+                  >
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#0b7a5c] mt-2 shrink-0" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 };

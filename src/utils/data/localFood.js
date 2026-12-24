@@ -1,3 +1,14 @@
+import riceAndCurryImg from '../../assets/food/rice-and-curry.jpg';
+import eggHoppersImg from '../../assets/food/egg-hoppers.jpg';
+import kottuRotiImg from '../../assets/food/kottu-roti.jpg';
+import lampraisImg from '../../assets/food/lamprais.jpg';
+import polRotiImg from '../../assets/food/pol-roti.jpg';
+import ambulThiyalImg from '../../assets/food/ambul-thiyal.jpg';
+import stringHoppersImg from '../../assets/food/string-hoppers.jpg';
+import curdTreacleImg from '../../assets/food/curd-treacle.jpg';
+import thambiliImg from '../../assets/food/thambili.jpg';
+import woodAppleWatalappanImg from '../../assets/food/wood-apple-watalappan.jpg';
+
 export const foodCategories = [
   { id: 'all', label: 'All Dishes' },
   { id: 'classic-meals', label: 'Classic Meals' },
@@ -14,6 +25,7 @@ export const localDishes = [
     category: 'classic-meals',
     isVegetarian: true,
     spiceLevel: 'Medium',
+    image: riceAndCurryImg,
     bestTime: 'Lunch (12:00 – 2:30 PM)',
     bestRegion: 'Island-wide (village clay-pot buffets in Sigiriya & Kandy)',
     description:
@@ -28,6 +40,7 @@ export const localDishes = [
     category: 'classic-meals',
     isVegetarian: true,
     spiceLevel: 'Mild',
+    image: eggHoppersImg,
     bestTime: 'Breakfast or Dinner',
     bestRegion: 'Colombo, Kandy & South Coast guesthouses',
     description:
@@ -42,6 +55,7 @@ export const localDishes = [
     category: 'highway-street',
     isVegetarian: true,
     spiceLevel: 'Medium',
+    image: kottuRotiImg,
     bestTime: 'Dinner (6:30 PM onwards)',
     bestRegion: 'Colombo, Galle, Ella & every lively town junction',
     description:
@@ -56,6 +70,7 @@ export const localDishes = [
     category: 'classic-meals',
     isVegetarian: false,
     spiceLevel: 'Medium',
+    image: lampraisImg,
     bestTime: 'Lunch',
     bestRegion: 'Colombo & Galle Fort (Dutch Burgher heritage)',
     description:
@@ -70,6 +85,7 @@ export const localDishes = [
     category: 'highway-street',
     isVegetarian: true,
     spiceLevel: 'Medium',
+    image: polRotiImg,
     bestTime: 'Breakfast or Mountain Tea Break',
     bestRegion: 'Nuwara Eliya, Ella & Hill Country roadside cafes',
     description:
@@ -84,6 +100,7 @@ export const localDishes = [
     category: 'classic-meals',
     isVegetarian: false,
     spiceLevel: 'Fiery',
+    image: ambulThiyalImg,
     bestTime: 'Lunch or Dinner',
     bestRegion: 'Galle, Matara & Mirissa (South Coast specialty)',
     description:
@@ -98,6 +115,7 @@ export const localDishes = [
     category: 'classic-meals',
     isVegetarian: true,
     spiceLevel: 'Mild',
+    image: stringHoppersImg,
     bestTime: 'Breakfast or Dinner',
     bestRegion: 'Island-wide',
     description:
@@ -112,6 +130,7 @@ export const localDishes = [
     category: 'drinks-sweets',
     isVegetarian: true,
     spiceLevel: 'Mild',
+    image: curdTreacleImg,
     bestTime: 'Dessert or Afternoon Stop',
     bestRegion: 'Tissamaharama, Hambantota & Southern Highway exits',
     description:
@@ -126,6 +145,7 @@ export const localDishes = [
     category: 'drinks-sweets',
     isVegetarian: true,
     spiceLevel: 'Mild',
+    image: thambiliImg,
     bestTime: 'Midday Heat',
     bestRegion: 'Roadside stalls across the entire island',
     description:
@@ -140,6 +160,7 @@ export const localDishes = [
     category: 'drinks-sweets',
     isVegetarian: true,
     spiceLevel: 'Mild',
+    image: woodAppleWatalappanImg,
     bestTime: 'Afternoon Refreshment or Dessert',
     bestRegion: 'Cultural Triangle, Colombo & East Coast',
     description:

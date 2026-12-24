@@ -176,13 +176,17 @@ describe('App routing and core user flows', () => {
     expect(whatsAppLink).toHaveAttribute('href', expect.stringContaining('Madu%20River'));
   });
 
-  it('renders /travel-guide photo topic cards, switches topics, and expands inline detail panels for Culture & Food', async () => {
+  it('renders /travel-guide photo topic cards, filters drive hubs, and opens centered modals for Culture, Coastal Seasons & Food', async () => {
     const user = userEvent.setup();
     renderAtRoute('/travel-guide');
 
     expect(screen.getByRole('heading', { name: 'Sri Lanka Travel & Food Guide' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Real Sri Lanka Drive-Time Matrix' })).toBeInTheDocument();
     expect(document.title).toContain('Sri Lanka Travel & Food Guide');
+
+    await user.click(screen.getByRole('button', { name: 'Airport' }));
+    expect(screen.getByText('BIA Airport / Negombo')).toBeInTheDocument();
+    expect(screen.queryByText('Ella (Direct)')).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('tab', { name: /Kandy–Ella Train/i }));
     expect(screen.getByRole('heading', { name: /The Kandy – Ella Scenic Train Hack/i })).toBeInTheDocument();
@@ -194,21 +198,21 @@ describe('App routing and core user flows', () => {
       '/destination/yala'
     );
 
-    await user.click(screen.getByRole('tab', { name: /Culture & Poya/i }));
-    await user.click(screen.getByRole('button', { name: /Poya Days \(Monthly Full Moon Holidays\)/i }));
-    expect(screen.getByRole('region', { name: /Poya Days \(Monthly Full Moon Holidays\)/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: /Culture, Coast & Poya/i }));
+    await user.click(screen.getByRole('button', { name: /Coastal Season Changes/i }));
+    expect(screen.getByRole('dialog', { name: /Coastal Season Changes/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Close guide details' }));
-    expect(screen.queryByRole('region', { name: /Poya Days \(Monthly Full Moon Holidays\)/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('tab', { name: /Food Decoder/i }));
     const foodSection = document.getElementById('food');
     expect(within(foodSection).getByRole('heading', { name: 'Lamprais' })).toBeInTheDocument();
 
     await user.click(within(foodSection).getByRole('button', { name: /Sri Lankan Rice & Curry/i }));
-    expect(screen.getByRole('region', { name: 'Sri Lankan Rice & Curry' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Sri Lankan Rice & Curry' })).toBeInTheDocument();
     expect(screen.getByText(/Always order Rice & Curry for lunch/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Close dish details' }));
-    expect(screen.queryByRole('region', { name: 'Sri Lankan Rice & Curry' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
     await user.click(within(foodSection).getByRole('button', { name: 'Vegetarian Friendly' }));
     expect(within(foodSection).getByRole('heading', { name: 'Sri Lankan Rice & Curry' })).toBeInTheDocument();

@@ -1,74 +1,113 @@
+import dambullaCaveImg from '../../assets/wonders/dambulla-cave-1.jpg';
+import hortonPlainsImg from '../../assets/wonders/nuwara-horton-plains.jpg';
+import { DESTINATION_IMAGES } from './destinationImages';
+
+export const driveHubFilters = [
+  { id: 'all', label: 'All Routes' },
+  { id: 'airport', label: 'Airport' },
+  { id: 'sigiriya', label: 'Sigiriya' },
+  { id: 'kandy', label: 'Kandy' },
+  { id: 'nuwara-eliya', label: 'Nuwara Eliya' },
+  { id: 'ella', label: 'Ella' },
+  { id: 'yala', label: 'Yala' },
+  { id: 'galle', label: 'Galle / Mirissa' },
+];
+
 export const driveTimeMatrix = [
   {
     id: 'airport-sigiriya',
     from: 'BIA Airport / Negombo',
     to: 'Sigiriya / Dambulla',
+    hubs: ['airport', 'sigiriya'],
     distanceKm: 150,
     realTime: '3.5 – 4 hrs',
     roadType: 'Highway + A6 Main Road',
+    roadFeel: 'Scenic Main Road',
+    image: DESTINATION_IMAGES.sigiriya,
     note: 'Morning departures beat Kurunegala town traffic. Great first-day transfer.',
   },
   {
     id: 'sigiriya-kandy',
     from: 'Sigiriya',
     to: 'Kandy',
+    hubs: ['sigiriya', 'kandy'],
     distanceKm: 90,
     realTime: '2.5 – 3 hrs',
     roadType: 'A9 Scenic Corridor',
+    roadFeel: 'Scenic Main Road',
+    image: DESTINATION_IMAGES.kandy,
     note: 'Easy to pair with Dambulla Cave Temple and Matale along the way.',
   },
   {
     id: 'kandy-nuwara-eliya',
     from: 'Kandy',
     to: 'Nuwara Eliya',
+    hubs: ['kandy', 'nuwara-eliya'],
     distanceKm: 76,
     realTime: '2.5 – 3 hrs',
     roadType: 'Winding Hill Climb',
+    roadFeel: 'Hill Country · Winding',
+    image: DESTINATION_IMAGES.nuwaraEliya,
     note: 'Short distance on the map, but steep tea-country hairpins slow traffic.',
   },
   {
     id: 'nuwara-eliya-ella',
     from: 'Nuwara Eliya',
     to: 'Ella',
+    hubs: ['nuwara-eliya', 'ella'],
     distanceKm: 55,
     realTime: '2 – 2.5 hrs',
     roadType: 'Mountain Road (or 2.5 hr Train)',
+    roadFeel: 'Hill Country · Winding',
+    image: DESTINATION_IMAGES.ella,
     note: 'Take the scenic train from Nanu Oya while your driver meets you at Ella station.',
   },
   {
     id: 'kandy-ella',
     from: 'Kandy',
     to: 'Ella (Direct)',
+    hubs: ['kandy', 'ella'],
     distanceKm: 135,
     realTime: '4.5 – 5 hrs',
     roadType: 'Winding Hill Country',
-    note: 'Google Maps often underestimates this by 60–90 minutes due to buses and curves.',
+    roadFeel: 'Hill Country · Winding',
+    image: DESTINATION_IMAGES.ella,
+    note: 'Map apps often underestimate this by 60–90 minutes due to buses and curves.',
   },
   {
     id: 'ella-yala',
     from: 'Ella',
     to: 'Yala / Tissamaharama',
+    hubs: ['ella', 'yala'],
     distanceKm: 98,
     realTime: '2.5 – 3 hrs',
     roadType: 'Hill Descent to Dry Zone',
+    roadFeel: 'Scenic Main Road',
+    image: DESTINATION_IMAGES.yala,
     note: 'Scenic drop past Ravana Falls and Wellawaya. Arrive in time for an afternoon safari.',
   },
   {
     id: 'yala-mirissa',
     from: 'Yala / Tissamaharama',
     to: 'Mirissa / Weligama',
+    hubs: ['yala', 'galle'],
     distanceKm: 135,
     realTime: '2.5 – 3 hrs',
     roadType: 'Southern Expressway (E01)',
+    roadFeel: 'Expressway · Fast',
+    image: DESTINATION_IMAGES.mirissa,
     note: 'Using the Southern Expressway cuts coastal town traffic dramatically.',
   },
   {
     id: 'galle-airport',
     from: 'Galle Fort',
     to: 'BIA Airport (Katunayake)',
+    hubs: ['galle', 'airport'],
     distanceKm: 155,
     realTime: '2.5 – 3 hrs',
     roadType: 'Southern + Outer Circular + Airport Expressway',
+    roadFeel: 'Expressway · Fast',
+    image: DESTINATION_IMAGES.galleFort,
     note: 'Fastest corridor on the island—leave 4.5+ hours before international flights.',
   },
 ];
@@ -151,6 +190,7 @@ export const cultureAndEssentials = [
   {
     id: 'temple-etiquette',
     audience: 'All Travelers',
+    image: dambullaCaveImg,
     title: 'Temple Dress Code & Buddha Photo Etiquette',
     summary:
       'Buddhist temples, Hindu kovils, and sacred heritage sites like Sigiriya, Dambulla, and Kandy are living places of worship.',
@@ -164,6 +204,7 @@ export const cultureAndEssentials = [
   {
     id: 'poya-days',
     audience: 'Local & International',
+    image: DESTINATION_IMAGES.kandy,
     title: 'Poya Days (Monthly Full Moon Holidays)',
     summary:
       'Every full moon day in Sri Lanka is a public holiday ("Poya Day"). It is culturally special, but affects dining, shopping, and road traffic.',
@@ -175,8 +216,23 @@ export const cultureAndEssentials = [
     ],
   },
   {
+    id: 'coastal-changes',
+    audience: 'Local & International',
+    image: DESTINATION_IMAGES.mirissa,
+    title: 'Coastal Season Changes (South/West vs. East Coast)',
+    summary:
+      'Sri Lanka’s two coastlines flip seasons completely—ocean safety, beach vibe, and open cafes depend on which coast you visit.',
+    points: [
+      'South & West Coast (Mirissa, Weligama, Unawatuna, Bentota, Galle): Calm turquoise water, swimming, and whale watching peak from November to April.',
+      'South Coast Off-Season (May – September): Southwest monsoon brings rough swells, strong rip currents, and red-flag beaches; many seasonal beach shacks close temporarily.',
+      'East Coast (Trincomalee, Nilaveli, Pasikudah, Arugam Bay): Swaps into calm glassy lagoons, Pigeon Island snorkeling, and prime surf from May to September.',
+      'Beach & Town Etiquette: Always check lifeguard flags before swimming, and throw on a shirt or sarong when stepping off the beach into coastal towns and restaurants.',
+    ],
+  },
+  {
     id: 'hill-country-packing',
     audience: 'Local & International',
+    image: hortonPlainsImg,
     title: 'Packing for Two Climates on One Island',
     summary:
       'Sri Lanka is tropical at sea level (30–33°C), but Hill Country evenings in Nuwara Eliya, Horton Plains, and Ella can drop to 10–15°C.',
@@ -190,6 +246,7 @@ export const cultureAndEssentials = [
   {
     id: 'arrival-essentials',
     audience: 'International & Road-Trip',
+    image: DESTINATION_IMAGES.colombo,
     title: 'Visa (ETA), Airport SIMs & Road Essentials',
     summary:
       'A few practical details make arriving at Bandaranaike International Airport (BIA) and travelling across the island effortless.',
