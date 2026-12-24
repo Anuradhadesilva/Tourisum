@@ -11,11 +11,11 @@ import {
   ExperienceGrid,
   TravelGuidePreview,
 } from '../components';
-import { tourData } from '../utils/data';
+import { tourData, guideProfile, tourMemories } from '../utils/data';
 import { DESTINATION_IMAGES } from '../utils/data/destinationImages';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../utils/config';
 import usePageMeta from '../hooks/usePageMeta';
-import { Star } from 'lucide-react';
+import { ArrowRight, MapPin, Star } from 'lucide-react';
 
 const Home = () => {
   const location = useLocation();
@@ -102,7 +102,7 @@ const Home = () => {
         <div className="container mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center gap-16">
           <div className="md:w-1/2">
             <div className="relative">
-              <SafeImage src="https://res.cloudinary.com/dyurxo3oj/image/upload/v1789964608/images.jpg" alt="SL Tours Guide" className="rounded-2xl shadow-2xl z-10 relative object-cover h-[500px] w-full" />
+              <SafeImage src={guideProfile.photo} alt={`${guideProfile.name} — ${guideProfile.role}`} className="rounded-2xl shadow-2xl z-10 relative object-cover h-[500px] w-full" />
               <div className="absolute -bottom-6 -right-6 w-full h-full border-2 border-[#0b7a5c] rounded-2xl z-0"></div>
             </div>
           </div>
@@ -243,6 +243,53 @@ const Home = () => {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Real Tour Memories Preview Strip */}
+          <div className="mt-16 pt-14 border-t border-[#e7e2d8]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-widest text-[#c87d14] mb-1">
+                  Real Guests, Real Journeys
+                </p>
+                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#16201c]">
+                  Moments on the Road With Lal
+                </h3>
+              </div>
+              <Link
+                to="/about#memories"
+                className="inline-flex items-center gap-2 text-base font-semibold text-[#0b7a5c] hover:text-[#086149] transition-colors"
+              >
+                View All Tour Memories
+                <ArrowRight size={17} />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+              {tourMemories.slice(0, 4).map((memory) => (
+                <Link
+                  key={memory.id}
+                  to="/about#memories"
+                  className="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-sm hover:shadow-lg transition-all block"
+                >
+                  <SafeImage
+                    src={memory.image}
+                    alt={`${memory.location} — ${memory.caption}`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d1412]/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+                    <p className="inline-flex items-center gap-1 text-xs font-semibold text-[#f7a01a]">
+                      <MapPin size={12} />
+                      {memory.location}
+                    </p>
+                    <p className="text-xs sm:text-sm text-stone-100 line-clamp-1 mt-0.5">
+                      Guests from {memory.guestFrom}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

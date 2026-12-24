@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Phone, Mail, Clock, Send, MessageCircle, CheckCircle2, AlertCircle } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../utils/config';
-import { tourData } from '../utils/data';
+import { tourData, guideProfile } from '../utils/data';
+import { DESTINATION_IMAGES } from '../utils/data/destinationImages';
+import { SafeImage } from '../components';
 import { validateInquiry, submitInquiry } from '../services/inquiryService';
 import usePageMeta from '../hooks/usePageMeta';
 
@@ -84,9 +86,9 @@ const ContactUs = () => {
       {/* Header Section */}
       <div className="relative h-[50vh] min-h-[450px] pt-24 flex items-center justify-center overflow-hidden mb-24">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/1920px-Sigiriya_%28141688197%29.jpeg" 
-            alt="Contact Us Background" 
+          <SafeImage
+            src={DESTINATION_IMAGES.sigiriya}
+            alt="Sigiriya Rock Fortress, Sri Lanka"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-[#0d1412]/60"></div>
@@ -109,6 +111,22 @@ const ContactUs = () => {
           
           {/* Contact Information & Cards */}
           <div className="w-full lg:w-1/3 space-y-8">
+            <div className="flex items-center gap-4 bg-[#faf8f4] border border-[#e7e2d8] rounded-2xl p-4">
+              <SafeImage
+                src={guideProfile.photo}
+                alt={guideProfile.name}
+                className="w-16 h-16 rounded-full object-cover border-2 border-[#0b7a5c] shrink-0"
+              />
+              <div>
+                <p className="font-serif font-bold text-lg text-[#16201c] leading-tight">
+                  Direct With {guideProfile.name}
+                </p>
+                <p className="text-sm text-[#4b5853] mt-0.5">
+                  No middlemen or call centers—chat straight with your local guide.
+                </p>
+              </div>
+            </div>
+
             <div>
               <h2 className="text-3xl font-serif font-bold text-[#16201c] mb-6">Let's Talk</h2>
               <p className="text-[#4b5853] mb-8 leading-relaxed">

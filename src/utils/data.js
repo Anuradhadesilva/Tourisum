@@ -26,3 +26,4 @@ export {
   localDishes,
   highwayFoodStops,
 } from './data/localFood';
+export { guideProfile, tourMemories } from './data/memories';

@@ -21,6 +21,8 @@ All notable changes to **SL Tours Sri Lanka (`Tourisum`)** are recorded here.
   - Created `/travel-guide` (`src/pages/TravelGuide.jsx`) with section jump-links, interactive food category filtering, deep-links to `/destination/:slug` safari guides, and `usePageMeta` SEO + JSON-LD.
   - Added `TravelGuidePreview` (`src/components/TravelGuidePreview.jsx`) to `Home.jsx` and wired **Travel Guide** navigation links in `Header.jsx` and `Footer.jsx`.
   - Added Vitest tests in `src/App.test.jsx` covering `/travel-guide` sections, safari guide links, and interactive food decoder filtering.
+  - Added **Wilpattu National Park** (`/destination/wilpattu`) with dedicated imagery and full destination guide data (20 curated guides total).
+  - Upgraded `AboutUs.jsx`, `Home.jsx`, and `ContactUs.jsx` with centralized `src/utils/data/memories.js` (`guideProfile`, `tourMemories`), trust stats, Private AC Vehicle showcase, interactive Tour Memory Lightbox, and "Direct With Lal" trust badge (eliminating remaining Wikimedia hero/gallery URLs).
 - **V2 Phase 2 (Smart Route Planner & Interactive Month/Coast Weather Guide):**
   - Added `src/utils/data/routes.js` (`routeBlueprints`, `tripVibes`) and `src/utils/data/seasons.js` (12-month `seasonGuide` covering South/West Dec–Apr vs. East Coast May–Sep), plus the 10-day **Grand Sri Lanka Explorer** tour (`category: "10-day"`) in `src/utils/data/tours.js`.
   - Created interactive `/plan-trip` (`PlanTrip.jsx`) where visitors select Days (`5 / 7 / 10`), Travel Month (`Jan–Dec`), and Vibe (`Relaxed / Adventure / Luxury / Family`) to view optimal loops, leg-by-leg drive times, monsoon coast swaps, clickable `PlaceDetailDrawer` stops, mistake warnings, and one-click prefilled WhatsApp handoff.

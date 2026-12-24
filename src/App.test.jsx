@@ -219,4 +219,19 @@ describe('App routing and core user flows', () => {
     expect(within(foodSection).getByRole('heading', { name: 'Sri Lankan Rice & Curry' })).toBeInTheDocument();
     expect(within(foodSection).queryByRole('heading', { name: 'Lamprais' })).not.toBeInTheDocument();
   });
+
+  it('renders /about with trust stats, vehicle section, and interactive tour memory lightbox', async () => {
+    const user = userEvent.setup();
+    renderAtRoute('/about');
+
+    expect(screen.getByRole('heading', { name: 'About SL Tours' })).toBeInTheDocument();
+    expect(screen.getByText('15+ Years')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Comfort, Safety & Freedom on Every Mile/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Real Moments on the Road' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Sigiriya Rock Fortress/i }));
+    expect(screen.getByRole('dialog', { name: 'Tour memory lightbox' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Close memory lightbox' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
 });
