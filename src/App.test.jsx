@@ -200,8 +200,10 @@ describe('App routing and core user flows', () => {
     );
 
     await user.click(screen.getByRole('tab', { name: /Culture, Coast & Poya/i }));
-    await user.click(screen.getByRole('button', { name: /Coastal Season Changes/i }));
-    expect(screen.getByRole('dialog', { name: /Coastal Season Changes/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Temple Dress Code & Buddha Photo Etiquette/i }));
+    expect(screen.getByRole('dialog', { name: /Temple Dress Code & Buddha Photo Etiquette/i })).toBeInTheDocument();
+    expect(screen.getByText('No Shorts, Mini Skirts or Bare Shoulders')).toBeInTheDocument();
+    expect(screen.getByText('No Photos in Restricted Sanctums')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Close guide details' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 

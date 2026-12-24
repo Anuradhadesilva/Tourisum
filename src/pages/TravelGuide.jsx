@@ -2,17 +2,21 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
+  Ban,
   Binoculars,
+  CameraOff,
   Car,
   Check,
   Clock,
   Compass,
   Flame,
+  Footprints,
   Info,
   Leaf,
   MapPin,
   MessageCircle,
   PhoneCall,
+  Shirt,
   Sparkles,
   TrainFront,
   Utensils,
@@ -47,6 +51,15 @@ const ROAD_FEEL_STYLES = {
   'Expressway · Fast': 'bg-[#0b7a5c] text-white',
   'Scenic Main Road': 'bg-[#0d1412]/85 text-[#f7a01a]',
   'Hill Country · Winding': 'bg-[#c87d14] text-white',
+};
+
+const VISUAL_RULE_ICONS = {
+  dress: Ban,
+  'camera-off': CameraOff,
+  ban: Ban,
+  footprints: Footprints,
+  shirt: Shirt,
+  check: Check,
 };
 
 const SAFARI_IMAGES = {
@@ -876,19 +889,67 @@ const TravelGuide = () => {
                 {selectedEssential.summary}
               </p>
 
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {selectedEssential.points.map((point, index) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-4 text-lg sm:text-xl text-[#16201c] leading-relaxed bg-[#faf8f4] p-6 rounded-2xl border border-[#e7e2d8]"
-                  >
-                    <span className="w-9 h-9 rounded-full bg-[#0b7a5c] text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      0{index + 1}
-                    </span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
+              {selectedEssential.visualRules ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {selectedEssential.visualRules.map((rule) => {
+                    const RuleIcon = VISUAL_RULE_ICONS[rule.icon] || Info;
+                    const isAvoid = rule.type === 'avoid';
+                    return (
+                      <div
+                        key={rule.label}
+                        className={`rounded-2xl p-6 border-2 ${
+                          isAvoid
+                            ? 'bg-[#fef2f2] border-[#fecaca]'
+                            : 'bg-[#f0fdf4] border-[#bbf7d0]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3 mb-3">
+                          <span
+                            className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                              isAvoid
+                                ? 'bg-[#b91c1c] text-white'
+                                : 'bg-[#0b7a5c] text-white'
+                            }`}
+                          >
+                            <RuleIcon size={22} />
+                          </span>
+                          <div>
+                            <span
+                              className={`inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1 ${
+                                isAvoid
+                                  ? 'bg-[#b91c1c]/12 text-[#991b1b]'
+                                  : 'bg-[#0b7a5c]/12 text-[#0b7a5c]'
+                              }`}
+                            >
+                              {isAvoid ? 'Not Allowed' : 'Respectful Practice'}
+                            </span>
+                            <h4 className="text-lg sm:text-xl font-serif font-bold text-[#16201c] leading-snug">
+                              {rule.label}
+                            </h4>
+                          </div>
+                        </div>
+                        <p className="text-base sm:text-lg text-[#4b5853] leading-relaxed">
+                          {rule.detail}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {selectedEssential.points.map((point, index) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-4 text-lg sm:text-xl text-[#16201c] leading-relaxed bg-[#faf8f4] p-6 rounded-2xl border border-[#e7e2d8]"
+                    >
+                      <span className="w-9 h-9 rounded-full bg-[#0b7a5c] text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        0{index + 1}
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         </div>

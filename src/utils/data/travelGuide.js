@@ -1,4 +1,4 @@
-import galViharaImg from '../../assets/wonders/polonnaruwa-gal-vihara.jpg';
+import templeEtiquetteImg from '../../assets/guide-temple-etiquette.svg';
 import hortonPlainsImg from '../../assets/wonders/nuwara-horton-plains.jpg';
 import arrivalEssentialsImg from '../../assets/guide-arrival-essentials.jpg';
 import { DESTINATION_IMAGES } from './destinationImages';
@@ -191,15 +191,53 @@ export const cultureAndEssentials = [
   {
     id: 'temple-etiquette',
     audience: 'All Travelers',
-    image: galViharaImg,
+    image: templeEtiquetteImg,
     title: 'Temple Dress Code & Buddha Photo Etiquette',
     summary:
-      'Buddhist temples, Hindu kovils, and sacred heritage sites like Sigiriya, Dambulla, and Kandy are living places of worship.',
+      'Buddhist temples, Hindu kovils, and sacred heritage sites like Kandy, Dambulla, Anuradhapura, and Polonnaruwa are active places of worship with strict dress and photography rules.',
+    visualRules: [
+      {
+        type: 'avoid',
+        icon: 'dress',
+        label: 'No Shorts, Mini Skirts or Bare Shoulders',
+        detail: 'Both men and women must cover shoulders and knees. Sleeveless tops, tank tops, and above-the-knee shorts are not permitted.',
+      },
+      {
+        type: 'avoid',
+        icon: 'camera-off',
+        label: 'No Back-Turned Selfies With Buddha',
+        detail: 'Never turn your back to a Buddha statue to take a selfie, and never pose beside or climb onto sacred statues.',
+      },
+      {
+        type: 'avoid',
+        icon: 'ban',
+        label: 'No Photos in Restricted Sanctums',
+        detail: 'Always obey "No Photography" signs (such as inner relic rooms and sensitive shrines) and keep camera flash turned OFF.',
+      },
+      {
+        type: 'avoid',
+        icon: 'footprints',
+        label: 'No Shoes, Hats or Caps Inside',
+        detail: 'Remove footwear and headwear before entering temple grounds. Carry a pair of dark socks for hot stone courtyards at midday.',
+      },
+      {
+        type: 'do',
+        icon: 'shirt',
+        label: 'Carry a Light Sarong or Shawl',
+        detail: 'Keep a breathable sarong or scarf in your daypack so you can cover shoulders or knees easily at any spontaneous temple stop.',
+      },
+      {
+        type: 'do',
+        icon: 'check',
+        label: 'Stay Quiet & Face Statues Respectfully',
+        detail: 'Lower your voice, avoid pointing your feet toward monks or shrines when seated, and ask your guide before photographing.',
+      },
+    ],
     points: [
       'Cover shoulders and knees (both men and women). Keep a light sarong or shawl in your daypack for spontaneous temple stops.',
       'Remove shoes and hats before entering sacred compounds—bring a pair of dark socks for hot stone courtyards at midday.',
       'Never turn your back to a Buddha statue for a selfie or pose beside it; facing the statue respectfully when photographing is expected.',
-      'Speak softly around shrines and avoid pointing your feet toward monks or statues when seated.',
+      'Respect "No Photography" zones inside inner shrines and always switch off camera flash near ancient murals.',
     ],
   },
   {

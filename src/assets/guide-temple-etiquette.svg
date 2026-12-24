@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1412" />
+      <stop offset="55%" stop-color="#142620" />
+      <stop offset="100%" stop-color="#0d1412" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#f7a01a" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#f7a01a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg)" />
+  <rect width="800" height="450" fill="url(#glow)" />
+
+  <!-- Subtle Sri Lankan Stupa Silhouette in Center Background -->
+  <g opacity="0.12" fill="#f7a01a">
+    <path d="M400 72 L408 112 L392 112 Z" />
+    <rect x="386" y="112" width="28" height="10" rx="2" />
+    <path d="M320 260 C320 175 352 122 400 122 C448 122 480 175 480 260 Z" />
+    <rect x="295" y="260" width="210" height="14" rx="4" />
+    <rect x="275" y="278" width="250" height="16" rx="4" />
+  </g>
+
+  <!-- Top Editorial Eyebrow -->
+  <text x="400" y="72" text-anchor="middle" fill="#f7a01a" font-family="Outfit, system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="4">
+    SACRED TEMPLE ETIQUETTE
+  </text>
+
+  <!-- 4 Clean Visual Rule Medallions -->
+  <!-- 1: No Shorts / Bare Shoulders -->
+  <g transform="translate(130, 220)">
+    <circle cx="0" cy="0" r="64" fill="#18221f" stroke="#ef4444" stroke-width="5" />
+    <!-- Shorts / Sleeveless icon -->
+    <path d="M-22 -28 L-10 -28 L-6 -20 L6 -20 L10 -28 L22 -28 L26 2 L16 2 L14 -10 L14 28 L4 28 L0 10 L-4 28 L-14 28 L-14 -10 L-16 2 L-26 2 Z" fill="#e7e2d8" />
+    <!-- Red Prohibition Slash -->
+    <line x1="-44" y1="-44" x2="44" y2="44" stroke="#ef4444" stroke-width="6" stroke-linecap="round" />
+    <text x="0" y="96" text-anchor="middle" fill="#ffffff" font-family="Outfit, system-ui, sans-serif" font-size="16" font-weight="700">NO SHORTS</text>
+    <text x="0" y="117" text-anchor="middle" fill="#a8a29e" font-family="Outfit, system-ui, sans-serif" font-size="13">Cover Knees &amp; Shoulders</text>
+  </g>
+
+  <!-- 2: No Buddha Selfies / Restricted Photos -->
+  <g transform="translate(310, 220)">
+    <circle cx="0" cy="0" r="64" fill="#18221f" stroke="#ef4444" stroke-width="5" />
+    <!-- Camera icon -->
+    <rect x="-28" y="-16" width="56" height="38" rx="7" fill="#e7e2d8" />
+    <path d="M-12 -16 L-7 -25 L7 -25 L12 -16 Z" fill="#e7e2d8" />
+    <circle cx="0" cy="3" r="11" fill="#18221f" stroke="#0d1412" stroke-width="3" />
+    <circle cx="18" cy="-7" r="3" fill="#18221f" />
+    <!-- Red Prohibition Slash -->
+    <line x1="-44" y1="-44" x2="44" y2="44" stroke="#ef4444" stroke-width="6" stroke-linecap="round" />
+    <text x="0" y="96" text-anchor="middle" fill="#ffffff" font-family="Outfit, system-ui, sans-serif" font-size="16" font-weight="700">NO PHOTOS</text>
+    <text x="0" y="117" text-anchor="middle" fill="#a8a29e" font-family="Outfit, system-ui, sans-serif" font-size="13">No Selfies / Restricted Zones</text>
+  </g>
+
+  <!-- 3: No Shoes or Hats -->
+  <g transform="translate(490, 220)">
+    <circle cx="0" cy="0" r="64" fill="#18221f" stroke="#ef4444" stroke-width="5" />
+    <!-- Shoe silhouette -->
+    <path d="M-30 14 L-30 4 C-30 -2 -24 -4 -18 -4 L-10 -18 L2 -14 L8 -4 C18 -2 30 2 32 10 L32 18 L-30 18 Z" fill="#e7e2d8" />
+    <rect x="-30" y="18" width="62" height="5" rx="2" fill="#a8a29e" />
+    <!-- Red Prohibition Slash -->
+    <line x1="-44" y1="-44" x2="44" y2="44" stroke="#ef4444" stroke-width="6" stroke-linecap="round" />
+    <text x="0" y="96" text-anchor="middle" fill="#ffffff" font-family="Outfit, system-ui, sans-serif" font-size="16" font-weight="700">NO SHOES</text>
+    <text x="0" y="117" text-anchor="middle" fill="#a8a29e" font-family="Outfit, system-ui, sans-serif" font-size="13">Remove Footwear &amp; Hats</text>
+  </g>
+
+  <!-- 4: Respectful Modest Dress (DO) -->
+  <g transform="translate(670, 220)">
+    <circle cx="0" cy="0" r="64" fill="#0b7a5c" stroke="#f7a01a" stroke-width="4" />
+    <!-- Checkmark -->
+    <path d="M-24 2 L-7 19 L26 -18" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="0" y="96" text-anchor="middle" fill="#f7a01a" font-family="Outfit, system-ui, sans-serif" font-size="16" font-weight="700">MODEST COVER</text>
+    <text x="0" y="117" text-anchor="middle" fill="#a8a29e" font-family="Outfit, system-ui, sans-serif" font-size="13">Sarong, Shawl &amp; Socks</text>
+  </g>
+
+  <!-- Subtle bottom border accent -->
+  <rect x="320" y="388" width="160" height="3" rx="1.5" fill="#f7a01a" opacity="0.5" />
+</svg>
