@@ -289,28 +289,47 @@ const DestinationGuide = () => {
             </div>
 
             {/* Active Wonder Card */}
-            <div className="lg:col-span-7 bg-white rounded-3xl p-8 border border-[#e7e2d8] shadow-sm">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b7a5c] bg-[#0b7a5c]/10 px-3.5 py-1.5 rounded-full mb-4">
-                <BookOpen size={14} /> Wonder 0{safeWonderIndex + 1} of 0
-                {destination.wonders.length}
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#16201c] mb-2">
-                {activeWonder.title}
-              </h3>
-              <p className="text-sm font-semibold text-[#c87d14] uppercase tracking-wider mb-5">
-                {activeWonder.subtitle}
-              </p>
-              <p className="text-base sm:text-lg text-[#4b5853] leading-relaxed mb-6">
-                {activeWonder.detail}
-              </p>
-
-              <div className="bg-[#faf8f4] border border-[#e7e2d8] rounded-2xl p-6">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#c87d14] mb-2">
-                  <Sparkles size={15} /> Did You Know?
+            <div className="lg:col-span-7 bg-white rounded-3xl overflow-hidden border border-[#e7e2d8] shadow-sm">
+              {activeWonder.image && (
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <SafeImage
+                    src={activeWonder.image}
+                    alt={activeWonder.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d1412]/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white bg-[#0d1412]/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+                    <BookOpen size={14} className="text-[#f7a01a]" /> Wonder 0
+                    {safeWonderIndex + 1} of 0{destination.wonders.length}
+                  </div>
                 </div>
-                <p className="text-base text-[#16201c] leading-relaxed font-medium">
-                  {activeWonder.didYouKnow}
+              )}
+
+              <div className="p-8">
+                {!activeWonder.image && (
+                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b7a5c] bg-[#0b7a5c]/10 px-3.5 py-1.5 rounded-full mb-4">
+                    <BookOpen size={14} /> Wonder 0{safeWonderIndex + 1} of 0
+                    {destination.wonders.length}
+                  </div>
+                )}
+                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#16201c] mb-2">
+                  {activeWonder.title}
+                </h3>
+                <p className="text-sm font-semibold text-[#c87d14] uppercase tracking-wider mb-5">
+                  {activeWonder.subtitle}
                 </p>
+                <p className="text-base sm:text-lg text-[#4b5853] leading-relaxed mb-6">
+                  {activeWonder.detail}
+                </p>
+
+                <div className="bg-[#faf8f4] border border-[#e7e2d8] rounded-2xl p-6">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#c87d14] mb-2">
+                    <Sparkles size={15} /> Did You Know?
+                  </div>
+                  <p className="text-base text-[#16201c] leading-relaxed font-medium">
+                    {activeWonder.didYouKnow}
+                  </p>
+                </div>
               </div>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import { DESTINATION_IMAGES } from './destinationImages';
+import { WONDER_IMAGES } from './wonderImages';
 
 export const destinationCategories = [
   { id: 'all', label: 'All Destinations' },
@@ -43,6 +44,7 @@ export const destinations = [
       {
         title: 'The Hydraulic Water Gardens',
         subtitle: '5th-Century Gravity Fountains',
+        image: WONDER_IMAGES.sigiriyaWaterGardens,
         detail:
           'Walk through symmetrical pools, moats, and terraced pavilions engineered 1,500 years ago to cool the desert air and channel rainwater across the royal complex.',
         didYouKnow:
@@ -51,6 +53,7 @@ export const destinations = [
       {
         title: 'The Sigiriya Frescoes',
         subtitle: 'Celestial Maidens in Rock',
+        image: WONDER_IMAGES.sigiriyaFrescoes,
         detail:
           'Climb a spiral staircase to a sheltered cliff pocket holding vivid earth-pigment portraits of flower-bearing royal maidens painted directly onto lime plaster.',
         didYouKnow:
@@ -59,6 +62,7 @@ export const destinations = [
       {
         title: 'The Mirror Wall & Ancient Graffiti',
         subtitle: '1,200-Year-Old Guestbook',
+        image: WONDER_IMAGES.sigiriyaMirrorWall,
         detail:
           'Originally coated in egg white, beeswax, and lime until it shone like glass, the Mirror Wall carries over 685 poems scratched by ancient visitors between the 7th and 11th centuries.',
         didYouKnow:
@@ -67,6 +71,7 @@ export const destinations = [
       {
         title: 'The Colossal Lion’s Paws',
         subtitle: 'Gateway to the Sky Citadel',
+        image: WONDER_IMAGES.sigiriyaLionsPaw,
         detail:
           'At the northern terrace, visitors once climbed straight through the open jaws of a giant brick-and-plaster lion—giving Sigiriya ("Sinha-giri" or Lion Rock) its name.',
         didYouKnow:
@@ -75,6 +80,7 @@ export const destinations = [
       {
         title: 'The Summit Sky Palace',
         subtitle: 'Royal Pool & 360° Horizon',
+        image: WONDER_IMAGES.sigiriyaSummit,
         detail:
           'At the top lies a 1.6-hectare terraced palace with a sunken bathing pool carved directly into solid granite and uninterrupted views across misty central Sri Lanka.',
         didYouKnow:
@@ -173,6 +179,7 @@ export const destinations = [
       {
         title: 'Nine Arches Bridge (Demodara)',
         subtitle: 'Iconic Stone Railway Viaduct',
+        image: DESTINATION_IMAGES.ella,
         detail:
           'Standing 24 meters high amid dense jungle and tea slopes, this curving nine-span stone bridge is one of Asia’s most photographed railway landmarks.',
         didYouKnow:
@@ -181,6 +188,7 @@ export const destinations = [
       {
         title: 'The Blue Hill-Country Train',
         subtitle: 'One of the World’s Greatest Rail Journeys',
+        image: WONDER_IMAGES.ellaBlueTrain,
         detail:
           'Glide past emerald tea pluckers, waterfalls, and mountain tunnels between Nanu Oya and Ella with open doorways and crisp highland air.',
         didYouKnow:
@@ -189,6 +197,7 @@ export const destinations = [
       {
         title: 'Little Adam’s Peak',
         subtitle: 'Effortless 360° Ridge Hike',
+        image: WONDER_IMAGES.ellaLittleAdamsPeak,
         detail:
           'An accessible 45-minute trail winding through lush tea estates to a dramatic twin-summit ridge looking straight across Ella Gap.',
         didYouKnow:
@@ -282,6 +291,7 @@ export const destinations = [
       {
         title: 'The Sri Lankan Leopard',
         subtitle: 'Island Apex Predator',
+        image: DESTINATION_IMAGES.yala,
         detail:
           'Block 1 of Yala boasts one of the highest leopard concentrations in the world, especially active during early sunrise and late afternoon.',
         didYouKnow:
@@ -290,6 +300,7 @@ export const destinations = [
       {
         title: 'Wild Elephants & Sloth Bears',
         subtitle: 'Sri Lanka’s Big Four',
+        image: WONDER_IMAGES.yalaElephantsSlothBear,
         detail:
           'Alongside leopards, spot herds of Asian elephants bathing in lagoons, shaggy sloth bears foraging for palu berries (May–July), and massive mugger crocodiles.',
         didYouKnow:
@@ -298,6 +309,7 @@ export const destinations = [
       {
         title: 'Wild Coastal Dunes & Lagoons',
         subtitle: 'Where Safari Meets the Sea',
+        image: WONDER_IMAGES.yalaCoastalDunes,
         detail:
           'Few national parks on Earth combine big-cat bush tracks with untouched golden Indian Ocean beaches inside the same reserve.',
         didYouKnow:
@@ -391,6 +403,7 @@ export const destinations = [
       {
         title: 'Blue Whale & Dolphin Watching Cruise',
         subtitle: 'Ocean Giants Off Mirissa Harbor',
+        image: WONDER_IMAGES.mirissaWhales,
         detail:
           'Arrive at Mirissa Harbor before 6:30 AM (check-in by 6:00–6:15 AM) to board licensed ethical boats spotting blue whales, Bryde’s whales, and pods of acrobatic spinner dolphins.',
         didYouKnow:
@@ -399,6 +412,7 @@ export const destinations = [
       {
         title: 'Coconut Tree Hill',
         subtitle: 'Iconic Red-Cliff Palm Grove',
+        image: DESTINATION_IMAGES.mirissa,
         detail:
           'A dramatic red-earth headland crowned with leaning coconut palms jutting straight into turquoise Indian Ocean surf.',
         didYouKnow:
@@ -407,6 +421,7 @@ export const destinations = [
       {
         title: 'Secret Beach & Parrot Rock',
         subtitle: 'Hidden Coves & Sunset Views',
+        image: WONDER_IMAGES.mirissaSecretBeach,
         detail:
           'Tucked behind palm groves, Secret Beach offers calm natural rock pools for swimming, while Parrot Rock gives panoramic sunset views over the bay.',
         didYouKnow:
@@ -502,6 +517,7 @@ export const destinations = [
       {
         title: 'Temple of the Sacred Tooth Relic',
         subtitle: 'UNESCO Sacred Sanctuary',
+        image: DESTINATION_IMAGES.kandy,
         detail:
           'Step inside gilded wooden halls decorated with intricate Kandyan carvings during the evocative evening Thevava drumming ritual.',
         didYouKnow:
@@ -510,6 +526,7 @@ export const destinations = [
       {
         title: 'Peradeniya Royal Botanical Gardens',
         subtitle: '4,000+ Tropical Plant Species',
+        image: WONDER_IMAGES.kandyBotanicalGardens,
         detail:
           'Wander beneath soaring avenues of royal palms, an orchid house, spice groves, and a giant Javan fig tree spanning 1,800 square meters.',
         didYouKnow:
@@ -518,6 +535,7 @@ export const destinations = [
       {
         title: 'Kandy Lake & Arthur’s Seat Viewpoint',
         subtitle: 'Twilight Walk Above the City',
+        image: WONDER_IMAGES.kandyLakeViewpoint,
         detail:
           'Stroll the shaded lakeside promenade built by Sri Lanka’s last king in 1807, then gaze over the golden temple roof from Arthur’s Seat.',
         didYouKnow:
@@ -611,6 +629,7 @@ export const destinations = [
       {
         title: 'Galle Lighthouse & Utrecht Bastion',
         subtitle: 'Sri Lanka’s Most Photographed Coastline',
+        image: DESTINATION_IMAGES.galleFort,
         detail:
           'Framed by swaying palms and turquoise surf, the gleaming white 26-meter lighthouse stands guard over the fort’s southeastern rampart.',
         didYouKnow:
@@ -619,6 +638,7 @@ export const destinations = [
       {
         title: 'Pedlar Street & Cobblestone Lanes',
         subtitle: 'Boutiques, Gelato & Colonial Mansions',
+        image: WONDER_IMAGES.gallePedlarStreet,
         detail:
           'Stroll car-free lanes lined with Dutch-period archways, independent bookstores, Ceylon tea bars, and restored heritage villas.',
         didYouKnow:
@@ -627,6 +647,7 @@ export const destinations = [
       {
         title: 'Flag Rock Sunset Walk',
         subtitle: 'Golden Hour on the Ramparts',
+        image: WONDER_IMAGES.galleFlagRock,
         detail:
           'Join locals flying kites along the ocean wall as golden light washes over the bastions and daring local cliff-divers leap into the waves.',
         didYouKnow:
@@ -720,6 +741,7 @@ export const destinations = [
       {
         title: 'Working Ceylon Tea Estates',
         subtitle: 'From Leaf to Teacup',
+        image: DESTINATION_IMAGES.nuwaraEliya,
         detail:
           'Walk through bright green tea bushes, see authentic 19th-century rolling machines at work, and sip delicate Silver Tips tea overlooking the hills.',
         didYouKnow:
@@ -728,6 +750,7 @@ export const destinations = [
       {
         title: 'Horton Plains & World’s End',
         subtitle: '880-Meter Sheer Cliff Drop',
+        image: WONDER_IMAGES.nuwaraHortonPlains,
         detail:
           'Trek a 9 km loop across misty highland grasslands to a breathtaking cliff edge plunging almost vertically toward the southern plains.',
         didYouKnow:
@@ -736,6 +759,7 @@ export const destinations = [
       {
         title: 'Gregory Lake & Tudor Post Office',
         subtitle: 'Little England Heritage Charm',
+        image: WONDER_IMAGES.nuwaraGregoryLake,
         detail:
           'Enjoy a misty lakeside stroll or high tea on a colonial veranda after mailing a postcard from the iconic 1894 red-brick post office.',
         didYouKnow:
@@ -829,6 +853,7 @@ export const destinations = [
       {
         title: 'Gal Vihara Rock Temple',
         subtitle: 'Masterpiece of Granite Sculpture',
+        image: WONDER_IMAGES.polonnaruwaGalVihara,
         detail:
           'Stand in awe before a 14-meter reclining Buddha and towering standing and seated figures chiseled from a single striated granite boulder.',
         didYouKnow:
@@ -837,6 +862,7 @@ export const destinations = [
       {
         title: 'The Vatadage Circular Relic House',
         subtitle: 'Intricate Moonstones & Guardstones',
+        image: WONDER_IMAGES.polonnaruwaVatadage,
         detail:
           'An exquisitely carved circular stone shrine with four directional staircases guarded by finely chiseled dwarves and floral moonstones.',
         didYouKnow:
@@ -938,6 +964,7 @@ export const destinations = [
       {
         title: 'Cave of the Great Kings (Cave 2)',
         subtitle: 'The Largest & Most Breathtaking Cavern',
+        image: WONDER_IMAGES.dambullaCave2,
         detail:
           'Measuring 52 meters wide, Cave 2 holds 56 statues beneath an awe-inspiring ceiling painted with over 1,500 miniature Buddha figures.',
         didYouKnow:
@@ -946,6 +973,7 @@ export const destinations = [
       {
         title: 'Cave of the Divine King (Cave 1)',
         subtitle: '14-Meter Rock-Cut Reclining Buddha',
+        image: WONDER_IMAGES.dambullaCave1,
         detail:
           'Carved directly from solid granite, this serene 14-meter reclining Buddha fills almost the entire length of the first sanctuary.',
         didYouKnow:
@@ -954,6 +982,7 @@ export const destinations = [
       {
         title: 'The Rock Terrace Panorama',
         subtitle: 'Views Across the Cultural Triangle',
+        image: WONDER_IMAGES.dambullaTerrace,
         detail:
           'After a scenic 15-minute uphill stone walk, the whitewashed courtyard opens onto sweeping views of jungle plains and Sigiriya Rock in the distance.',
         didYouKnow:
@@ -1047,6 +1076,7 @@ export const destinations = [
       {
         title: 'Main Point & Peanut Farm',
         subtitle: 'Legendary Right-Hand Point Breaks',
+        image: WONDER_IMAGES.arugamMainPoint,
         detail:
           'Ride long, forgiving waves at Baby Point or Peanut Farm—or watch pro surfers carve glassy morning barrels at Main Point.',
         didYouKnow:
@@ -1055,6 +1085,7 @@ export const destinations = [
       {
         title: 'Pottuvil Lagoon Mangrove Safari',
         subtitle: 'Wild Elephants by Wooden Canoe',
+        image: WONDER_IMAGES.arugamPottuvilLagoon,
         detail:
           'Glide silently by paddle boat at sunrise through mirror-still mangroves where wild elephants come to drink and feed.',
         didYouKnow:
@@ -1063,6 +1094,7 @@ export const destinations = [
       {
         title: 'Elephant Rock Sunset Climb',
         subtitle: 'Golden Views Over Beach & Jungle',
+        image: WONDER_IMAGES.arugamElephantRock,
         detail:
           'A short, easy scramble up a coastal granite boulder offering 360-degree views of crashing surf on one side and wild jungle lakes on the other.',
         didYouKnow:
@@ -1156,6 +1188,7 @@ export const destinations = [
       {
         title: 'The Great Elephant Gathering',
         subtitle: 'Hundreds of Wild Asian Elephants',
+        image: DESTINATION_IMAGES.minneriya,
         detail:
           'Watch multi-generational elephant matriarchs, playful baby calves, and lone tuskers grazing peacefully against golden lake horizons.',
         didYouKnow:
@@ -1164,6 +1197,7 @@ export const destinations = [
       {
         title: 'Lakeside Birdlife & Spotted Deer',
         subtitle: 'Pelicans, Eagles & Sambar',
+        image: WONDER_IMAGES.minneriyaBirdlife,
         detail:
           'Alongside elephants, the ancient lake attracts flocks of spot-billed pelicans, painted storks, white-bellied sea eagles, and Sri Lankan spotted deer.',
         didYouKnow:
@@ -1172,6 +1206,7 @@ export const destinations = [
       {
         title: 'Smart Park Switching (Minneriya vs. Kaudulla)',
         subtitle: 'Local Insider Advantage',
+        image: WONDER_IMAGES.minneriyaJeepSafari,
         detail:
           'Elephants follow fresh grass across a connected corridor—your local guide checks morning ranger reports to take you to the exact park with the biggest herds.',
         didYouKnow:
@@ -1265,6 +1300,7 @@ export const destinations = [
       {
         title: 'Pigeon Island National Park',
         subtitle: 'Coral Reefs, Turtles & Reef Sharks',
+        image: WONDER_IMAGES.trincoPigeonIsland,
         detail:
           'A 10-minute boat ride off Nilaveli Beach brings you to crystalline coral gardens inhabited by hawksbill sea turtles and harmless blacktip reef sharks.',
         didYouKnow:
@@ -1273,6 +1309,7 @@ export const destinations = [
       {
         title: 'Koneswaram Temple & Swami Rock',
         subtitle: 'Sacred Cliffside Sanctuary',
+        image: WONDER_IMAGES.trincoKoneswaram,
         detail:
           'Walk through historic Fort Frederick past grazing spotted deer up to this vibrant cliffside temple plunging 130 meters into deep blue water.',
         didYouKnow:
@@ -1281,6 +1318,7 @@ export const destinations = [
       {
         title: 'Nilaveli & Uppuveli Beaches',
         subtitle: 'Miles of Calm White Sand',
+        image: WONDER_IMAGES.trincoNilaveli,
         detail:
           'Unwind along wide, uncrowded pale-gold shores with gentle turquoise water, fresh grilled lagoon prawns, and peaceful sunrises.',
         didYouKnow:
@@ -1374,6 +1412,7 @@ export const destinations = [
       {
         title: 'Emerald Mangrove Boat Tunnels',
         subtitle: 'Serene Lagoon Wildlife Cruise',
+        image: DESTINATION_IMAGES.maduRiver,
         detail:
           'Drift quietly beneath intertwined mangrove canopies spotting colorful kingfishers, Brahminy kites, monkeys, and basking water monitors.',
         didYouKnow:
@@ -1382,6 +1421,7 @@ export const destinations = [
       {
         title: 'Cinnamon Island Live Demonstration',
         subtitle: 'From Tree Branch to Fragrant Quills',
+        image: WONDER_IMAGES.maduCinnamonIsland,
         detail:
           'Watch fourth-generation islanders strip, roll, and sun-dry pure Ceylon cinnamon quills while sipping freshly brewed cinnamon tea.',
         didYouKnow:
@@ -1390,6 +1430,7 @@ export const destinations = [
       {
         title: 'Kosgoda Sea Turtle Hatchery',
         subtitle: 'Protecting Five Endangered Species',
+        image: WONDER_IMAGES.kosgodaTurtleHatchery,
         detail:
           'Just 15 minutes away, learn how local conservationists protect endangered green, hawksbill, and olive ridley turtle eggs and rehabilitate injured sea turtles.',
         didYouKnow:
@@ -1483,6 +1524,7 @@ export const destinations = [
       {
         title: 'Kelani River White-Water Rafting',
         subtitle: '5 km of Grade 2–3 Tropical Rapids',
+        image: WONDER_IMAGES.kitulgalaRafting,
         detail:
           'Paddle through exhilarating boulder-strewn rapids surrounded by towering jungle cliffs, followed by a refreshing float in a calm emerald river pool.',
         didYouKnow:
@@ -1491,6 +1533,7 @@ export const destinations = [
       {
         title: 'Confidence Jump & Waterfall Canyoning',
         subtitle: 'Natural Rock Slides in Makandawa Forest',
+        image: WONDER_IMAGES.kitulgalaCanyoning,
         detail:
           'Slide down smooth jungle rock pools and swim beneath hidden forest waterfalls inside the Makandawa rainforest reserve.',
         didYouKnow:
@@ -1499,6 +1542,7 @@ export const destinations = [
       {
         title: 'Zero-Detour En-Route Stop',
         subtitle: 'Right Between Airport & Hill Country',
+        image: WONDER_IMAGES.kitulgalaRiverValley,
         detail:
           'Sitting directly on the scenic Hatton–Nuwara Eliya corridor, Kitulgala breaks up the mountain drive with a 2-hour burst of rainforest energy.',
         didYouKnow:
@@ -1537,10 +1581,10 @@ export const destinations = [
         note: 'Freshen up and continue seamlessly into Nuwara Eliya’s misty tea hills.',
       },
     ],
-    image: DESTINATION_IMAGES.ella,
+    image: DESTINATION_IMAGES.kitulgala,
     gallery: [
       {
-        url: DESTINATION_IMAGES.ella,
+        url: DESTINATION_IMAGES.kitulgala,
         caption: 'Lush emerald hill-country rainforest leading into Sri Lanka’s highlands',
       },
       {
@@ -1646,10 +1690,10 @@ export const destinations = [
         note: 'Return south for golden hour along the Dutch lighthouse walls and colonial cafes.',
       },
     ],
-    image: DESTINATION_IMAGES.galleFort,
+    image: DESTINATION_IMAGES.meetiyagoda,
     gallery: [
       {
-        url: DESTINATION_IMAGES.galleFort,
+        url: DESTINATION_IMAGES.meetiyagoda,
         caption: 'Southern coastal heritage region linking Meetiyagoda and Galle Fort',
       },
       {
@@ -1701,6 +1745,7 @@ export const destinations = [
       {
         title: 'Hiriketiya Horseshoe Surf Bay',
         subtitle: 'Gentle Waves & Beachfront Cafes',
+        image: WONDER_IMAGES.hiriketiyaSurfBay,
         detail:
           'Rent a longboard right on the sand for forgiving beginner waves in the morning, then relax beneath leaning palms with fresh smoothie bowls and specialty coffee.',
         didYouKnow:
@@ -1709,6 +1754,7 @@ export const destinations = [
       {
         title: 'Blue Beach Island Sandbar (Nilwella)',
         subtitle: 'Walk Across Turquoise Water',
+        image: WONDER_IMAGES.hiriketiyaBlueBeach,
         detail:
           'Stroll across a narrow golden sandbar straight onto a lush private-feeling islet ideal for swimming, snorkeling, and drone-worthy coastal views.',
         didYouKnow:
@@ -1717,6 +1763,7 @@ export const destinations = [
       {
         title: 'Hummanaya Blow Hole',
         subtitle: 'Sri Lanka’s Natural Ocean Geyser',
+        image: WONDER_IMAGES.hiriketiyaHummanaya,
         detail:
           'Just 15 minutes from Hiriketiya, ocean swells surge through a narrow coastal rock cleft and shoot plumes of sea spray up to 25 meters into the sky.',
         didYouKnow:
@@ -1755,10 +1802,10 @@ export const destinations = [
         note: 'Watch golden twilight wash over the horseshoe bay with freshly grilled seafood.',
       },
     ],
-    image: DESTINATION_IMAGES.mirissa,
+    image: DESTINATION_IMAGES.hiriketiya,
     gallery: [
       {
-        url: DESTINATION_IMAGES.mirissa,
+        url: DESTINATION_IMAGES.hiriketiya,
         caption: 'Palm-fringed turquoise southern bays along the Hiriketiya & Mirissa coast',
       },
       {
@@ -1810,6 +1857,7 @@ export const destinations = [
       {
         title: 'Unawatuna & Dalawella Turtle Lagoon',
         subtitle: 'Reef-Sheltered Swimming & Wild Turtles',
+        image: WONDER_IMAGES.unawatunaTurtleLagoon,
         detail:
           'Wading into crystal-clear lagoon water at Dalawella often rewards swimmers with calm, close-up views of wild sea turtles grazing on seagrass.',
         didYouKnow:
@@ -1818,6 +1866,7 @@ export const destinations = [
       {
         title: 'Kabalana Beach ("The Rock")',
         subtitle: 'Wide Golden Sand & Iconic Surf',
+        image: WONDER_IMAGES.kabalanaSurf,
         detail:
           'Stretching for nearly two kilometers in Ahangama, Kabalana offers clean sandy-bottom waves for learners and an exhilarating outer reef break for experienced surfers.',
         didYouKnow:
@@ -1826,6 +1875,7 @@ export const destinations = [
       {
         title: 'Japanese Peace Pagoda & Jungle Beach',
         subtitle: 'Panoramic Bay Views Above Unawatuna',
+        image: WONDER_IMAGES.unawatunaPeacePagoda,
         detail:
           'Visit the serene white stupa perched atop Rumassala Hill for sweeping views straight across the bay to Galle Fort, then dip into sheltered Jungle Beach below.',
         didYouKnow:
@@ -1864,10 +1914,10 @@ export const destinations = [
         note: 'Take in panoramic bay views before strolling the UNESCO ramparts 15 minutes away.',
       },
     ],
-    image: DESTINATION_IMAGES.galleFort,
+    image: DESTINATION_IMAGES.unawatunaKabalana,
     gallery: [
       {
-        url: DESTINATION_IMAGES.galleFort,
+        url: DESTINATION_IMAGES.unawatunaKabalana,
         caption: 'Historic Galle Fort sitting just 15 minutes across the bay from Unawatuna',
       },
       {
@@ -1919,6 +1969,7 @@ export const destinations = [
       {
         title: 'Bentota Golden Peninsula Beach',
         subtitle: 'Miles of Wide Uncrowded Sand',
+        image: WONDER_IMAGES.bentotaPeninsula,
         detail:
           'Unlike smaller coves further south, Bentota stretches wide and open—ideal for long sunrise walks, family beach days, and tranquil resort pools.',
         didYouKnow:
@@ -1927,6 +1978,7 @@ export const destinations = [
       {
         title: 'Bentota River Water Sports & Boat Safari',
         subtitle: 'Jet Skiing, Tubing & Mangrove Wildlife',
+        image: WONDER_IMAGES.bentotaWaterSports,
         detail:
           'Sri Lanka’s #1 hub for safe river water sports alongside peaceful boat cruises spotting crocodiles, monitor lizards, and tropical kingfishers.',
         didYouKnow:
@@ -1935,6 +1987,7 @@ export const destinations = [
       {
         title: 'Lunuganga Estate & Brief Garden',
         subtitle: 'Masterpieces of Tropical Landscape Design',
+        image: WONDER_IMAGES.bentotaLunuganga,
         detail:
           'Wander through Geoffrey Bawa’s enchanting lakeside sculptures, pavilions, and lush terraced gardens tucked just inland from the beach.',
         didYouKnow:
@@ -1973,10 +2026,10 @@ export const destinations = [
         note: 'Watch golden sunset skies over the wide Bentota shoreline before dinner.',
       },
     ],
-    image: DESTINATION_IMAGES.trincomalee,
+    image: DESTINATION_IMAGES.bentota,
     gallery: [
       {
-        url: DESTINATION_IMAGES.trincomalee,
+        url: DESTINATION_IMAGES.bentota,
         caption: 'Wide golden sands and calm tropical shores along Sri Lanka’s resort coast',
       },
       {
@@ -2028,6 +2081,7 @@ export const destinations = [
       {
         title: 'Open Savanna Elephant Herds',
         subtitle: '99% Sighting Reliability Year-Round',
+        image: WONDER_IMAGES.udawalaweElephants,
         detail:
           'Unlike dense jungle parks where animals hide in thick brush, Udawalawe’s wide open grasslands let you watch entire elephant families, playful calves, and lone bulls with crystal-clear visibility.',
         didYouKnow:
@@ -2036,6 +2090,7 @@ export const destinations = [
       {
         title: 'Udawalawe Elephant Transit Home',
         subtitle: 'Ethical Wildlife Rehabilitation',
+        image: WONDER_IMAGES.udawalaweTransitHome,
         detail:
           'Watch orphaned elephant calves charge enthusiastically down to the milk-feeding shelter at scheduled public viewing times (9:00 AM, 12:00 PM, 3:00 PM, 6:00 PM) from a respectful observation platform.',
         didYouKnow:
@@ -2044,6 +2099,7 @@ export const destinations = [
       {
         title: 'Raptors, Crocodiles & Water Buffalo',
         subtitle: 'Rich Open-Country Birdlife',
+        image: WONDER_IMAGES.udawalaweBirdlife,
         detail:
           'Spot crested serpent eagles, changeable hawk-eagles, golden jackals, mugger crocodiles, and vibrant flocks of bee-eaters perched along dead tree silhouettes.',
         didYouKnow:
@@ -2082,10 +2138,10 @@ export const destinations = [
         note: 'Arrive in Mirissa, Hiriketiya, or Galle Fort in time for a relaxed oceanfront lunch.',
       },
     ],
-    image: DESTINATION_IMAGES.minneriya,
+    image: DESTINATION_IMAGES.udawalawe,
     gallery: [
       {
-        url: DESTINATION_IMAGES.minneriya,
+        url: DESTINATION_IMAGES.udawalawe,
         caption: 'Wild Asian elephant herds thriving across Sri Lanka’s protected grasslands',
       },
       {

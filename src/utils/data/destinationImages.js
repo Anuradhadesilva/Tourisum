@@ -12,6 +12,12 @@ import minneriyaImg from '../../assets/destinations/minneriya.jpg';
 import trincomaleeImg from '../../assets/destinations/trincomalee.jpg';
 import colomboImg from '../../assets/destinations/colombo.jpg';
 import maduRiverImg from '../../assets/destinations/madu-river.jpg';
+import kitulgalaImg from '../../assets/destinations/kitulgala.jpg';
+import meetiyagodaImg from '../../assets/destinations/meetiyagoda.jpg';
+import hiriketiyaImg from '../../assets/destinations/hiriketiya.jpg';
+import unawatunaKabalanaImg from '../../assets/destinations/unawatuna-kabalana.jpg';
+import bentotaImg from '../../assets/destinations/bentota.jpg';
+import udawalaweImg from '../../assets/destinations/udawalawe.jpg';
 
 export const DESTINATION_IMAGES = {
   sigiriya: sigiriyaImg,
@@ -28,4 +34,10 @@ export const DESTINATION_IMAGES = {
   trincomalee: trincomaleeImg,
   colombo: colomboImg,
   maduRiver: maduRiverImg,
+  kitulgala: kitulgalaImg,
+  meetiyagoda: meetiyagodaImg,
+  hiriketiya: hiriketiyaImg,
+  unawatunaKabalana: unawatunaKabalanaImg,
+  bentota: bentotaImg,
+  udawalawe: udawalaweImg,
 };

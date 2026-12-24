@@ -39,7 +39,7 @@ All tour packages, destination guides, route blueprints, season weather data, st
 | `history` | `string` | **Phase 1** | Engaging historical summary & local legend written for foreign visitors |
 | `pullQuote` | `string` | **Phase 1** | Editorial pull-quote highlighting the majesty of the destination |
 | `storyChapters` | `Array<{ era: string, title: string, body: string }>` | **Phase 1** | 3-chapter narrative history timeline |
-| `wonders` | `Array<{ title: string, subtitle: string, detail: string, didYouKnow: string }>` | **Phase 1** | Interactive Must-See Wonders cards with educational "Did You Know?" facts |
+| `wonders` | `Array<{ title: string, subtitle: string, detail: string, didYouKnow: string, image?: string }>` | **Phase 1** | Interactive Must-See Wonders cards with educational "Did You Know?" facts and optional dedicated photo |
 | `beforeYouGo` | `{ difficulty: string, dressAndPack: string, driveTimes: string, bestSeason: string }` | **Phase 1** | Practical tourist cheat sheet (no hardcoded ticket prices) |
 | `doList` | `string[]` | **Phase 1** | Local insider recommendations |
 | `avoidList` | `string[]` | **Phase 1** | Common tourist mistakes to avoid |
