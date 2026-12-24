@@ -1,5 +1,6 @@
-import dambullaCaveImg from '../../assets/wonders/dambulla-cave-1.jpg';
+import galViharaImg from '../../assets/wonders/polonnaruwa-gal-vihara.jpg';
 import hortonPlainsImg from '../../assets/wonders/nuwara-horton-plains.jpg';
+import arrivalEssentialsImg from '../../assets/guide-arrival-essentials.jpg';
 import { DESTINATION_IMAGES } from './destinationImages';
 
 export const driveHubFilters = [
@@ -190,7 +191,7 @@ export const cultureAndEssentials = [
   {
     id: 'temple-etiquette',
     audience: 'All Travelers',
-    image: dambullaCaveImg,
+    image: galViharaImg,
     title: 'Temple Dress Code & Buddha Photo Etiquette',
     summary:
       'Buddhist temples, Hindu kovils, and sacred heritage sites like Sigiriya, Dambulla, and Kandy are living places of worship.',
@@ -246,7 +247,7 @@ export const cultureAndEssentials = [
   {
     id: 'arrival-essentials',
     audience: 'International & Road-Trip',
-    image: DESTINATION_IMAGES.colombo,
+    image: arrivalEssentialsImg,
     title: 'Visa (ETA), Airport SIMs & Road Essentials',
     summary:
       'A few practical details make arriving at Bandaranaike International Airport (BIA) and travelling across the island effortless.',

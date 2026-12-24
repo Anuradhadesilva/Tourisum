@@ -33,7 +33,6 @@ import {
 import { DESTINATION_IMAGES } from '../utils/data/destinationImages';
 import ellaBlueTrainImg from '../assets/wonders/ella-blue-train.jpg';
 import minneriyaJeepSafariImg from '../assets/wonders/minneriya-jeep-safari.jpg';
-import yalaWildlifeImg from '../assets/wonders/yala-elephants-sloth-bear.jpg';
 import riceAndCurryImg from '../assets/food/rice-and-curry.jpg';
 import { buildWhatsAppUrl } from '../utils/config';
 import usePageMeta from '../hooks/usePageMeta';
@@ -54,7 +53,7 @@ const SAFARI_IMAGES = {
   yala: DESTINATION_IMAGES.yala,
   udawalawe: DESTINATION_IMAGES.udawalawe,
   minneriya: DESTINATION_IMAGES.minneriya,
-  wilpattu: yalaWildlifeImg,
+  wilpattu: DESTINATION_IMAGES.wilpattu,
 };
 
 const TOPIC_CARDS = [
@@ -754,30 +753,30 @@ const TravelGuide = () => {
           role="dialog"
           aria-modal="true"
           aria-label={selectedDish.name}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0d1412]/70 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#0d1412]/75 backdrop-blur-xs"
           onClick={() => setSelectedDishId(null)}
         >
           <div
-            className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl"
+            className="w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white rounded-3xl shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="relative h-60 sm:h-72 w-full">
+            <div className="relative h-72 sm:h-88 w-full">
               <SafeImage
                 src={selectedDish.image}
                 alt={selectedDish.name}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1412]/70 via-transparent to-[#0d1412]/30" />
-              <div className="absolute top-4 left-5 flex flex-wrap items-center gap-2">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1412]/80 via-[#0d1412]/25 to-[#0d1412]/30" />
+              <div className="absolute top-5 left-6 flex flex-wrap items-center gap-2.5">
                 <span
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-sm font-bold border bg-white/95 shadow-sm ${SPICE_BADGE_STYLES[selectedDish.spiceLevel]}`}
+                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-bold border bg-white/95 shadow-sm ${SPICE_BADGE_STYLES[selectedDish.spiceLevel]}`}
                 >
-                  <Flame size={14} />
+                  <Flame size={15} />
                   {selectedDish.spiceLevel} Spice
                 </span>
                 {selectedDish.isVegetarian && (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-sm font-bold bg-white/95 text-[#0b7a5c] border border-[#0b7a5c]/20 shadow-sm">
-                    <Leaf size={14} />
+                  <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-bold bg-white/95 text-[#0b7a5c] border border-[#0b7a5c]/20 shadow-sm">
+                    <Leaf size={15} />
                     Veg Friendly
                   </span>
                 )}
@@ -786,48 +785,48 @@ const TravelGuide = () => {
                 type="button"
                 aria-label="Close dish details"
                 onClick={() => setSelectedDishId(null)}
-                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-[#16201c] flex items-center justify-center shadow-md cursor-pointer transition-colors"
+                className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/95 hover:bg-white text-[#16201c] flex items-center justify-center shadow-md cursor-pointer transition-colors"
               >
-                <X size={20} />
+                <X size={22} />
               </button>
-              <div className="absolute bottom-5 left-6 right-6">
-                <h3 className="text-3xl sm:text-4xl font-serif font-bold text-white">
+              <div className="absolute bottom-6 left-7 right-7">
+                <h3 className="text-3xl sm:text-5xl font-serif font-bold text-white leading-tight">
                   {selectedDish.name}
                 </h3>
-                <p className="text-base font-semibold text-[#f7a01a] mt-1">
+                <p className="text-lg font-semibold text-[#f7a01a] mt-1.5">
                   Local name: {selectedDish.localName}
                 </p>
               </div>
             </div>
 
-            <div className="p-7 sm:p-9">
-              <p className="text-lg text-[#4b5853] leading-relaxed mb-6">
+            <div className="p-8 sm:p-11">
+              <p className="text-xl sm:text-2xl text-[#16201c] leading-relaxed mb-8">
                 {selectedDish.description}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-                <div className="flex items-start gap-3 text-base text-[#4b5853] bg-[#faf8f4] rounded-2xl p-4 border border-[#e7e2d8]">
-                  <Clock size={18} className="text-[#0b7a5c] mt-1 shrink-0" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                <div className="flex items-start gap-4 text-lg text-[#4b5853] bg-[#faf8f4] rounded-2xl p-6 border border-[#e7e2d8]">
+                  <Clock size={22} className="text-[#0b7a5c] mt-1 shrink-0" />
                   <div>
-                    <p className="font-semibold text-[#16201c]">Best Time to Eat</p>
+                    <p className="font-bold text-[#16201c] mb-1">Best Time to Eat</p>
                     <p>{selectedDish.bestTime}</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3 text-base text-[#4b5853] bg-[#faf8f4] rounded-2xl p-4 border border-[#e7e2d8]">
-                  <MapPin size={18} className="text-[#0b7a5c] mt-1 shrink-0" />
+                <div className="flex items-start gap-4 text-lg text-[#4b5853] bg-[#faf8f4] rounded-2xl p-6 border border-[#e7e2d8]">
+                  <MapPin size={22} className="text-[#0b7a5c] mt-1 shrink-0" />
                   <div>
-                    <p className="font-semibold text-[#16201c]">Where to Try</p>
+                    <p className="font-bold text-[#16201c] mb-1">Where to Try</p>
                     <p>{selectedDish.bestRegion}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-[#faf8f4] rounded-2xl p-5 border border-[#e7e2d8]">
-                <p className="text-sm font-semibold uppercase tracking-wider text-[#c87d14] inline-flex items-center gap-1.5 mb-1.5">
-                  <Sparkles size={15} />
+              <div className="bg-[#faf8f4] rounded-2xl p-6 sm:p-7 border border-[#e7e2d8]">
+                <p className="text-base font-bold uppercase tracking-wider text-[#c87d14] inline-flex items-center gap-2 mb-2">
+                  <Sparkles size={17} />
                   Local Tip
                 </p>
-                <p className="text-base text-[#16201c] leading-relaxed">
+                <p className="text-lg sm:text-xl text-[#16201c] leading-relaxed">
                   {selectedDish.localTip}
                 </p>
               </div>
@@ -842,48 +841,50 @@ const TravelGuide = () => {
           role="dialog"
           aria-modal="true"
           aria-label={selectedEssential.title}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0d1412]/70 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#0d1412]/75 backdrop-blur-xs"
           onClick={() => setSelectedEssentialId(null)}
         >
           <div
-            className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl"
+            className="w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white rounded-3xl shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="relative h-56 sm:h-68 w-full">
+            <div className="relative h-72 sm:h-88 w-full">
               <SafeImage
                 src={selectedEssential.image}
                 alt={selectedEssential.title}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1412]/80 via-[#0d1412]/25 to-[#0d1412]/30" />
-              <span className="absolute top-4 left-5 inline-block px-3.5 py-1 rounded-full bg-white/95 text-sm font-bold text-[#c87d14] shadow-sm">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1412]/85 via-[#0d1412]/30 to-[#0d1412]/30" />
+              <span className="absolute top-5 left-6 inline-block px-4 py-1.5 rounded-full bg-white/95 text-sm font-bold text-[#c87d14] shadow-sm">
                 {selectedEssential.audience}
               </span>
               <button
                 type="button"
                 aria-label="Close guide details"
                 onClick={() => setSelectedEssentialId(null)}
-                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-[#16201c] flex items-center justify-center shadow-md cursor-pointer transition-colors"
+                className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/95 hover:bg-white text-[#16201c] flex items-center justify-center shadow-md cursor-pointer transition-colors"
               >
-                <X size={20} />
+                <X size={22} />
               </button>
-              <h3 className="absolute bottom-5 left-6 right-6 text-2xl sm:text-3xl font-serif font-bold text-white">
+              <h3 className="absolute bottom-6 left-7 right-7 text-3xl sm:text-5xl font-serif font-bold text-white leading-tight">
                 {selectedEssential.title}
               </h3>
             </div>
 
-            <div className="p-7 sm:p-9">
-              <p className="text-lg text-[#4b5853] leading-relaxed mb-6">
+            <div className="p-8 sm:p-11">
+              <p className="text-xl sm:text-2xl text-[#16201c] leading-relaxed mb-8">
                 {selectedEssential.summary}
               </p>
 
-              <ul className="space-y-4">
-                {selectedEssential.points.map((point) => (
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {selectedEssential.points.map((point, index) => (
                   <li
                     key={point}
-                    className="flex items-start gap-3.5 text-base text-[#16201c] leading-relaxed bg-[#faf8f4] p-5 rounded-2xl border border-[#e7e2d8]"
+                    className="flex items-start gap-4 text-lg sm:text-xl text-[#16201c] leading-relaxed bg-[#faf8f4] p-6 rounded-2xl border border-[#e7e2d8]"
                   >
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#0b7a5c] mt-2 shrink-0" />
+                    <span className="w-9 h-9 rounded-full bg-[#0b7a5c] text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      0{index + 1}
+                    </span>
                     <span>{point}</span>
                   </li>
                 ))}

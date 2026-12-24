@@ -2159,6 +2159,118 @@ export const destinations = [
       'Do a 6:00 AM Udawalawe jeep safari and stop at the Elephant Transit Home at 9:00 AM—it sits right on the road between Ella and Mirissa.',
     relatedTourIds: [4, 5],
   },
+  {
+    id: 20,
+    slug: 'wilpattu',
+    name: 'Wilpattu National Park',
+    subtitle: 'Sri Lanka’s Largest Untamed Leopard & Villu Wilderness',
+    category: 'wildlife',
+    region: 'Wilpattu',
+    description:
+      'Spanning over 1,317 square kilometers in northwest Sri Lanka, Wilpattu is the island’s largest and oldest national park—famous for its tranquil sand-rimmed natural lakes (villus), elusive Sri Lankan leopards, sloth bears, and crowd-free forest tracks.',
+    pullQuote:
+      'Quiet jungle trails opening onto white-sand forest lakes where leopards and sloth bears roam without jeep crowds.',
+    history:
+      'Protected as a wildlife sanctuary in 1905 and upgraded to a National Park in 1938, Wilpattu’s name means "Land of Lakes"—named after its 60+ rainwater-filled natural basins (villus) that sustain ancient forest ecosystems.',
+    storyChapters: [
+      {
+        era: '543 BC • Legendary Landing',
+        title: 'Where Prince Vijaya & Kuveni Met',
+        body: 'Ancient chronicles place the historic landing of Prince Vijaya at Kudiramalai Point along Wilpattu’s remote copper-red coastal cliffs—giving the wilderness deep cultural roots alongside its wildlife.',
+      },
+      {
+        era: '1905 – 1938 • Historic Protection',
+        title: 'Sri Lanka’s Largest National Park',
+        body: 'Covering more than 1,300 square kilometers of dense dry-zone monsoon forest, Wilpattu offers a far wilder, unhurried safari atmosphere than busier southern parks.',
+      },
+      {
+        era: 'Today • The Quiet Leopard Frontier',
+        title: 'Unhurried Tracking Around Natural Villus',
+        body: 'Because jeeps spread out across hundreds of kilometers of shaded forest roads, sightings feel personal and serene—often with just one or two vehicles watching a leopard drink at a villu.',
+      },
+    ],
+    wonders: [
+      {
+        title: 'Sri Lankan Leopards at the Villus',
+        subtitle: 'Crowd-Free Big Cat Tracking',
+        image: DESTINATION_IMAGES.wilpattu,
+        detail:
+          'Wilpattu’s leopards love strolling along quiet sandy jeep tracks and resting beside natural rainwater lakes at dawn and dusk, offering calm, intimate photography.',
+        didYouKnow:
+          'Unlike Yala’s famous Block 1, Wilpattu rarely experiences traffic jams around leopard sightings—giving trackers time to read pugmarks and alarm calls.',
+      },
+      {
+        title: 'Sloth Bears & Forest Elephants',
+        subtitle: 'Wild Dry-Zone Encounters',
+        image: WONDER_IMAGES.yalaElephantsSlothBear,
+        detail:
+          'Between May and July, sweet Palu berries ripen across Wilpattu’s canopy—drawing Sri Lankan sloth bears down onto forest trails alongside spotted deer, barking deer, and wild elephants.',
+        didYouKnow:
+          'Wilpattu’s 60+ natural villus are rainwater basins rimmed with soft white sand—creating striking mirror-like reflections at sunrise.',
+      },
+      {
+        title: 'Rich Forest Birdlife & Wetlands',
+        subtitle: 'Over 200 Resident & Migratory Species',
+        image: WONDER_IMAGES.minneriyaBirdlife,
+        detail:
+          'Painted storks, Malabar pied hornbills, crested hawk-eagles, and Sri Lanka junglefowl gather around the tranquil lakes all morning.',
+        didYouKnow:
+          'Wilpattu is only 3.5 hours north of BIA Airport and 45 minutes from Anuradhapura—making it an easy start or finale to a Cultural Triangle trip.',
+      },
+    ],
+    beforeYouGo: {
+      difficulty: 'Easy • Full-day or half-day 4x4 jeep safari on shaded forest tracks',
+      dressAndPack: 'Neutral earth-tone clothes, binoculars, dust scarf & plenty of water',
+      driveTimes: 'Anuradhapura: 45 mins • Sigiriya: 2 hrs • BIA Airport: 3.5 hrs',
+      bestSeason: 'Feb – Oct (May – Jul is prime for Palu fruit & sloth bears)',
+    },
+    doList: [
+      'Choose a full-day safari (6:00 AM – 4:00 PM) if you love wildlife—Wilpattu is huge and the best villus lie deeper inside the forest.',
+      'Pair Wilpattu with Anuradhapura or Sigiriya for a seamless northern Cultural Triangle & Wildlife loop.',
+      'Stay in a quiet tented camp or eco-lodge near the Hunuwilagama main entrance for a 6:00 AM gate entry.',
+    ],
+    avoidList: [
+      'Don’t expect instant sightings in the first 15 minutes—Wilpattu rewards patience with deeply atmospheric, uncrowded encounters.',
+      'Avoid bright neon clothing or loud chatter near waterholes where spotted deer and leopards drink.',
+    ],
+    dayPlan: [
+      {
+        time: '06:00 AM',
+        title: 'Enter Hunuwilagama Gate at Dawn',
+        note: 'Track fresh overnight leopard pugmarks along cool sandy forest roads.',
+      },
+      {
+        time: '09:30 AM',
+        title: 'Breakfast Stop at a Shaded Villu',
+        note: 'Pause at a designated lakeside clearing surrounded by birdcalls, butterflies, and deer.',
+      },
+      {
+        time: '02:30 PM',
+        title: 'Deep Forest Lakes & Golden-Hour Return',
+        note: 'Circle back through Borupan and Kumbuk Villus as sloth bears and leopards emerge in late afternoon light.',
+      },
+    ],
+    image: DESTINATION_IMAGES.wilpattu,
+    gallery: [
+      {
+        url: DESTINATION_IMAGES.wilpattu,
+        caption: 'Wild Sri Lankan leopard along the white sandy shore of a Wilpattu villu at sunrise',
+      },
+      {
+        url: WONDER_IMAGES.yalaElephantsSlothBear,
+        caption: 'Dry-zone forest elephants and sloth bear habitat across Sri Lanka’s national parks',
+      },
+    ],
+    quickFacts: {
+      unesco: false,
+      bestTimeOfDay: '6:00 AM dawn entry (full-day safari recommended)',
+      durationNeeded: '5 – 8 hours',
+      elevationOrType: '1,317 km² National Park (Largest in Sri Lanka)',
+    },
+    localTip:
+      'Pick Wilpattu over Yala if you want leopards and sloth bears with far fewer jeeps—a full-day safari lets your tracker reach the quiet inner villus.',
+    relatedTourIds: [4, 5],
+  },
 ];
 
 export const top10Destinations = destinations.slice(0, 10);

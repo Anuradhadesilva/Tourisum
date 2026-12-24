@@ -48,7 +48,7 @@ export const tourData = [
     route: 'Galle - Mirissa - Bentota',
     image: DESTINATION_IMAGES.galleFort,
     features: [
-      { icon: 'car', text: 'AC Car' },
+      { icon: 'car', text: 'AC Vehicle' },
       { icon: 'map', text: 'Snorkeling' },
     ],
     overview:
@@ -77,7 +77,7 @@ export const tourData = [
       },
     ],
     included: [
-      'Private AC car with experienced coastal driver-guide',
+      'Private AC vehicle with experienced coastal driver-guide',
       'All highway tolls, parking & driver accommodation',
       'Flexible stops at hidden southern beaches & viewpoints',
       '24/7 WhatsApp concierge support during your trip',

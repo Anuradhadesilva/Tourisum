@@ -4,7 +4,7 @@ import { Shield, FileText, Settings, Users, Clock, Award } from 'lucide-react';
 const WHY_CHOOSE_FEATURES = [
   {
     icon: Shield,
-    title: '15+ YEARS OF EXPERIENCE',
+    title: '20+ YEARS OF EXPERIENCE',
     desc: 'Delivering memorable journeys with trusted expertise built over a decade in Sri Lankan tourism.',
   },
   {

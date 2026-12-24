@@ -18,6 +18,7 @@ import hiriketiyaImg from '../../assets/destinations/hiriketiya.jpg';
 import unawatunaKabalanaImg from '../../assets/destinations/unawatuna-kabalana.jpg';
 import bentotaImg from '../../assets/destinations/bentota.jpg';
 import udawalaweImg from '../../assets/destinations/udawalawe.jpg';
+import wilpattuImg from '../../assets/destinations/wilpattu.jpg';
 
 export const DESTINATION_IMAGES = {
   sigiriya: sigiriyaImg,
@@ -40,4 +41,5 @@ export const DESTINATION_IMAGES = {
   unawatunaKabalana: unawatunaKabalanaImg,
   bentota: bentotaImg,
   udawalawe: udawalaweImg,
+  wilpattu: wilpattuImg,
 };
