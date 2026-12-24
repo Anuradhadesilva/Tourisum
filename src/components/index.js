@@ -11,3 +11,4 @@ export { default as PlaceDetailDrawer } from './PlaceDetailDrawer';
 export { default as RouteBlueprintTabs } from './RouteBlueprintTabs';
 export { default as SeasonWeatherGuide } from './SeasonWeatherGuide';
 export { default as ExperienceGrid } from './ExperienceGrid';
+export { default as TravelGuidePreview } from './TravelGuidePreview';

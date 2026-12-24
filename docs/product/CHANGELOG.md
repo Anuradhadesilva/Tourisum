@@ -16,6 +16,11 @@ All notable changes to **SL Tours Sri Lanka (`Tourisum`)** are recorded here.
 - Updated `index.html` title/description, renamed `package.json` from `temp-app` to `sl-tours-sri-lanka`, and removed unused Vite scaffold files.
 
 ### Added
+- **V2 Phase 3 (Insider Sri Lanka Travel & Food Guide):**
+  - Added `src/utils/data/travelGuide.js` (real drive-time matrix, Kandy–Ella scenic train hack, safari park comparison, temple/Buddha photo etiquette, Poya Day closures & guidance, Hill Country packing, arrival essentials, and Sri Lanka helplines `1912`/`1990`) and `src/utils/data/localFood.js` (10 iconic Sri Lankan dishes with spice levels, vegetarian tags, best regions, local tips, and roadside highway food stops), barrel-exported from `src/utils/data.js`.
+  - Created `/travel-guide` (`src/pages/TravelGuide.jsx`) with section jump-links, interactive food category filtering, deep-links to `/destination/:slug` safari guides, and `usePageMeta` SEO + JSON-LD.
+  - Added `TravelGuidePreview` (`src/components/TravelGuidePreview.jsx`) to `Home.jsx` and wired **Travel Guide** navigation links in `Header.jsx` and `Footer.jsx`.
+  - Added Vitest tests in `src/App.test.jsx` covering `/travel-guide` sections, safari guide links, and interactive food decoder filtering.
 - **V2 Phase 2 (Smart Route Planner & Interactive Month/Coast Weather Guide):**
   - Added `src/utils/data/routes.js` (`routeBlueprints`, `tripVibes`) and `src/utils/data/seasons.js` (12-month `seasonGuide` covering South/West Dec–Apr vs. East Coast May–Sep), plus the 10-day **Grand Sri Lanka Explorer** tour (`category: "10-day"`) in `src/utils/data/tours.js`.
   - Created interactive `/plan-trip` (`PlanTrip.jsx`) where visitors select Days (`5 / 7 / 10`), Travel Month (`Jan–Dec`), and Vibe (`Relaxed / Adventure / Luxury / Family`) to view optimal loops, leg-by-leg drive times, monsoon coast swaps, clickable `PlaceDetailDrawer` stops, mistake warnings, and one-click prefilled WhatsApp handoff.

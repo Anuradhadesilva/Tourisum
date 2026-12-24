@@ -175,4 +175,34 @@ describe('App routing and core user flows', () => {
     expect(whatsAppLink).toHaveAttribute('href', expect.stringContaining('Culture'));
     expect(whatsAppLink).toHaveAttribute('href', expect.stringContaining('Madu%20River'));
   });
+
+  it('renders /travel-guide with drive times, train hack, safari picker, Poya etiquette, and interactive food decoder', async () => {
+    const user = userEvent.setup();
+    renderAtRoute('/travel-guide');
+
+    expect(screen.getByRole('heading', { name: 'Sri Lanka Travel & Food Guide' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Real Sri Lanka Drive-Time Matrix' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /The Kandy – Ella Scenic Train Hack/i })).toBeInTheDocument();
+    expect(screen.getByText(/Nanu Oya \(Nuwara Eliya\) → Ella/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Poya Days \(Monthly Full Moon Holidays\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Temple Dress Code & Buddha Photo Etiquette/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Open Yala National Park Guide/i })).toHaveAttribute(
+      'href',
+      '/destination/yala'
+    );
+    expect(document.title).toContain('Sri Lanka Travel & Food Guide');
+
+    const foodSection = document.getElementById('food');
+    expect(within(foodSection).getByRole('heading', { name: 'Lamprais' })).toBeInTheDocument();
+    expect(within(foodSection).getByRole('heading', { name: 'Buffalo Curd & Kithul Treacle' })).toBeInTheDocument();
+
+    await user.click(within(foodSection).getByRole('button', { name: 'Vegetarian Friendly' }));
+    expect(within(foodSection).getByRole('heading', { name: 'Sri Lankan Rice & Curry' })).toBeInTheDocument();
+    expect(within(foodSection).queryByRole('heading', { name: 'Lamprais' })).not.toBeInTheDocument();
+    expect(within(foodSection).queryByRole('heading', { name: 'Southern Sour Fish Curry' })).not.toBeInTheDocument();
+
+    await user.click(within(foodSection).getByRole('button', { name: 'Drinks & Sweets' }));
+    expect(within(foodSection).getByRole('heading', { name: 'King Coconut' })).toBeInTheDocument();
+    expect(within(foodSection).queryByRole('heading', { name: 'Kottu Roti' })).not.toBeInTheDocument();
+  });
 });

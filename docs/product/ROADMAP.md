@@ -45,7 +45,7 @@
 - [x] Upgrade `Home.jsx` with Hero Quick Trip Selector (`5 / 7 / 10 Days`, `Help Me Plan`), interactive Smart Route Blueprints ("The Right Way vs. The Wrong Way"), Explore by Experience cards, and interactive Best Time to Visit (Month / Coast Weather Guide).
 - [x] Add `"10-day"` tour package (`Grand Sri Lanka Explorer`) and category filter support across `Header`, `Home`, and `data`.
 
-### Phase 3 — All-in-One Lifestyle (Stays & Dining + Travel Essentials)
-- [ ] Build `/stays-and-food` (`StaysAndFood.jsx`): region-grouped curated Hotels, Villas, Eco-Lodges, and Restaurants (`Sigiriya`, `Kandy`, `Ella`, `Yala`, `Galle / Mirissa`) with price tiers (`$`, `$$`, `$$$`), local recommendations, and editorial disclaimer.
-- [ ] Build `/travel-guide` (`TravelGuide.jsx`): practical scannable cards for Visa (ETA), SIM Cards, Kandy–Ella Train Tickets, Currency & Tipping, Temple Dress Code, and Airport Pickup.
-- [ ] Add Handpicked Stays & Restaurants Preview to `Home.jsx` and update navigation links in `Header` and `Footer`.
+### Phase 3 — Insider Travel & Local Food Hub (International & Local Travelers)
+- [x] Build `/travel-guide` (`TravelGuide.jsx`) backed by `src/utils/data/travelGuide.js` & `src/utils/data/localFood.js`: Real Drive-Time Matrix, Kandy–Ella Scenic Train Hack (`Nanu Oya → Ella` + driver luggage transfer), Safari Park Picker (`Yala`, `Udawalawe`, `Minneriya`, `Wilpattu`), Temple Dress & Buddha Photo Etiquette, Poya Day closures & tips, Hill Country packing, Visa/SIM/Helplines (`1912` / `1990`), and interactive Sri Lankan Food & Local Dish Decoder + roadside highway stops.
+- [x] Add `TravelGuidePreview` section to `Home.jsx` and wire **Travel Guide** navigation links in `Header.jsx` and `Footer.jsx`.
+- [x] Add SEO metadata (`usePageMeta`) and Vitest tests for `/travel-guide` and food category filtering.

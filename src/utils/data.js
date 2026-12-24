@@ -13,3 +13,15 @@ export {
   resolveRouteStops,
 } from './data/routes';
 export { seasonGuide, getSeasonByMonth } from './data/seasons';
+export {
+  driveTimeMatrix,
+  trainGuide,
+  safariComparison,
+  cultureAndEssentials,
+  emergencyContacts,
+} from './data/travelGuide';
+export {
+  foodCategories,
+  localDishes,
+  highwayFoodStops,
+} from './data/localFood';

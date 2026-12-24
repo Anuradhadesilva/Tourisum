@@ -9,6 +9,7 @@ import {
   RouteBlueprintTabs,
   SeasonWeatherGuide,
   ExperienceGrid,
+  TravelGuidePreview,
 } from '../components';
 import { tourData } from '../utils/data';
 import { DESTINATION_IMAGES } from '../utils/data/destinationImages';
@@ -93,6 +94,8 @@ const Home = () => {
       <SeasonWeatherGuide />
 
       <ExperienceGrid />
+
+      <TravelGuidePreview />
 
       {/* About SL Tours Section */}
       <section id="about" className="py-24 bg-white text-[#16201c]">

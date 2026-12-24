@@ -5,6 +5,7 @@ import TourDetails from './pages/TourDetails';
 import Destinations from './pages/Destinations';
 import DestinationGuide from './pages/DestinationGuide';
 import PlanTrip from './pages/PlanTrip';
+import TravelGuide from './pages/TravelGuide';
 import AboutUs from './pages/AboutUs';
 import ContactUs from './pages/ContactUs';
 import NotFound from './pages/NotFound';
@@ -21,6 +22,7 @@ function App() {
         <Route path="/destinations" element={<Destinations />} />
         <Route path="/destination/:slug" element={<DestinationGuide />} />
         <Route path="/plan-trip" element={<PlanTrip />} />
+        <Route path="/travel-guide" element={<TravelGuide />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/contact" element={<ContactUs />} />
         <Route path="*" element={<NotFound />} />

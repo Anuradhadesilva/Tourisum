@@ -28,10 +28,11 @@ const Header = () => {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-12 text-[15px]">
+        <nav className="hidden lg:flex items-center gap-9 text-[15px]">
           <Link to="/" className="text-gray-300 hover:text-white transition-colors">Home</Link>
           <Link to="/about" className="text-gray-300 hover:text-white transition-colors">About Us</Link>
           <Link to="/destinations" className="text-gray-300 hover:text-white transition-colors">Destinations</Link>
+          <Link to="/travel-guide" className="text-gray-300 hover:text-white transition-colors">Travel Guide</Link>
           <div
             className="relative py-2"
             onMouseEnter={() => setToursMenuOpen(true)}
@@ -95,6 +96,7 @@ const Header = () => {
            <Link to="/" onClick={() => setMobileMenuOpen(false)} className="text-lg text-white">Home</Link>
            <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="text-lg text-stone-300 hover:text-white">About Us</Link>
            <Link to="/destinations" onClick={() => setMobileMenuOpen(false)} className="text-lg text-stone-300 hover:text-white">Destinations</Link>
+           <Link to="/travel-guide" onClick={() => setMobileMenuOpen(false)} className="text-lg text-stone-300 hover:text-white">Travel Guide</Link>
            <Link to="/?category=all#tours" onClick={() => setMobileMenuOpen(false)} className="text-lg text-stone-300 hover:text-white">Our Tours</Link>
            <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="text-lg text-stone-300 hover:text-white">Contact</Link>
            <Link to="/plan-trip" onClick={() => setMobileMenuOpen(false)} className="inline-block text-center py-3 bg-[#0b7a5c] hover:bg-[#086149] text-white rounded-full font-semibold transition-colors">Plan Your Trip</Link>

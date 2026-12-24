@@ -82,37 +82,37 @@ All tour packages, destination guides, route blueprints, season weather data, st
 
 ---
 
-## 5. `staysAndDining` (Phase 3 — Curated Stays & Restaurants)
+## 5. `travelGuide` (`src/utils/data/travelGuide.js` — Phase 3 Insider Logistics & Etiquette)
 
-| Field | Type | Required | Description / Constraints |
-| :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | Unique slug ID (e.g., `"nine-skies-ella"`) |
-| `name` | `string` | Yes | Property or restaurant name |
-| `kind` | `string` | Yes | `"stay"` or `"dining"` |
-| `subType` | `string` | Yes | e.g., `"Boutique Hotel"`, `"Eco-Lodge"`, `"Beach Villa"`, `"Local Restaurant"`, `"Cafe"` |
-| `region` | `string` | Yes | One of: `"Sigiriya"`, `"Kandy"`, `"Ella"`, `"Yala"`, `"Galle & Mirissa"`, `"Colombo"` |
-| `priceTier` | `string` | Yes | One of: `"$"`, `"$$"`, `"$$$"` |
-| `whyLocalsRecommend` | `string` | Yes | Original editorial recommendation written by local guides |
-| `image` | `string` | Yes | Valid HTTPS royalty-free, CC-licensed, original, or partner-approved image URL |
-| `listingType` | `string` | Yes | `"editorial"` (independent recommendation) or `"partner"` (explicit partner agreement) |
-| `highlightDishOrFeature` | `string` | Yes | One standout detail (e.g., `"Tea-estate infinity pool"`, `"Black pepper lagoon crab"`) |
+- **`driveTimeMatrix`**: `Array<{ id, from, to, distanceKm, realTime, roadType, note }>` — Realistic hub-to-hub driving times across Sri Lanka.
+- **`trainGuide`**: `{ eyebrow, title, summary, sweetSpotRoute, sweetSpotDuration, highlights: Array<{ title, detail }> }` — Kandy–Ella scenic train booking reality and `Nanu Oya → Ella` driver luggage transfer hack.
+- **`safariComparison`**: `Array<{ id, name, destinationSlug, bestFor, bestMonths, crowdLevel, honestNote }>` — Side-by-side national park comparison linking to `/destination/:slug`.
+- **`cultureAndEssentials`**: `Array<{ id, audience, title, summary, points: string[] }>` — Temple dress & Buddha photo etiquette, Poya Day closures & guidance, Hill Country packing, and arrival/road essentials (no tipping guide).
+- **`emergencyContacts`**: `Array<{ label, number, detail }>` — Key Sri Lanka helplines (`1912`, `1990`, `119`, `1919`).
 
 ---
 
-## 6. `travelEssentials` (Phase 3 — Travel Essentials Guide)
+## 6. `localFood` (`src/utils/data/localFood.js` — Phase 3 Sri Lankan Food & Dish Decoder)
 
 | Field | Type | Required | Description / Constraints |
 | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | Unique key (e.g., `"visa-eta"`, `"sim-cards"`, `"kandy-ella-train"`) |
-| `title` | `string` | Yes | Card heading |
-| `icon` | `string` | Yes | `lucide-react` icon identifier |
-| `summary` | `string` | Yes | 1–2 sentence quick answer |
-| `tips` | `string[]` | Yes | 3–5 scannable practical bullet points |
+| `id` | `string` | Yes | Unique dish slug (e.g., `"egg-hoppers"`, `"kottu-roti"`) |
+| `name` | `string` | Yes | English display name |
+| `localName` | `string` | Yes | Sinhala / Tamil local name |
+| `category` | `string` | Yes | One of: `"classic-meals"`, `"highway-street"`, `"drinks-sweets"` |
+| `isVegetarian` | `boolean` | Yes | Used by the `"Vegetarian Friendly"` filter |
+| `spiceLevel` | `string` | Yes | One of: `"Mild"`, `"Medium"`, `"Fiery"` |
+| `bestTime` | `string` | Yes | Ideal mealtime (e.g., `"Lunch (12:00 – 2:30 PM)"`) |
+| `bestRegion` | `string` | Yes | Where the dish is best experienced |
+| `description` | `string` | Yes | Clear description of ingredients and flavor |
+| `localTip` | `string` | Yes | Insider ordering or eating tip |
+
+Also exports `foodCategories` and `highwayFoodStops` (`Array<{ region, treat, whyStop }>`).
 
 ---
 
-## 7. Data Hygiene & Editorial Copyright Rules
+## 7. Data Hygiene & Editorial Rules
 - Verify Wikimedia URLs use `https://upload.wikimedia.org/...` (never `thumb.wikimedia.org`).
 - Keep `id` and `slug` values unique and never reuse deleted IDs once links are shared externally.
 - If a new tour `category` slug is added, update `Header.jsx` dropdown links, `Home.jsx` filter tabs, and `src/utils/data.js`.
-- **Editorial & Copyright Safety (`staysAndDining`):** Never copy hotel/restaurant photos or marketing copy from property websites, Booking.com, Instagram, or Google Maps without explicit written permission. Use original photography, royalty-free/CC-licensed regional atmosphere imagery, or partner-approved press kits, and display the editorial disclaimer on `/stays-and-food`.
+- Keep local cultural and travel guidance respectful and helpful for both international visitors and Sri Lankan travelers.

@@ -30,6 +30,7 @@
 | `/destinations` | `Destinations` | Discover Sri Lanka showcase with `?category=` filtering (`History & Culture`, `Hill Country`, `Beaches`, `Wildlife`) |
 | `/destination/:slug` | `DestinationGuide` | Magazine-style place guide with History & Legend, Quick Facts, Photo Gallery, and related tours |
 | `/plan-trip` | `PlanTrip` | Interactive Smart Route Planner (Days + Travel Month + Vibe) with drive times, monsoon match & prefilled WhatsApp handoff |
+| `/travel-guide` | `TravelGuide` | Insider Sri Lanka Travel & Food Guide (real drive times, Kandy–Ella train hack, safari picker, temple & Poya Day etiquette, local dish decoder) |
 | `/about` | `AboutUs` | Brand story and guide profile |
 | `/contact` | `ContactUs` | Contact details and interactive custom trip inquiry form (supports `?tour=<title>` preselection) |
 | `*` | `NotFound` | Styled 404 fallback page for unmatched routes |
@@ -53,6 +54,7 @@
 | `RouteBlueprintTabs` | none | Interactive 5 / 7 / 10-day optimal loop with drive times & mistake callout on `Home` |
 | `SeasonWeatherGuide` | none | Interactive 12-month monsoon & coast selector (South/West vs. East Coast) on `Home` |
 | `ExperienceGrid` | none | Visual experience category cards linking to filtered destinations, planner & tours on `Home` |
+| `TravelGuidePreview` | none | Homepage preview of the Insider Travel & Food Guide linking to `/travel-guide` sections |
 
 ---
 
@@ -63,23 +65,12 @@
 
 ---
 
-## 6. Planned V2 Expansion (Phases 1–3)
+## 6. Modular Data Structure (`src/utils/data/`)
 
-As V2 features are built, keep `src/utils/data.js` as a clean barrel file re-exporting domain modules under `src/utils/data/` (`tours.js`, `destinations.js`, `routes.js`, `seasons.js`, `staysAndDining.js`, `travelEssentials.js`) so no single file becomes a monolith.
-
-### Planned Routes
-| Route | Page Component | Target Phase |
-| :--- | :--- | :--- |
-| `/destination/:slug` | `DestinationGuide` | Phase 1 |
-| `/plan-trip` | `PlanTrip` | Phase 2 |
-| `/stays-and-food` | `StaysAndFood` | Phase 3 |
-| `/travel-guide` | `TravelGuide` | Phase 3 |
-
-### Planned Reusable Components (`src/components/index.js`)
-| Component | Role | Target Phase |
-| :--- | :--- | :--- |
-| `PlaceDetailDrawer` | Slide-over history, quick facts & photo drawer opened from `TourDetails` itinerary stops | Phase 1 |
-| `RouteBlueprintTabs` | Interactive 5 / 7 / 10-day optimal loop with drive times & "Avoid This Mistake" callout | Phase 2 |
-| `SeasonWeatherGuide` | Interactive 12-month monsoon & coast selector (South/West vs. East Coast) | Phase 2 |
-| `ExperienceGrid` | Visual category cards linking to destinations, planner, and stays/food | Phase 2 |
-| `StaysPreview` | Homepage showcase of handpicked local stays & dining linking to `/stays-and-food` | Phase 3 |
+`src/utils/data.js` acts as a clean barrel file re-exporting domain modules under `src/utils/data/`:
+- `tours.js` — Tour packages (`tourData`)
+- `destinations.js` & `destinationImages.js` — Curated place guides and locally bundled imagery
+- `routes.js` — Smart route blueprints, traveler vibes, and bookable experiences
+- `seasons.js` — 12-month monsoon & coast weather guide
+- `travelGuide.js` — Real drive-time matrix, Kandy–Ella train hack, safari comparison, culture/Poya essentials, and helplines
+- `localFood.js` — Sri Lankan food & local dish decoder and highway roadside food stops
