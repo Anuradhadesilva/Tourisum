@@ -22,10 +22,10 @@ const Footer = () => {
             <ul className="space-y-4 text-[15px]">
               {[
                 { name: 'Home', path: '/' },
-                { name: 'About Us', path: '/about' },
                 { name: 'Destinations', path: '/destinations' },
                 { name: 'Travel Guide', path: '/travel-guide' },
                 { name: 'Plan Your Trip', path: '/plan-trip' },
+                { name: 'About Us', path: '/about' },
                 { name: 'Contact Us', path: '/contact' },
               ].map(link => (
                 <li key={link.name}><Link to={link.path} className="text-stone-300 hover:text-[#f7a01a] transition-colors">{link.name}</Link></li>
